@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Builds the static demo pages from build/pages/*.html.
+
+Shared header, mobile menu and footer live here so all 8 pages stay identical.
+Run from the repo root:  python3 build/build.py
+Page bodies use these tokens:  {{R}} = path prefix to the site root ("" or "../"),
+{{HOME}} = link to the homepage ("./" or "../").
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGES = ROOT / "build" / "pages"
+
+# slug, output dir, title, nav section, meta description (page's own copy), dark header?
+SITE = [
+    ("home", "", "&amp;together – Financial freedom for founders and leaders (Demo)", None,
+     "Financial planning with clarity, not complexity. Know when work becomes optional, exit when you're ready and live life on your terms.", True),
+    ("our-story", "our-story", "Our story – &amp;together (Demo)", "about",
+     "Built around you. We started with one question: if we were the clients, what would we want? The answer shaped our independence, our fees and how we invest.", False),
+    ("our-purpose", "our-purpose", "Our purpose – &amp;together (Demo)", "about",
+     "Great financial planning should give you the freedom to enjoy today, without compromising tomorrow. That is the job we do for founders and leaders.", False),
+    ("our-team", "our-team", "Our team – &amp;together (Demo)", "about",
+     "Matthew Abouzeid built and ran Vanguard’s largest European book of business. Mohneet Dhir led the design of Vanguard’s LifeStrategy funds.", False),
+    ("our-approach", "our-approach", "Our approach – &amp;together (Demo)", "what",
+     "Three parts, one plan. &amp;plan maps your money, business and goals. &amp;portfolio invests for the long term. &amp;together keeps it on track as life changes.", False),
+    ("our-fees", "our-fees", "Our fees – &amp;together (Demo)", "what",
+     "Great advice should be accessible, aligned and fair, with no hidden costs or nasty surprises.", False),
+    ("faqs", "faqs", "FAQs – &amp;together (Demo)", "what",
+     "Everything you might want to know before working with us, grouped so you can find your question fast.", False),
+    ("contact", "contact", "Book your 15-minute call – &amp;together (Demo)", "contact",
+     "In 15 minutes, we'll get to know you and check we're the right fit. If it makes sense for you, we'll book a 90-minute deep dive into your finances.", False),
+]
+
+ABOUT = [("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team")]
+WHAT = [("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs")]
+INERT = 'href="#" aria-disabled="true"'
+
+
+def cur(slug, s):
+    return ' aria-current="page"' if slug == s else ""
+
+
+def header(slug, R, HOME, section, dark):
+    logo = "04-logo-white.svg" if dark else "04-logo-olive.svg"
+    cta = "#booking" if slug == "contact" else f"{R}contact/"
+
+    def on(s):
+        return ' class="on"' if section == s else ""
+
+    def dd(key, label, items):
+        lis = "".join(f'<li><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
+        return (f'<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-{key}">'
+                f'<span{on(key)}>{label}<sup>(3)</sup></span></button>'
+                f'<ul class="dd-menu" id="dd-{key}">{lis}</ul></li>')
+
+    nav = (f'<ul class="nav-list"><li><a {INERT}>About you</a></li>'
+           + dd("about", "About us", ABOUT) + dd("what", "What we do", WHAT)
+           + f'<li><a {INERT}>&amp;insights</a></li>'
+           + f'<li><a href="{R}contact/"{on("contact")}{cur(slug, "contact")}>Contact</a></li></ul>')
+
+    msub = lambda items: "".join(f'<li class="s"><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
+    mmenu = (f'<div class="mmenu" id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">'
+             f'<div class="mh"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-white.svg" alt="&amp;together" width="100" height="24"></a>'
+             f'<button type="button" class="mclose" aria-label="Close menu">✕</button></div>'
+             f'<nav aria-label="Mobile"><ul class="mlist"><li><a {INERT}>About you</a></li><li><span>About us</span></li>{msub(ABOUT)}'
+             f'<li><span>What we do</span></li>{msub(WHAT)}<li><a {INERT}>&amp;insights</a></li>'
+             f'<li><a href="{R}contact/"{cur(slug, "contact")}>Contact</a></li></ul></nav>'
+             f'<div class="mlast"><a class="navcta" href="{cta}">Book a call</a></div></div>')
+
+    cls = "site-header site-header--dark" if dark else "site-header"
+    return (f'<a class="skip" href="#main">Skip to content</a>\n'
+            f'<header class="{cls}"><div class="wrap hdr">'
+            f'<a class="logo" href="{HOME}"><img src="{R}assets/img/{logo}" alt="&amp;together" width="116" height="28"></a>'
+            f'<nav class="nav" aria-label="Main">{nav}</nav>'
+            f'<div class="hdr-r"><a class="navcta" href="{cta}">Book a call</a>'
+            f'<button type="button" class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><i></i><i></i><i></i></button></div>'
+            f'</div>{mmenu}</header>\n')
+
+
+def footer(R, HOME):
+    links = [(None, "About you"), ("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team"),
+             ("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs"), (None, "&amp;insights"),
+             ("contact", "Contact")]
+    row = "".join(f'<li><a href="{R}{s}/">{t}</a></li>' if s else f'<li><a {INERT}>{t}</a></li>' for s, t in links)
+    row += '<li class="email">hello@and-together.co.uk</li>'
+    return f'''<footer class="site-footer"><div class="wrap"><div class="ftop"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-olive.svg" alt="&amp;together" width="116" height="28"></a><nav aria-label="Footer"><ul class="flinks">{row}</ul></nav></div>
+<ul class="legal"><li><a {INERT}>Privacy</a></li><li><a {INERT}>Complaints</a></li><li><a {INERT}>Instagram</a></li></ul>
+<p>Our services relate to certain investments whose prices are dependent on fluctuations in the financial markets beyond our control. Investments and the income from them may go down as well as up and you may get back less than the amount invested. Past performance cannot be used as a reliable prediction of future performance.</p>
+<p>&amp;together Advisory Limited is an Appointed Representative of New Leaf Distribution Ltd which is authorised and regulated by the Financial Conduct Authority: FCA Number 460421. New Leaf Registered Office: 165–167 High Street, Rayleigh, Essex SS6 7QA. © 2026 &amp;together</p></div></footer>
+'''
+
+
+def page(slug, outdir, title, section, desc, dark):
+    R = "" if not outdir else "../"
+    HOME = "./" if not outdir else "../"
+    body = (PAGES / f"{slug}.html").read_text(encoding="utf-8").replace("{{R}}", R).replace("{{HOME}}", HOME)
+    html = f'''<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" type="image/svg+xml" href="{R}assets/img/04-logo-olive.svg">
+<link rel="preload" href="{R}assets/fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{R}assets/css/site.css">
+<script src="{R}assets/js/site.js" defer></script>
+</head>
+<body class="page-{slug}">
+{header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
+{body.strip()}
+</main>
+{footer(R, HOME)}</body>
+</html>
+'''
+    out = ROOT / outdir / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+    print("wrote", out.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    for p in SITE:
+        page(*p)
