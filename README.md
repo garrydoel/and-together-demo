@@ -50,21 +50,6 @@ python3 -m http.server 8766
 - **Mobile footer legal line:** `home-combined-mobile.html` writes "Registered Office - 165 - 167 … SS6 7QA · © 2026". Every page uses the desktop and inner-page wording ("Registered Office: 165–167 … SS6 7QA. © 2026") so it is the same everywhere.
 - **Accessibility additions:** a skip link, landmarks, alt text and `:focus-visible` outlines, none of which are visible in the PNGs. The fee comparison is a real `<table>`.
 
-## Client to confirm (from designs/malewicz-updated/NOTES.md open items)
 
-**For the client**
-1. Fee total: "typically under 1%" (Our fees) against "around 1% per year" (FAQs). The designs use the Our fees wording everywhere.
-2. Footnote for "speculation*" on Our approach (supply it, or the asterisk stays off).
-3. Booking tool, response time and phone number (none exist on the site, so none are shown). Whether a calendar can be used at all; otherwise Contact Version B.
-4. Real client quotes (consented and approved); none on these pages.
-5. "Over two decades" against "35+ years" (not used) and the audience sentence (£1m–£20m creative/service).
-6. Matthew's chair title; 78% against 80% for Mohneet; "$50bn" against "£50+bn" confirmation.
-7. Rights for the founder portraits and brand-film stills (open since T-060). Film still 1 appears to show Mohneet; confirm before relying on the video as "the founders".
-8. A worked fee example in £ (copy.md): not drawn.
-9. Licensed brand typefaces (Libre Caslon Text and Inter are stand-ins).
-
-**For compliance (New Leaf)**
-- "&together: typically under 1%", "Up to 0.7%" and "Up to 0.7% pa" with their qualifier, and the comparator column with its source line (2.4%, ~1%, up to 1.25%, 1.9%).
-- "Just a strategy that works" (Our purpose, live) and "low-cost, broad-based index funds outperform more often than not" (Our approach, shown).
-- $50bn and £50+bn on Our team; "400+ advisers on market update calls".
-- Crypto wording after softening; "No in-house funds / No commissions" kicker claims.
+## Open items
+Open client and compliance items are tracked privately, not in this repo.
