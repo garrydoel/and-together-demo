@@ -1687,3 +1687,20 @@ html.rv-on .fee-rows.fx thead tr{animation:feeRow .5s cubic-bezier(.22,.61,.36,1
   .grp.faq-hit>div:first-child h2,.a.fa-in,.q .ic.spin{animation:none!important}
 }
 .page-faqs .grp{scroll-margin-top:88px}
+
+/* =========================================================
+   HOME: "Built by founders." on olive #727337 with the Our approach Pillar Three '&' watermark
+   (Garry 13 Dec 12:30 UK: "one of these two need to change to the olive green background").
+   Headings parchment #ECE9D6 (4.07:1, large text, AA needs 3:1); body text, links and small labels white
+   (4.97:1; parchment would be 4.07:1, below 4.5:1). Cards: darker olive tint #595A2B (parchment 5.88:1).
+   ========================================================= */
+.hf{background:var(--olive)}
+.hf h2,.hf h3,.hf .num{color:var(--parch)}
+.hf p,.hf .arrow,.hf .hf-line{color:#fff}
+.hf .hf-ins .eyebrow,.hf .hf-ic .bl-type{color:#fff}
+.hf .hf-fc,.hf .hf-ic{background:#595A2B;border-color:rgba(236,233,214,.28)}
+.hf .hf-stat,.hf .hf-ins{border-top-color:rgba(236,233,214,.32)}
+.hf a:focus-visible{outline-color:#fff}
+@media (hover:hover){
+  .hf .hf-fc:hover,.hf .hf-ic:hover{box-shadow:0 14px 32px rgba(0,0,0,.28);border-color:rgba(236,233,214,.7)}
+}
