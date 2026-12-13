@@ -2356,3 +2356,64 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 /* Nothing is animated in this table (Garry's option C) */
 html.rv-on .page-our-fees .hero .fee-rows.fx tbody tr,html.rv-on .page-our-fees .hero .fee-rows.fx thead tr{animation:none}
 @media (max-width:760px){.page-our-fees .hero .feecard.fee-rows{padding:19px 15px 19px;margin:0 -16px}}
+
+/* =========================================================
+   Our purpose "Three steps to financial freedom": numbered circles, arrows, balanced cards and the
+   "Who we're for" cue (Garry 13 Dec 2026 16:01 UK "make this a one, two three - maybe the numbers in circles
+   again with arrows from one to the next"; 16:01 UK "sort out the middle one text it is imbalanced - use images
+   if it helps"; 16:02 UK bouncing arrow "who we are for"). Scoped to .steps3 / .step3 / .s3-*.
+   Contrast: white number on olive circle 4.97:1; olive circle on the black card 4.22:1 (non-text, needs 3:1);
+   olive arrows on linen #F5F4EA 4.50:1; questions parchment #ECE9D6 on black 17.19:1; light olive #C9CB8E
+   markers on black 12.42:1; cue label charcoal on linen 15.09:1.
+   ========================================================= */
+.steps3 > .step3{position:relative;display:flex;flex-direction:column}
+.steps3 > .step3 > .s3-num{
+  flex:none;align-self:flex-start;box-sizing:border-box;width:52px;height:52px;border-radius:50%;
+  background:var(--olive);display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:24px;line-height:1;color:#fff;
+}
+.steps3 > .step3 > .s3-ico{flex:none;display:block;width:48px;height:48px;margin-top:24px;color:var(--olive)}
+.steps3 .s3-ico .s3-tile{fill:#ECE9D6}
+.steps3 .s3-ico .s3-fill{fill:#F5F4EA}
+.steps3 > .step3.black > .s3-ico{color:#C9CB8E}
+.steps3 > .step3.black > .s3-ico .s3-tile{fill:#2A2A2A}
+.steps3 > .step3.black > .s3-ico .s3-fill{fill:#1E1E1E}
+.steps3 > .step3 > h3{margin-top:20px}
+/* arrows from one circle to the next: sit in the 32px grid gap, level with the circle centres */
+.steps3 > .step3 > .s3-arrow{
+  position:absolute;top:32px;left:100%;width:32px;height:52px;
+  display:flex;align-items:center;justify-content:center;color:var(--olive);pointer-events:none;
+}
+.steps3 > .step3 > .s3-arrow svg{display:block}
+/* middle card: the three questions as a compact list */
+.steps3 .threeq{font-size:19px!important;line-height:28px!important;margin-top:20px!important;color:var(--parch)}
+.steps3 .threeq .tq{position:relative;padding-left:18px;color:var(--parch)}
+.steps3 .threeq .tq::before{content:"";position:absolute;left:0;top:12px;width:7px;height:7px;border-radius:50%;background:#C9CB8E}
+.steps3 .threeq .tq + .tq{margin-top:10px;padding-top:10px;border-top:1px solid rgba(236,233,214,.18)}
+.steps3 .threeq .tq + .tq::before{top:22px}
+/* "Who we're for" cue */
+.s3-cue{margin:40px 0 0;text-align:center}
+.s3-cue-a{
+  display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--r);
+  color:var(--ink);text-decoration:none;
+}
+.s3-cue-t{font-family:var(--sans);font-size:13px;line-height:1.6;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.s3-cue-a:hover .s3-cue-t{text-decoration:underline;text-underline-offset:4px}
+.s3-cue-arrow{display:block;color:var(--olive)}
+.s3-cue-a:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.s3-cue-arrow.is-bounce{animation:s3-bounce 1.8s ease-in-out infinite}
+@keyframes s3-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+#who-were-for{scroll-margin-top:32px}
+@media (max-width:1023px){
+  /* stacked cards: arrows point down, in the gap under the circle side */
+  .steps3{row-gap:48px}
+  .steps3 > .step3 > .s3-arrow{top:100%;left:24px;width:52px;height:48px}
+  .steps3 > .step3 > .s3-arrow svg{transform:rotate(90deg)}
+  .s3-cue{margin-top:32px}
+}
+@media (max-width:760px){
+  .s3-cue-t{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .s3-cue-arrow.is-bounce{animation:none}
+}

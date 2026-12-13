@@ -724,3 +724,25 @@
     if (location.hash === a.getAttribute('href')) { e.preventDefault(); root.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   });
 })();
+
+
+/* ---------- "Who we're for" cue under the Three steps (Garry 13 Dec 2026 16:02 UK) ----------
+   The down arrow starts a gentle bounce (translateY only) about 4 s after the cue comes into view, then loops.
+   No movement with prefers-reduced-motion or without IntersectionObserver; without JS the cue is a static link. */
+(function () {
+  var arrow = document.querySelector('.s3-cue-arrow');
+  if (!arrow || !('IntersectionObserver' in window)) return;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm && calm.matches) return;
+  var started = false;
+  var io = new IntersectionObserver(function (entries) {
+    if (started || !entries[0].isIntersecting) return;
+    started = true;
+    io.disconnect();
+    setTimeout(function () {
+      if (!(calm && calm.matches)) arrow.classList.add('is-bounce');
+    }, 4000);
+  }, { threshold: 0.6 });
+  io.observe(arrow);
+  if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) arrow.classList.remove('is-bounce'); });
+})();
