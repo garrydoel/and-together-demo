@@ -1946,7 +1946,8 @@ body:is(.t-article,.t-hub,.t-topic) main>section:first-child .btn:hover{box-shad
 body:is(.t-article,.t-hub,.t-topic) main>section:first-child :focus-visible{outline-color:#fff}
 body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
 body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
-body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 0 0 2px #C3C58A}
+/* Selected topic chip on the Insights topic hubs: olive #727337 with white text (4.97:1) and an olive border (Garry 13 Dec 14:57 UK: "make the selected button the olive green"). Unselected chips unchanged. */
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background:var(--olive);color:#fff;border-color:var(--olive);box-shadow:none}
 /* FAQs: olive hero becomes charcoal; the sticky chip strip matches */
 /* About you: bold audience phrases stay visible on charcoal */
 /* Contact steps and profile stats: rules visible on charcoal */
