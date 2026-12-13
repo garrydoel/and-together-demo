@@ -1842,3 +1842,69 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 .ih-hero .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
 .ih-hero .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
 .ih-hero :focus-visible,.ih-hero .chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* =========================================================
+   Our approach first screen: C2 layout (Garry 13 Dec 13:04 UK, "this one"), from UX mock
+   ux-review-13dec/our-approach-balance/src/C2.html. Full-width H1 on two lines at 48px, three pillar cards in a row,
+   active pillar detail in a fixed-height linen band below. Selected card stays black with light text (13:04 UK).
+   ========================================================= */
+.c2br{display:none}
+.page-our-approach .hero.pillars-switch .c-row,.page-our-approach .hero.pillars-switch .c-detail{grid-column:1/-1}
+.page-our-approach .c-row .pillar-tabs{grid-template-columns:1fr;gap:12px}
+.page-our-approach .c-detail.pillars{padding:0;background:none}
+.page-our-approach .c-detail .pillar-panels{border-top:0;padding:20px 24px;background:var(--linen);border-radius:var(--r)}
+@media (min-width:1024px){
+  .c2br{display:inline}
+  .page-our-approach .hero.pillars-switch .c-1-7{grid-column:1/13}
+  .page-our-approach .hero.parch.pillars-switch{padding-top:32px;padding-bottom:48px}
+  .page-our-approach .hero h1.h-52{font-size:48px;line-height:56px}
+  .page-our-approach .hero .kicker{margin-bottom:16px}
+  .page-our-approach .hero .lead{margin-top:16px!important;max-width:none}
+  .page-our-approach .hero.pillars-switch .g{row-gap:24px}
+  .page-our-approach .c-row{padding:24px 32px}
+  .page-our-approach .c-row .eyebrow{margin-bottom:16px}
+  .page-our-approach .c-row .pillar-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  .page-our-approach .c-row .pillars .card,.page-our-approach .c-row .card{padding:16px 24px}
+  .page-our-approach .c-detail .pillar-panels{display:grid;align-items:center;min-height:136px;padding:24px 32px}
+  .page-our-approach .c-detail .pillar-panel{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:48px;font-size:18px;line-height:28px}
+  .page-our-approach .c-detail .pillar-panel p{grid-column:1}
+  .page-our-approach .c-detail .pillar-panel .arrow{grid-column:2;grid-row:1/span 3;margin-top:0;min-height:44px;white-space:nowrap}
+  .page-our-approach .c-detail .pillar-panel .pp-film{grid-column:3;grid-row:1/span 3;margin-left:32px}
+}
+/* cross-fade between pillars: panels stacked in one grid cell, inactive kept in layout but invisible */
+.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panels{display:grid}
+.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,
+.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{grid-area:1/1;display:grid;animation:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear 0s}
+.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{opacity:0;visibility:hidden;transform:translateY(4px);pointer-events:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
+@media (max-width:1023px){
+  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,
+  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{display:block}
+}
+/* selected card: black fades in/out via an overlay (opacity only); light text copy fades in above */
+.page-our-approach .pillar-tab{position:relative;overflow:hidden;transition:box-shadow .18s ease}
+.page-our-approach .pillar-tab.black{background:#fff;color:var(--ink)}
+.page-our-approach .pillar-tab.black .serif{color:var(--olive)}
+.page-our-approach .pillar-tab::before{content:"";position:absolute;inset:0;background:var(--black);opacity:0;transition:opacity .4s ease;pointer-events:none}
+.page-our-approach .pillar-tab.black::before{opacity:1}
+.page-our-approach .pillar-tab>.serif,.page-our-approach .pillar-tab>.sub{position:relative;z-index:1}
+.page-our-approach .pillar-tab .pt-on{position:absolute;inset:0;z-index:2;padding:inherit;opacity:0;transition:opacity .4s ease;pointer-events:none;color:var(--parch)}
+.page-our-approach .pillar-tab .pt-on .serif{display:block;color:#fff}
+.page-our-approach .pillar-tab .pt-on .sub{display:block;font-size:16px;line-height:24px;margin-top:4px}
+.page-our-approach .pillar-tab.black .pt-on{opacity:1}
+.page-our-approach .pillar-tab .pt-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;background:rgba(236,233,214,.55);transform:scaleX(0);transform-origin:left center;opacity:0;pointer-events:none}
+.page-our-approach .pillar-tab.black .pt-prog{opacity:1}
+.page-our-approach .pillar-tab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.page-our-approach .pillar-tab.black:focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px #fff}
+/* pause/play control */
+.page-our-approach .c-row.has-rot{position:relative}
+.pillar-rot{position:absolute;top:18px;right:24px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 8px;border:0;background:none;color:var(--ink);font:600 13px/18px var(--sans);cursor:pointer;border-radius:4px}
+.pillar-rot-ic{display:inline-block;width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.pillar-rot.is-paused .pillar-rot-ic{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.pillar-rot:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+@media (max-width:1023px){.pillar-rot{top:14px;right:14px}}
+@media (prefers-reduced-motion:reduce){
+  .page-our-approach .pillar-tab::before,.page-our-approach .pillar-tab .pt-on,.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{transition:none}
+  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{transform:none}
+  .page-our-approach .pillar-tab .pt-prog{display:none}
+}
+@media (max-width:1023px){.page-our-approach .c-row.has-rot{padding-bottom:52px}.pillar-rot{top:auto;bottom:8px;right:14px}}

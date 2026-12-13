@@ -155,7 +155,9 @@
       sw.classList.add('is-tabs');
       list.setAttribute('role', 'tablist');
       list.setAttribute('aria-labelledby', 'pillars-label');
-      list.setAttribute('aria-orientation', 'vertical');
+      var setOrient = function () { list.setAttribute('aria-orientation', window.matchMedia('(min-width:1024px)').matches ? 'horizontal' : 'vertical'); };
+      setOrient();
+      window.addEventListener('resize', setOrient);
       tabs.forEach(function (tab) {
         tab.setAttribute('role', 'tab');
         tab.setAttribute('aria-controls', 'panel-' + tab.id.replace('tab-', ''));
@@ -174,7 +176,7 @@
         });
         if (focus) tabs[i].focus();
       };
-      var start = 2;
+      var start = 0; /* C2: &plan (left card) selected on load */
       for (var k = 0; k < tabs.length; k++) if (location.hash === '#' + tabs[k].id.replace('tab-', '') + '-tab') start = k;
       select(start, false);
       /* reserve the tallest panel height on desktop so switching doesn't move the page */
@@ -190,6 +192,8 @@
       };
       reserve();
       if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(reserve);
+      sw.pillarSelect = select;
+      sw.pillarTabs = tabs;
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reserve, 120); });
       tabs.forEach(function (tab, i) {
         tab.addEventListener('click', function (e) {
@@ -633,4 +637,146 @@
       try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
     });
   });
+})();
+
+
+/* Our approach C2 rotation (Garry 13 Dec 13:05 UK): &plan first; advance every 3 s with a 400 ms cross-fade;
+   a click/tap holds that pillar for 8 s, then rotation resumes from it. Pauses on hover, keyboard focus inside and
+   off-screen; pause/play button; no auto-advance with reduced motion; never leaves &portfolio while its film plays. */
+(function () {
+  var sw = document.querySelector('.pillars-switch');
+  if (!sw || !sw.pillarSelect) return;
+  var tabs = sw.pillarTabs;
+  var panels = Array.prototype.slice.call(sw.querySelectorAll('.pillar-panel'));
+  var film = document.querySelector('#portfolio-film video');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var STEP = 3000, HOLD = 8000;
+  var cur = Math.max(0, tabs.findIndex(function (t) { return t.classList.contains('black'); }));
+  var timer = null, remaining = STEP, startedAt = 0, userPaused = false, stopped = calm;
+  var hover = false, focusIn = false, inView = true;
+
+  /* light-text copies for the cross-fade of the selected state (decorative, hidden from AT) */
+  tabs.forEach(function (t) {
+    var c = document.createElement('span');
+    c.className = 'pt-on';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = t.innerHTML;
+    t.appendChild(c);
+    var pr = document.createElement('span');
+    pr.className = 'pt-prog';
+    pr.setAttribute('aria-hidden', 'true');
+    t.appendChild(pr);
+  });
+
+  var btn = null;
+  if (!calm) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pillar-rot';
+    btn.setAttribute('aria-label', 'Pause automatic pillar rotation');
+    btn.innerHTML = '<span aria-hidden="true" class="pillar-rot-ic"></span><span class="pillar-rot-tx" aria-hidden="true">Pause</span>';
+    var lab = sw.querySelector('#pillars-label');
+    lab.parentNode.insertBefore(btn, lab.nextSibling);
+    lab.parentNode.classList.add('has-rot');
+  }
+
+  function filmPlaying() { return !!(film && !film.paused && !film.ended && film.currentTime > 0); }
+  function blocked() { return userPaused || stopped || hover || focusIn || !inView || document.hidden; }
+  function clear() { if (timer) { clearTimeout(timer); timer = null; remaining -= Date.now() - startedAt; if (remaining < 0) remaining = 0; } }
+  function arm(ms) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (typeof ms === 'number') remaining = ms;
+    if (stopped || userPaused) return;
+    if (blocked()) return;
+    startedAt = Date.now();
+    timer = setTimeout(tick, remaining);
+  }
+  function progress(ms, run) {
+    tabs.forEach(function (t, j) {
+      var bar = t.querySelector('.pt-prog');
+      bar.style.transition = 'none';
+      bar.style.transform = 'scaleX(0)';
+      if (j === cur && run && !stopped) {
+        void bar.offsetWidth;
+        bar.style.transition = 'transform ' + ms + 'ms linear';
+        bar.style.transform = 'scaleX(1)';
+      }
+    });
+  }
+  function show(i) {
+    cur = i;
+    sw.pillarSelect(i, false);
+    panels.forEach(function (pn, j) {
+      if (j === i) { pn.removeAttribute('aria-hidden'); pn.removeAttribute('inert'); }
+      else { pn.setAttribute('aria-hidden', 'true'); pn.setAttribute('inert', ''); }
+    });
+  }
+  function tick() {
+    timer = null;
+    if (blocked()) { remaining = 0; return; }
+    if (cur === 1 && filmPlaying()) { remaining = 1000; arm(); return; }
+    show((cur + 1) % tabs.length);
+    arm(STEP);
+    progress(STEP, true);
+  }
+  function sync() {
+    if (stopped) return;
+    if (blocked()) { clear(); progress(0, false); }
+    else if (!timer) { if (remaining <= 0) remaining = STEP; arm(); progress(remaining, true); }
+  }
+
+  /* user click / tap / keyboard choice: show it, hold 8 s, then resume from there */
+  function userChose(i) {
+    if (timer) { clearTimeout(timer); timer = null; }
+    show(i);
+    if (stopped) return;
+    remaining = HOLD;
+    arm();
+    progress(HOLD, !blocked() && !userPaused);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      userChose(i);
+    });
+    t.addEventListener('keydown', function (e) {
+      if (['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End',' ','Spacebar'].indexOf(e.key) === -1) return;
+      setTimeout(function () {
+        var k = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
+        if (k >= 0 && k !== cur) userChose(k);
+        else if (k === cur) { /* same tab re-selected: still a choice */ userChose(k); }
+      }, 0);
+    });
+  });
+
+  var block = sw;
+  var hov = 0;
+  Array.prototype.forEach.call(sw.querySelectorAll('.c-row, .c-detail'), function (el) {
+    el.addEventListener('mouseenter', function () { hov++; hover = true; sync(); });
+    el.addEventListener('mouseleave', function () { hov = Math.max(0, hov - 1); hover = hov > 0; sync(); });
+  });
+  block.addEventListener('focusin', function (e) {
+    if (btn && (e.target === btn || btn.contains(e.target))) return;
+    if (e.target.matches && e.target.matches(':focus-visible')) { focusIn = true; sync(); }
+  });
+  block.addEventListener('focusout', function () { setTimeout(function () { if (!block.contains(document.activeElement) || document.activeElement === btn) { focusIn = false; sync(); } }, 0); });
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.2 }).observe(sw.querySelector('.pillar-tabs'));
+  }
+  if (film) {
+    film.addEventListener('pause', sync);
+    film.addEventListener('ended', sync);
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      userPaused = !userPaused;
+      btn.setAttribute('aria-label', userPaused ? 'Play automatic pillar rotation' : 'Pause automatic pillar rotation');
+      btn.classList.toggle('is-paused', userPaused);
+      btn.querySelector('.pillar-rot-tx').textContent = userPaused ? 'Play' : 'Pause';
+      if (userPaused) { clear(); progress(0, false); } else { sync(); }
+    });
+  }
+  show(cur);
+  if (!stopped) { remaining = STEP; arm(); progress(STEP, !blocked()); }
 })();
