@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static demo pages from build/pages/*.html.
 
-Shared header, mobile menu and footer live here so all 8 pages stay identical.
+Shared header, mobile menu and footer live here so every page stays identical.
 Run from the repo root:  python3 build/build.py
 Page bodies use these tokens:  {{R}} = path prefix to the site root ("" or "../"),
 {{HOME}} = link to the homepage ("./" or "../").
@@ -27,6 +27,8 @@ SITE = [
      "Great advice should be accessible, aligned and fair, with no hidden costs or nasty surprises.", False),
     ("faqs", "faqs", "FAQs – &amp;together (Demo)", "what",
      "Everything you might want to know before working with us, grouped so you can find your question fast.", False),
+    ("about-you", "about-you", "About you – &amp;together (Demo)", "aboutyou",
+     "We specialise in helping creative entrepreneurs turn business success into personal financial freedom.", False),
     ("contact", "contact", "Book your 15-minute call – &amp;together (Demo)", "contact",
      "In 15 minutes, we'll get to know you and check we're the right fit. If it makes sense for you, we'll book a 90-minute deep dive into your finances.", False),
 ]
@@ -53,17 +55,17 @@ def header(slug, R, HOME, section, dark):
                 f'<span{on(key)}>{label}<sup>(3)</sup></span></button>'
                 f'<ul class="dd-menu" id="dd-{key}">{lis}</ul></li>')
 
-    nav = (f'<ul class="nav-list"><li><a {INERT}>About you</a></li>'
+    nav = (f'<ul class="nav-list"><li><a href="{R}about-you/"{on("aboutyou")}{cur(slug, "about-you")}>About you</a></li>'
            + dd("about", "About us", ABOUT) + dd("what", "What we do", WHAT)
-           + f'<li><a {INERT}>&amp;insights</a></li>'
+           + f'<li><a href="{R}insights/"{on("insights")}{cur(slug, "insights")}>&amp;insights</a></li>'
            + f'<li><a href="{R}contact/"{on("contact")}{cur(slug, "contact")}>Contact</a></li></ul>')
 
     msub = lambda items: "".join(f'<li class="s"><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
     mmenu = (f'<div class="mmenu" id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">'
              f'<div class="mh"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-white.svg" alt="&amp;together" width="100" height="24"></a>'
              f'<button type="button" class="mclose" aria-label="Close menu">✕</button></div>'
-             f'<nav aria-label="Mobile"><ul class="mlist"><li><a {INERT}>About you</a></li><li><span>About us</span></li>{msub(ABOUT)}'
-             f'<li><span>What we do</span></li>{msub(WHAT)}<li><a {INERT}>&amp;insights</a></li>'
+             f'<nav aria-label="Mobile"><ul class="mlist"><li><a href="{R}about-you/"{cur(slug, "about-you")}>About you</a></li><li><span>About us</span></li>{msub(ABOUT)}'
+             f'<li><span>What we do</span></li>{msub(WHAT)}<li><a href="{R}insights/"{cur(slug, "insights")}>&amp;insights</a></li>'
              f'<li><a href="{R}contact/"{cur(slug, "contact")}>Contact</a></li></ul></nav>'
              f'<div class="mlast"><a class="navcta" href="{cta}">Book a call</a></div></div>')
 
@@ -78,8 +80,8 @@ def header(slug, R, HOME, section, dark):
 
 
 def footer(R, HOME):
-    links = [(None, "About you"), ("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team"),
-             ("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs"), (None, "&amp;insights"),
+    links = [("about-you", "About you"), ("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team"),
+             ("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs"), ("insights", "&amp;insights"),
              ("contact", "Contact")]
     row = "".join(f'<li><a href="{R}{s}/">{t}</a></li>' if s else f'<li><a {INERT}>{t}</a></li>' for s, t in links)
     row += '<li class="email">hello@and-together.co.uk</li>'
@@ -90,9 +92,10 @@ def footer(R, HOME):
 '''
 
 
-def page(slug, outdir, title, section, desc, dark):
-    R = "" if not outdir else "../"
-    HOME = "./" if not outdir else "../"
+def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls=""):
+    depth = outdir.count("/") + 1 if outdir else 0
+    R = "../" * depth
+    HOME = R or "./"
     body = (PAGES / f"{slug}.html").read_text(encoding="utf-8").replace("{{R}}", R).replace("{{HOME}}", HOME)
     html = f'''<!doctype html>
 <html lang="en-GB">
@@ -106,8 +109,9 @@ def page(slug, outdir, title, section, desc, dark):
 <link rel="preload" href="{R}assets/fonts/LibreCaslonText-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{R}assets/css/site.css">
 <script src="{R}assets/js/site.js" defer></script>
+{extra_head}
 </head>
-<body class="page-{slug}">
+<body class="page-{slug}{(" " + bodycls) if bodycls else ""}">
 {header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
 {body.strip()}
 </main>
@@ -123,3 +127,8 @@ def page(slug, outdir, title, section, desc, dark):
 if __name__ == "__main__":
     for p in SITE:
         page(*p)
+    import json
+    extra = ROOT / "build" / "extra-pages.json"   # written by build/gen_insights.py (About you aside: &insights hub, topics, articles)
+    if extra.exists():
+        for p in json.load(open(extra, encoding="utf-8")):
+            page(*p)
