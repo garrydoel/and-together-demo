@@ -2323,3 +2323,34 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
   .cta-band .wrap{padding-top:8px;padding-bottom:64px;margin-top:-24px}
   .cta-band .btn{width:100%}
 }
+
+/* =========================================================
+   Our fees "Five rules we follow on fees": UX/UI Designer option B (Garry 13 Dec 2026 15:54 UK "ok this one please").
+   52px solid olive circles with white Libre Caslon numbers (the existing numbers in the <ol>), one step-track line behind them;
+   tablet (3 + 2 wrap) one track per row; mobile a vertical track. Decorative lines only. No motion added.
+   ========================================================= */
+.rules5{position:relative}
+.rules5::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule)}
+.rules5 > .rule{position:relative;border-top-color:transparent;padding-top:50px!important}
+.rules5 > .rule > .num.sm{
+  position:absolute;left:0;top:0;
+  transform:translateY(calc(-50% - 0.5px));
+  box-sizing:border-box;width:52px;height:52px;border-radius:50%;
+  background:var(--olive);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:24px;line-height:1;color:#fff;
+}
+.rules5 > .rule > h3{margin-top:0!important}
+@media (min-width:761px) and (max-width:1023px){
+  .rules5::before{display:none}
+  .rules5 > .rule{border-top-color:var(--rule)}
+  .rules5 > .rule::after{content:"";position:absolute;top:-1px;left:100%;width:32px;height:1px;background:var(--rule)}
+  .rules5 > .rule:nth-child(3)::after,.rules5 > .rule:nth-child(5)::after{display:none}
+}
+@media (max-width:760px){
+  .rules5::before{left:25.5px;right:auto;top:26px;bottom:26px;width:1px;height:auto}
+  .rules5 > .rule{padding:0 0 32px 76px!important;min-height:84px}
+  .rules5 > .rule:last-child{padding-bottom:0!important}
+  .rules5 > .rule > .num.sm{top:0;transform:none}
+  .rules5 > .rule > h3{margin-top:0!important;padding-top:12px}
+}
