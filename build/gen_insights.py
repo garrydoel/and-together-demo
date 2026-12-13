@@ -146,9 +146,9 @@ def chips(current=None):
             out += f'<a class="chip on" href="{{{{R}}}}insights/{slug}/" aria-current="page">{e(name)}</a>'
         else:
             out += f'<a class="chip" href="{{{{R}}}}insights/{slug}/">{e(name)}</a>'
-    # Videos chip at the end of every topic sub-hub, as on the main &insights hub (Garry 13 Dec 18:13 UK "videos vanished from the end of these filters").
-    if current:
-        out += '<a class="chip" href="{{R}}insights/videos/">Videos</a>'
+    # Videos chip at the end of every topic sub-hub (Garry 13 Dec 18:13 UK "videos vanished from the end of these filters")
+    # and of the main &insights hub, so a --force rebuild keeps it there too.
+    out += '<a class="chip" href="{{R}}insights/videos/">Videos</a>'
     return f'<nav class="chips" aria-label="Insights topics">{out}</nav>'
 
 EXTRA = []   # slug, outdir, title, section, desc, dark, extra_head, bodycls
@@ -180,7 +180,7 @@ EXTRA.append(("insights", "insights", "&amp;insights – &amp;together (Demo)", 
 
 # ---------------- TOPIC PAGES ----------------
 for key, name, slug, ids in CATS:
-    topic = f'''<section class="hero hero-topic"><div class="wrap g" style="align-items:center">
+    topic = f'''<section class="hero hero-topic ampband"><span class="amp-mark" aria-hidden="true">&amp;</span><div class="wrap g" style="align-items:center">
 <div class="c-1-13"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{{{R}}}}">Home</a></li><li><a href="{{{{R}}}}insights/">&amp;insights</a></li><li aria-current="page">{e(name)}</li></ol></nav></div>
 <div class="c-1-8"><p class="kicker"><span>Topic</span><span>{len(ids)} articles</span></p>
 <h1 class="h1-wrap">{e(name)}</h1>

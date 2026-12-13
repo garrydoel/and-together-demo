@@ -1722,11 +1722,11 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 /* =========================================================
    HOME black band: "Have I got enough?" and "Is work optional?" on one heading line, third question below
    (Garry 13 Dec 12:45 UK). Same type, size and colours. Gap after the first "?" = one normal space +
-   a 0.75em margin (about an em in total, wider than two spaces), kept even when the line wraps.
+   a 0.75em margin (about an em in total, wider than two spaces); halved to 0.375em (Garry 13 Dec 21:14 UK "please cut it in half"), kept even when the line wraps.
    Scoped to #beat-3; Our purpose's three questions are unchanged.
    ========================================================= */
 #beat-3 .hq-two .tq{display:inline}
-#beat-3 .hq-two .tq:first-child{margin-right:.75em}
+#beat-3 .hq-two .tq:first-child{margin-right:.375em}
 #beat-3 .hq-two .tq:last-child{display:block}
 /* Keep "Is work optional?" together so "Is" is never left alone at the end of a line on narrow screens */
 #beat-3 .hq-two .tq:nth-child(2){white-space:nowrap}
@@ -2508,3 +2508,52 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .ay-cue{margin:0;padding:0 0 56px;background:#fff}
 #ready-to-build-your-plan{scroll-margin-top:32px}
 @media (max-width:760px){.ay-cue{padding-bottom:40px}}
+
+/* Three steps step 2 list: no gap between the three questions, so more space is left below the list
+   (Garry 13 Dec 2026 21:08 UK "please remove the gap between these three" / "so it will give more space below").
+   Item margins and padding removed and the thin divider lines dropped (they need gaps to read). Dots, 19px Caslon and wording unchanged.
+   Cards keep equal height on desktop, so the freed space shows below the list. */
+.steps3 .threeq .tq + .tq{margin-top:0;padding-top:0;border-top:0}
+/* Keep the freed 42px (2 gaps x 21px) inside the card, below the list, so the card keeps its previous height. */
+.steps3 .threeq{padding-bottom:42px}
+
+/* Our purpose "Who we're for" panels (Garry 13 Dec 2026 21:09 UK "please move the "+"'s above the words, and also come up with a title in the olive green that works here").
+   Desktop: the + on each collapsed strip moves from the bottom to the top, and the vertical label starts below it.
+   Below 1024px the + stays on the right of each horizontal row, as before.
+   Each open panel gets an olive (#727337, 4.97:1 on white) Libre Caslon h3 above the short olive rule.
+   "From business success to personal freedom" (given by Garry); the other two use only words from their own panel text. */
+/* Heading first, then the short olive rule (the rule is .pp-txt::before), then the body text. */
+.pp-txt:has(> .pp-title){display:flex;flex-direction:column}
+.pp-txt:has(> .pp-title)::before{order:1}
+.pp-txt:has(> .pp-title) > p{order:2}
+.pp-title{font-family:var(--serif);font-weight:400;font-size:40px;line-height:48px;letter-spacing:-0.02em;color:#727337;margin:0 0 24px}
+@media (min-width:1024px){
+  .pp.is-js .pp-btn{padding-top:104px}
+  .pp.is-js .pp-item:not(.is-open) .pp-btn::after{top:32px;bottom:auto}
+  .pp.is-js .pp-title{font-size:36px;line-height:44px;margin-bottom:20px}
+  .pp.is-js .pp-txt{padding-top:0}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .pp.is-js .pp-title{font-size:32px;line-height:40px}
+}
+@media (max-width:1023px){
+  .pp-title{font-size:32px;line-height:40px;margin-bottom:20px}
+}
+@media (max-width:760px){
+  .pp-title{font-size:28px;line-height:36px;margin-bottom:16px}
+}
+
+/* & watermarks a little less prominent: opacity x 0.75, so each & is a quarter closer to its background
+   (Garry 13 Dec 2026 21:13 UK "make it a bit less prominent on all - maybe just a little less colour difference to the background").
+   One shared factor. Old -> new: .amp-mark .08 -> .06; .amp-right .05 -> .0375; Our story quote .07 -> .0525;
+   Our fees quote .09 -> .0675; About you dark band .06 -> .045; profile quotes .06 -> .045;
+   Our team dark card .te-amp .06 -> .045; Beyond finance .bf-amp .07 -> .0525.
+   Topic sub-hub heroes get the same & as the &insights hub (same request). */
+:root{--amp-soft:.75}
+.amp-mark{opacity:calc(.08 * var(--amp-soft))}
+.amp-right .amp-mark{opacity:calc(.05 * var(--amp-soft))}
+.st-quote .amp-mark{opacity:calc(.07 * var(--amp-soft))}
+.fee-q .amp-mark{opacity:calc(.09 * var(--amp-soft))}
+.ay-dark .amp-mark,.pf-quote-sec.charcoal .amp-mark{opacity:calc(.06 * var(--amp-soft))}
+.te-amp{opacity:calc(.06 * var(--amp-soft))}
+.bf-amp{opacity:calc(.07 * var(--amp-soft))}
