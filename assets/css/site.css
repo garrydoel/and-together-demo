@@ -2247,3 +2247,79 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 
 /* Our approach bottom panel text matches the pillar card descriptions (Garry 13 Dec 15:44 UK): Inter 16px / 400 / 24px at every width */
 @media (min-width:1024px){.page-our-approach .c-detail .pillar-panel{font-size:16px;line-height:24px}}
+
+/* =========================================================
+   About you: "Your challenges / How we help" tabs (Garry 13 Dec 2026 15:46 UK "that is so much better", UX/UI Designer mockup).
+   All selectors scoped to .ay-tabs. Without JavaScript both panels are shown stacked and the tab list is hidden.
+   Motion: opacity only; none under prefers-reduced-motion.
+   ========================================================= */
+.ay-tabs{background:#fff;padding:88px 0 112px}
+.ay-tabs-list{display:none}
+.ay-tabs.js .ay-tabs-list{display:flex;gap:12px;margin-bottom:48px}
+.ay-tabs-tab{font:600 16px/1 var(--sans);letter-spacing:.005em;height:52px;min-width:212px;padding:0 28px;border-radius:var(--r);border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.ay-tabs-tab:hover{background:var(--linen)}
+.ay-tabs-tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.ay-tabs-tab[aria-selected="true"]:hover{background:var(--ink)}
+.ay-tabs-tab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.ay-tabs-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;align-items:stretch}
+.ay-tabs-photo{grid-column:1/6;position:relative;border-radius:var(--r);overflow:hidden;min-height:560px;background:var(--parch)}
+.ay-tabs-photo picture,.ay-tabs-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ay-tabs-ph{position:absolute;inset:0}
+.ay-tabs.js .ay-tabs-ph{opacity:0;transition:opacity .5s ease}
+.ay-tabs.js .ay-tabs-ph.on{opacity:1}
+.ay-tabs:not(.js) .ay-tabs-ph[data-ph="1"]{display:none}
+.ay-tabs-panels{grid-column:7/13;display:grid;align-content:start}
+.ay-tabs.js .ay-tabs-panel{grid-area:1/1;visibility:hidden;opacity:0}
+.ay-tabs.js .ay-tabs-panel.on{visibility:visible;opacity:1;animation:ayTabsIn .45s ease both}
+.ay-tabs:not(.js) .ay-tabs-panel+.ay-tabs-panel{margin-top:64px;padding-top:48px;border-top:1px solid var(--rule)}
+@keyframes ayTabsIn{from{opacity:0}to{opacity:1}}
+.ay-tabs-panel{scroll-margin-top:32px}
+.ay-tabs-panel .ay-tabs-p{margin-top:20px}
+.ay-tabs-panel p+p{margin-top:16px}
+.ay-tabs-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.ay-tabs-card{display:flex;align-items:center;gap:16px;border:1px solid var(--rule);border-radius:var(--r);background:#fff;padding:16px 20px 16px 16px;min-height:80px}
+.ay-tabs-card .ic{flex:none}
+.ay-tabs-card span{font-size:17px;line-height:24px;font-weight:500;color:var(--ink)}
+.ay-tabs-card span::first-letter{text-transform:uppercase}
+.ay-tabs-pull{margin:40px 0 0;border-left:3px solid var(--olive);padding:2px 0 2px 28px}
+.ay-tabs-pull p{font-family:var(--serif);font-size:32px;line-height:42px;letter-spacing:-0.015em;color:var(--ink);margin:0}
+.ay-tabs-more{margin-top:28px}
+@media (max-width:900px){
+  .ay-tabs{padding:48px 0 64px}
+  .ay-tabs.js .ay-tabs-list{gap:8px;margin-bottom:28px}
+  .ay-tabs-tab{flex:1;min-width:0;padding:0 8px;height:52px;font-size:15px}
+  .ay-tabs-grid{display:block}
+  .ay-tabs.js .ay-tabs-panel{display:none}
+  .ay-tabs.js .ay-tabs-panel.on{display:block}
+  .ay-tabs-photo{min-height:0;aspect-ratio:1/1;margin-bottom:32px}
+  .ay-tabs-photo img{object-position:50% 55%}
+  .ay-tabs-cards{grid-template-columns:1fr;gap:12px}
+  .ay-tabs-pull{margin-top:32px;padding-left:20px}
+  .ay-tabs-pull p{font-size:24px;line-height:33px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ay-tabs-tab,.ay-tabs.js .ay-tabs-ph{transition:none}
+  .ay-tabs.js .ay-tabs-panel.on{animation:none}
+}
+
+/* =========================================================
+   Closing band, site-wide (Garry 13 Dec 2026 15:47 UK "oh no, this one is much much better", UX/UI Designer mockup).
+   build.py adds .cta-band to the last .dark.breather of every page: mountain photo fading in from the right (CSS mask),
+   short olive rule above the heading, and the "No jargon, no sales pitch" tick line as two outlined tick chips.
+   Text stays on solid black. Static; no motion added.
+   ========================================================= */
+.dark.breather.cta-band{position:relative;background:#000;color:var(--parch);overflow:hidden;min-height:480px;display:flex;align-items:center;padding:0}
+.cta-band .cta-img{position:absolute;top:0;right:0;bottom:0;width:60%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 30%,#000 75%)}
+.cta-band .cta-img picture,.cta-band .cta-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(1.4) contrast(1.05) saturate(1.1)}
+.cta-band .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:96px}
+.cta-band .cta-rule{display:block;width:56px;height:3px;background:var(--olive);margin-bottom:28px}
+.cta-band .ticks.cta-chips{gap:12px;margin-top:28px}
+.cta-band .ticks.cta-chips span{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 16px 6px 12px;border:1px solid rgba(236,233,214,.45);border-radius:999px;font-size:14px;line-height:20px;font-weight:500;color:var(--parch)}
+.cta-band .ticks.cta-chips span::before{margin-right:0;color:var(--parch)}
+.cta-band :focus-visible{outline-color:#fff}
+@media (max-width:760px){
+  .dark.breather.cta-band{display:block;min-height:0;padding:0}
+  .cta-band .cta-img{position:relative;width:100%;height:220px;right:auto;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%)}
+  .cta-band .wrap{padding-top:8px;padding-bottom:64px;margin-top:-24px}
+  .cta-band .btn{width:100%}
+}

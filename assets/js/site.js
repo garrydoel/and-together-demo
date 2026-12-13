@@ -710,3 +710,46 @@
   show(cur);
   if (!stopped) { remaining = STEP; arm(); progress(STEP, !blocked()); }
 })();
+
+/* About you tabs (Garry 13 Dec 15:46 UK). Real ARIA tabs; #how-we-help opens the second tab, #your-challenges the first. */
+(function () {
+  var root = document.querySelector('.ay-tabs');
+  if (!root) return;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  var phs = Array.prototype.slice.call(root.querySelectorAll('.ay-tabs-ph'));
+  var list = root.querySelector('[role="tablist"]');
+  function select(i) {
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i ? 'true' : 'false'); t.tabIndex = j === i ? 0 : -1; });
+    panels.forEach(function (p, j) { p.classList.toggle('on', j === i); });
+    phs.forEach(function (p, j) { p.classList.toggle('on', j === i); });
+  }
+  root.classList.add('js');
+  list.hidden = false;
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = null, k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (k === 'Home') n = 0;
+      else if (k === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(n); tabs[n].focus(); }
+    });
+  });
+  function fromHash(scroll) {
+    var h = location.hash.replace('#', '');
+    var i = h === 'how-we-help' ? 1 : h === 'your-challenges' ? 0 : -1;
+    if (i < 0) return;
+    select(i);
+    if (scroll) root.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }
+  fromHash(!!location.hash);
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#how-we-help"], a[href="#your-challenges"]');
+    if (!a) return;
+    select(a.getAttribute('href') === '#how-we-help' ? 1 : 0);
+    if (location.hash === a.getAttribute('href')) { e.preventDefault(); root.scrollIntoView({ block: 'start', behavior: 'auto' }); }
+  });
+})();

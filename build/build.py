@@ -7,6 +7,7 @@ Page bodies use these tokens:  {{R}} = path prefix to the site root ("" or "../"
 {{HOME}} = link to the homepage ("./" or "../").
 """
 from pathlib import Path
+import re
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "build" / "pages"
@@ -110,11 +111,34 @@ def footer(R, HOME, credit=""):
 '''
 
 
+# Closing band, site-wide (Garry 13 Dec 2026 15:47 UK "oh no, this one is much much better"): the last .dark.breather of every
+# page gets the mountain photo (fading in from the right), a short olive rule above its heading, and the existing
+# "No jargon, no sales pitch" tick line as two outlined tick chips. Headings, buttons, links and wording stay as they are.
+CTA_IMG = ('<div class="cta-img" aria-hidden="true"><picture><source srcset="{R}assets/img/hero-mountains-1920.webp" type="image/webp">'
+           '<img src="{R}assets/img/hero-mountains-1920.jpg" alt="" width="1920" height="1452" loading="lazy" decoding="async"></picture></div>')
+def cta_band(body, R):
+    starts = [m.start() for m in re.finditer(r'<section\b', body)]
+    if not starts: return body
+    a = starts[-1]
+    b = body.index('</section>', a) + len('</section>')
+    sec = body[a:b]
+    m = re.match(r'<section class="(dark breather[^"]*)"', sec)
+    if not m: return body
+    sec = sec.replace(m.group(0), '<section class="' + m.group(1) + ' cta-band"', 1)
+    gt = sec.index('>') + 1
+    sec = sec[:gt] + CTA_IMG.replace('{R}', R) + sec[gt:]
+    h = re.search(r'<h2\b', sec)
+    if h: sec = sec[:h.start()] + '<span class="cta-rule" aria-hidden="true"></span>' + sec[h.start():]
+    sec = sec.replace('<div class="ticks"><span>No jargon, no sales pitch</span></div>',
+                      '<div class="ticks cta-chips"><span>No jargon</span><span>No sales pitch</span></div>')
+    return body[:a] + sec + body[b:]
+
 def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls=""):
     depth = outdir.count("/") + 1 if outdir else 0
     R = "../" * depth
     HOME = R or "./"
     body = (PAGES / f"{slug}.html").read_text(encoding="utf-8").replace("{{R}}", R).replace("{{HOME}}", HOME)
+    body = cta_band(body, R)
     html = f'''<!doctype html>
 <html lang="en-GB">
 <head>
