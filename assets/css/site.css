@@ -1782,3 +1782,12 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 @media (hover:hover){
   .hf .hf-fc:hover,.hf .hf-ic:hover{border-color:rgba(30,30,30,.35)}
 }
+
+/* =========================================================
+   UX fixes A-E (Garry 13 Dec 12:49 UK "Do A ... D - yes do"; E 12:50 UK "ok, yes do this")
+   D. Our approach: the six &portfolio principle headings in charcoal #1E1E1E (olive numbers kept).
+   E. Mohneet profile: "LifeStrategy funds" tag on the merged Multi-Asset team timeline card (as the UX mock).
+   ========================================================= */
+#portfolio-principles h3{color:var(--ink)}
+.tl-card .tl-tag{display:inline-block;margin-top:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:5px 10px}
+.tbc[hidden]{display:none}  /* UX fix A1: hidden must beat .tbc{display:inline} */
