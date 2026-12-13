@@ -1755,3 +1755,30 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
   .pf-fx [data-pf-motion] *{animation:none!important}
   .pf-quote-sec.charcoal .pf-quote::before{transition:none;transform:none!important}
 }
+
+/* =========================================================
+   HOME black band: "Have I got enough?" and "Is work optional?" on one heading line, third question below
+   (Garry 13 Dec 12:45 UK). Same type, size and colours. Gap after the first "?" = one normal space +
+   a 0.75em margin (about an em in total, wider than two spaces), kept even when the line wraps.
+   Scoped to #beat-3; Our purpose's three questions are unchanged.
+   ========================================================= */
+#beat-3 .hq-two .tq{display:inline}
+#beat-3 .hq-two .tq:first-child{margin-right:.75em}
+#beat-3 .hq-two .tq:last-child{display:block}
+/* Keep "Is work optional?" together so "Is" is never left alone at the end of a line on narrow screens */
+#beat-3 .hq-two .tq:nth-child(2){white-space:nowrap}
+
+/* =========================================================
+   HOME "Built by founders": the five cards (two founder cards, three &insights cards) in light parchment
+   (Garry 13 Dec 12:45 UK: "change the colours of these boxes to the light green").
+   Card #ECE9D6; text charcoal #1E1E1E (13.65:1); founder names olive #727337 (24px/21px, weight 600 = large text, 4.07:1, needs 3:1).
+   Focus ring charcoal, offset 4px so it sits on the olive (3.35:1, needs 3:1); hover lift kept.
+   ========================================================= */
+.hf .hf-fc,.hf .hf-ic{background:var(--parch);border-color:rgba(30,30,30,.12);color:var(--ink)}
+.hf .hf-fc h3{color:var(--olive)}
+.hf .hf-line,.hf .hf-fc .arrow,.hf .hf-ic,.hf .hf-ic-t,.hf .hf-arr{color:var(--ink)}
+.hf .hf-ic .bl-type{color:var(--ink)}
+.hf .hf-fc:focus-visible,.hf .hf-ic:focus-visible{outline-color:var(--ink)}
+@media (hover:hover){
+  .hf .hf-fc:hover,.hf .hf-ic:hover{border-color:rgba(30,30,30,.35)}
+}
