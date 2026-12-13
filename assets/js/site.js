@@ -54,38 +54,62 @@
     if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
   }
 
-  /* ---------- Desktop dropdowns ---------- */
+  /* ---------- Desktop dropdowns ----------
+     Garry 13 Dec 12:10 UK: the "About us" / "What we do" label is a link; a separate chevron button (.dd-toggle) opens the submenu.
+     Hover and keyboard focus within the item also show it. aria-expanded mirrors whether the submenu is visible. */
   var dds = doc.querySelectorAll('.dd');
+  var hoverable = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  var sync = function (dd) {
+    var btn = dd.querySelector('.dd-toggle');
+    var vis = !dd.classList.contains('dd-closed') && (dd.classList.contains('open') || dd.contains(doc.activeElement) ||
+      (hoverable && dd.matches(':hover')));
+    btn.setAttribute('aria-expanded', String(!!vis));
+  };
   var closeAll = function (except) {
     Array.prototype.forEach.call(dds, function (dd) {
       if (dd === except) return;
       dd.classList.remove('open');
-      dd.querySelector('.dd-btn').setAttribute('aria-expanded', 'false');
+      sync(dd);
     });
   };
   Array.prototype.forEach.call(dds, function (dd) {
-    var btn = dd.querySelector('.dd-btn');
+    var btn = dd.querySelector('.dd-toggle');
     btn.addEventListener('click', function () {
-      var open = !dd.classList.contains('open');
+      var vis = btn.getAttribute('aria-expanded') === 'true';
       closeAll(dd);
-      dd.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
+      if (vis) { dd.classList.remove('open'); dd.classList.add('dd-closed'); }
+      else { dd.classList.add('open'); dd.classList.remove('dd-closed'); }
+      sync(dd);
     });
     dd.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         dd.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.focus();
-        /* :focus-within keeps it visible while focus stays on the button; blur-safe hide */
         dd.classList.add('dd-closed');
+        btn.focus();
+        sync(dd);
       }
     });
+    dd.addEventListener('focusin', function () { sync(dd); });
     dd.addEventListener('focusout', function (e) {
-      if (!dd.contains(e.relatedTarget)) { dd.classList.remove('open', 'dd-closed'); btn.setAttribute('aria-expanded', 'false'); }
+      if (!dd.contains(e.relatedTarget)) { dd.classList.remove('open', 'dd-closed'); }
+      setTimeout(function () { sync(dd); }, 0);
     });
-    dd.addEventListener('mouseleave', function () { dd.classList.remove('dd-closed'); });
+    dd.addEventListener('mouseenter', function () { sync(dd); });
+    dd.addEventListener('mouseleave', function () { dd.classList.remove('dd-closed'); sync(dd); });
   });
   doc.addEventListener('click', function (e) { if (!e.target.closest('.dd')) closeAll(null); });
+
+  /* ---------- Mobile menu groups: chevron expands/collapses the sub-pages; the label navigates ---------- */
+  Array.prototype.forEach.call(doc.querySelectorAll('.m-toggle'), function (btn) {
+    var grp = btn.getAttribute('data-grp');
+    var items = doc.querySelectorAll('.mlist li.s[data-grp="' + grp + '"]');
+    var set = function (open) {
+      btn.setAttribute('aria-expanded', String(open));
+      Array.prototype.forEach.call(items, function (li) { li.hidden = !open; });
+    };
+    set(true); /* same as before: sub-pages listed when the menu opens */
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+  });
 
   /* ---------- FAQ accordion (only items with an answer in the design) ---------- */
   Array.prototype.forEach.call(doc.querySelectorAll('.q[aria-controls]'), function (btn) {

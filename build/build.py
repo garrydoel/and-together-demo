@@ -50,6 +50,10 @@ def cur(slug, s):
     return ' aria-current="page"' if slug == s else ""
 
 
+MCHEV = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
+         'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>')
+
+
 def header(slug, R, HOME, section, dark):
     logo = "04-logo-white.svg" if dark else "04-logo-olive.svg"
     cta = "#booking" if slug == "contact" else f"{R}contact/"
@@ -57,23 +61,26 @@ def header(slug, R, HOME, section, dark):
     def on(s):
         return ' class="on"' if section == s else ""
 
-    def dd(key, label, items):
+    def dd(key, label, items, top):
+        # Garry 13 Dec 12:10 UK: the label is a link to the section's first page; a separate chevron button opens the submenu.
         lis = "".join(f'<li><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
-        return (f'<li class="dd"><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-{key}">'
-                f'<span{on(key)}>{label}<sup>(3)</sup></span></button>'
+        chev = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" '
+                'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>')
+        return (f'<li class="dd"><a class="dd-link" href="{R}{top}/"{on(key)}>{label}<sup aria-hidden="true">(3)</sup></a>'
+                f'<button type="button" class="dd-btn dd-toggle" aria-expanded="false" aria-controls="dd-{key}" aria-label="{label} pages">{chev}</button>'
                 f'<ul class="dd-menu" id="dd-{key}">{lis}</ul></li>')
 
     nav = (f'<ul class="nav-list"><li><a href="{R}about-you/"{on("aboutyou")}{cur(slug, "about-you")}>About you</a></li>'
-           + dd("about", "About us", ABOUT) + dd("what", "What we do", WHAT)
+           + dd("about", "About us", ABOUT, "our-story") + dd("what", "What we do", WHAT, "our-approach")
            + f'<li><a href="{R}insights/"{on("insights")}{cur(slug, "insights")}>&amp;insights</a></li>'
            + f'<li><a href="{R}contact/"{on("contact")}{cur(slug, "contact")}>Contact</a></li></ul>')
 
-    msub = lambda items: "".join(f'<li class="s"><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
+    msub = lambda items, grp: "".join(f'<li class="s" data-grp="{grp}"{f" id=\"m-{grp}\"" if i == 0 else ""}><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for i, (s, t) in enumerate(items))
     mmenu = (f'<div class="mmenu" id="mobile-menu" hidden role="dialog" aria-modal="true" aria-label="Menu">'
              f'<div class="mh"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-white.svg" alt="&amp;together" width="100" height="24"></a>'
              f'<button type="button" class="mclose" aria-label="Close menu">✕</button></div>'
-             f'<nav aria-label="Mobile"><ul class="mlist"><li><a href="{R}about-you/"{cur(slug, "about-you")}>About you</a></li><li><span>About us</span></li>{msub(ABOUT)}'
-             f'<li><span>What we do</span></li>{msub(WHAT)}<li><a href="{R}insights/"{cur(slug, "insights")}>&amp;insights</a></li>'
+             f'<nav aria-label="Mobile"><ul class="mlist"><li><a href="{R}about-you/"{cur(slug, "about-you")}>About you</a></li><li class="mgroup"><a href="{R}our-story/">About us</a><button type="button" class="m-toggle" aria-expanded="true" aria-controls="m-about" data-grp="about" aria-label="Show About us pages">{MCHEV}</button></li>{msub(ABOUT, "about")}'
+             f'<li class="mgroup"><a href="{R}our-approach/">What we do</a><button type="button" class="m-toggle" aria-expanded="true" aria-controls="m-what" data-grp="what" aria-label="Show What we do pages">{MCHEV}</button></li>{msub(WHAT, "what")}<li><a href="{R}insights/"{cur(slug, "insights")}>&amp;insights</a></li>'
              f'<li><a href="{R}contact/"{cur(slug, "contact")}>Contact</a></li></ul></nav>'
              f'<div class="mlast"><a class="navcta" href="{cta}">Book a call</a></div></div>')
 
