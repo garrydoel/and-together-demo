@@ -2119,3 +2119,41 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 }
 @media (prefers-reduced-motion:reduce){.hf .hf-ic.icA,.hf .icA .icA-media img,.hf .icA .hf-arr{transition:none!important}.hf .hf-ic.icA:hover{transform:none}.hf .icA:hover .icA-media img{transform:none}}
 @media (max-width:760px){.hf .icA .icA-t{font-size:20px;line-height:28px}.hf .icA .icA-body{padding:16px 20px 20px}}
+
+
+/* =========================================================
+   Article template on all 27 articles (Garry 13 Dec 14:39 UK "Yes to all 27"; preview 52563ad).
+   Charcoal hero comes from the sub-page rule above. Bold published/updated dates, click-to-load player in the hero,
+   "Part of our story" strip, "Questions" (answers are the article's own sentences), related articles.
+   Motion: transform/opacity only; static under reduced motion.
+   ========================================================= */
+.rec-meta{align-items:baseline}
+.rec-meta .rec-d{font-weight:600}
+.rec-meta .rec-d time{font-weight:400}
+.rec-player{margin:0}
+.hero-art .rec-player figcaption{margin-top:12px;color:#fff;opacity:1}
+.ytp-lg{border-radius:var(--r)}
+.ytp-btn picture{display:block;width:100%;height:100%}
+.ytp-lg .play{left:50%;top:50%;bottom:auto;padding:0;background:transparent;border-radius:50%;transform:translate(-50%,-50%)}
+.ytp-lg .play b{width:72px;height:72px;font-size:22px;padding-left:5px;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){.ytp-lg .ytp-btn:hover .play b{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ytp-lg .play b{transition:none}.ytp-lg .ytp-btn:hover .play b{transform:none}}
+.rec-beat{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:40px 0 0;padding:20px 28px;background:var(--linen);border-radius:var(--r)}
+.rec-beat .eyebrow{margin-bottom:4px}
+.rec-beat .serif{font-size:22px;line-height:30px;color:var(--olive-dk);margin:0}
+.artbody .rec-q{padding:0;margin-top:56px}
+.rec-q .eyebrow{margin-bottom:8px}
+.rec-q h2{font-size:32px;line-height:40px;margin:0 0 8px}
+.rec-qa{padding:24px 0;border-top:1px solid var(--rule)}
+.rec-qa:last-child{border-bottom:1px solid var(--rule)}
+.rec-qa h3{font-family:var(--sans);font-size:19px;line-height:28px;font-weight:600;color:var(--ink);margin:0 0 8px}
+.rec-qa p{font-size:18px;line-height:30px;margin:0}
+.rec-rel h2{margin:4px 0 0}
+.rec-rel .agrid{margin-top:28px}
+.rec-more{margin-top:28px}
+@media (max-width:760px){
+  .rec-q h2{font-size:26px;line-height:34px}
+  .rec-qa p{font-size:17px;line-height:27px}
+  .rec-beat{padding:18px 20px}
+  .ytp-lg .play b{width:60px;height:60px;font-size:19px}
+}

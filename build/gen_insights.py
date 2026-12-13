@@ -112,7 +112,9 @@ def balanced_div(src, start):
 BEAT_OF = {"all-eggs-one-basket": 2, "personal-wealth-strategy-essential-when-building-a-business": 2,
            "when-can-i-stop-working-five-decisions-that-could-change-everything": 3, "why-financial-planning-matters-more-than-investments": 3,
            "3726-2": 4, "matts-video": 4, "day-in-the-life-of-a-fund-manager-vanguards-mohneet-dhir": 4,
-           "investing-with-together": 5, "the-power-of-diversification": 5, "why-fees-matter-more-than-you-think": 5}
+           "investing-with-together": 5, "the-power-of-diversification": 5, "why-fees-matter-more-than-you-think": 5,
+           # beats 1 and 7 from the t067/part1-insights-fit.md table (article template rollout, 13 Dec 2026)
+           "the-real-value-of-financial-advice": 1, "choosing-the-right-financial-partner": 7, "the-price-of-advice-the-value-of-partnership": 7}
 BEAT_DEFAULT = {"founders": 2, "investing": 5, "advice": 3, "about": 4}
 
 CTA_CLOSE = '''<section class="dark breather"><div class="wrap g"><div class="c-1-9">
@@ -196,6 +198,10 @@ for key, name, slug, ids in CATS:
                   f"{name.replace('&together', '&amp;together')}: articles, guides, videos and podcasts from &amp;together.", False, "", "t-topic"))
 
 # ---------------- ARTICLES ----------------
+# Article template (T-066, Garry 13 Dec 14:39 UK "Yes to all 27"; preview 52563ad). To regenerate the 27 article pages,
+# delete build/pages/art-*.html and run this script (the overwrite guard only writes missing or unchanged pages).
+QUESTIONS = {k: v for k, v in json.load(open(ROOT / "build" / "article-questions.json", encoding="utf-8")).items() if not k.startswith("_")}
+def qnorm(s): return s.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
 REPORT = {"in_short_dropped": [], "author_tbc": [], "unlinked": UNLINKED, "tbc": TBC}
 BEATS = {}
 def build_article(pid):
@@ -216,9 +222,9 @@ def build_article(pid):
         meta = meta.replace('<span>By <a href="/about-us/">&amp;together</a></span>', '<span>By <span class="grey">Author to be confirmed</span></span>')
         assert meta != before, slug
         REPORT["author_tbc"].append(slug)
-    meta = re.sub(r'(<time [^>]*>.*?</time>)', r'<span>Published \1</span>', meta, count=1)
+    meta = re.sub(r'(<time [^>]*>.*?</time>)', r'<span class="rec-d">Published \1</span>', meta, count=1)
     if dm and dp and dm.group(1)[:10] != dp.group(1)[:10]:
-        meta += f'<span>Updated <time datetime="{dm.group(1)[:10]}">{dfmt(dm.group(1))}</time></span>'
+        meta += f'<span class="rec-d">Updated <time datetime="{dm.group(1)[:10]}">{dfmt(dm.group(1))}</time></span>'
     meta = tbc(relink(meta, slug), slug)
     # in short
     ans = re.search(r'<section class="answer"[^>]*><p class="answer__label">In short</p>(.*?)</section>', main, re.S)
@@ -245,21 +251,51 @@ def build_article(pid):
     for a in re.findall(r'<section class="author[^"]*"[^>]*>.*?</section>', main, re.S):
         g = lambda c: (re.search(rf'<p class="{c}">(.*?)</p>', a, re.S) or [None, ""])[1]
         if "author--org" in a:
-            boxes += ('<section class="authorbox" aria-label="About the author"><div><p class="eyebrow">Author</p>'
+            # Article template (Garry 13 Dec 14:39 UK): no visible author box unless the article names a person
+            boxes += ('<section class="authorbox" hidden aria-label="About the author"><div><p class="eyebrow">Author</p>'
                       '<p class="serif aname grey">Author to be confirmed</p>'
                       f'<p>{g("author__label")} {g("author__name")}. {g("author__role")}</p></div></section>\n')
         else:
             photo = re.search(r'author-[\w-]+\.jpg', a).group(0); copyimg(photo); stem = photo[:-4]
             link = re.search(r'<a class="author__link"[^>]*>(.*?)</a>', a).group(1)
+            prof = re.search(r'<a class="author__link" href="/(about-us/our-team/[\w-]+/)"', a).group(1)
+            assert (ROOT / prof / "index.html").exists(), prof
             boxes += (f'<section class="authorbox has-photo" aria-label="About {ea(plain(g("author__name")))}">'
                       f'<picture class="aphoto"><source srcset="{{{{R}}}}assets/img/insights/{stem}.webp" type="image/webp"><img src="{{{{R}}}}assets/img/insights/{photo}" alt="{ea(plain(g("author__name")))}" width="88" height="88" loading="lazy"></picture>'
                       f'<div><p class="eyebrow">{g("author__label")}</p><p class="serif aname">{g("author__name")}</p><p>{g("author__role")}</p>'
-                      f'<p class="fs15">{tbc(g("author__cred"), slug)}</p><p class="alink"><a class="ulink" href="{{{{R}}}}our-team/">{link}</a></p></div></section>\n')
+                      f'<p class="fs15">{tbc(g("author__cred"), slug)}</p><p class="alink"><a class="ulink" href="{{{{R}}}}{prof}">{link}</a></p></div></section>\n')
     # media
     yt = re.search(r'<span class="video__label">Watch on YouTube · ([^<]+)</span>', main)
     alt = ("Video still: " if yt else "Cover artwork for “") + html.unescape(P["title"]) + ("" if yt else "”")
     cap = f'<figcaption class="grey fs14">{"Podcast" if P["kind"] == "podcast" else "Video"} on YouTube · {e(yt.group(1))}</figcaption>' if yt else ""
     cover = f'<figure class="art-cover">{picture(pid, alt, lazy=False)}{cap}</figure>'
+    ytid = re.search(r'(?:embed/|v=|youtu\.be/)([\w-]{11})', main)
+    if yt and ytid:
+        kind_w = "Podcast" if P["kind"] == "podcast" else "Video"
+        cover = (f'<figure class="art-cover rec-player"><div class="ytp ytp-lg" data-yt="{ytid.group(1)}" data-yt-title="{ea(html.unescape(P["title"]))}">'
+                 f'<button type="button" class="ytp-btn" aria-label="Play {kind_w.lower()}: {ea(html.unescape(P["title"]))}">{picture(pid, "", lazy=False)}'
+                 f'<span class="play" aria-hidden="true"><b>&#9654;</b></span></button></div>'
+                 f'<figcaption class="fs14">{kind_w} on YouTube · {e(yt.group(1))} · press play to watch it here</figcaption></figure>')
+    # Questions: 2-4 Q&As whose answers are the article's own sentences, word for word (build/article-questions.json)
+    questions = ""
+    qa = QUESTIONS.get(slug, [])
+    if len(qa) >= 2:
+        ptxt = plain(prose); nt = qnorm(ptxt); items = ""
+        for q, a in qa[:4]:
+            i0 = nt.find(qnorm(a)); assert i0 >= 0, (slug, a[:60])
+            ans = ptxt[i0:i0 + len(a)]
+            assert "confirm" not in ans.lower(), slug
+            items += f'<div class="rec-qa"><h3>{e(q)}</h3><p>{e(ans)}</p></div>'
+        noun = {"guide": "guide", "video": "video", "podcast": "episode", "press": "article", "article": "article"}[P["kind"]]
+        questions = f'<section class="rec-q" aria-labelledby="rec-q-h"><p class="eyebrow">Questions</p><h2 id="rec-q-h">Questions answered in this {noun}</h2>{items}</section>\n'
+    else:
+        REPORT.setdefault("no_questions", []).append(slug)
+    # Related: three real articles, same topic first (newest first), then the newest from other topics
+    rel = [i for i in latest(CAT_OF[pid][3]) if i != pid]
+    rel += [i for i in latest(DEPLOY) if i != pid and i not in rel]
+    related = (f'<section class="linen p80 rec-rel" aria-labelledby="rec-rel-h"><div class="wrap"><p class="eyebrow">Keep reading</p>'
+               f'<h2 id="rec-rel-h" class="h-36">Related articles</h2><div class="agrid">{"".join(card(i) for i in rel[:3])}</div>'
+               f'<p class="rec-more"><a class="ulink" href="{{{{R}}}}insights/{cslug}/">More on {e(cname)}</a></p></div></section>')
     mins = re.search(r'(\d+) min read', meta)
     kicker = "".join(f'<span>{e(x)}</span>' for x in P["kicker"].split(" · "))
     beat = BEAT_OF.get(slug, BEAT_DEFAULT[key])
@@ -280,7 +316,8 @@ def build_article(pid):
 {answer}<div class="prose">
 {prose}
 </div>
-{transcript}
+<aside class="rec-beat" aria-label="Part of our story"><div><p class="eyebrow">Part of our story</p><p class="serif">@@BEAT{beat}@@</p></div><a class="ulink" href="{{{{R}}}}#beat-{beat}">Back to the story</a></aside>
+{questions}{transcript}
 {boxes}<section class="important" aria-labelledby="imp-h"><h2 id="imp-h">Important information</h2>
 {imp}</section>
 </div>
@@ -288,11 +325,11 @@ def build_article(pid):
 <aside class="c-9-13 rail" aria-label="Next steps"><div class="railin">
 <div class="card bordered"><p class="eyebrow">Talk it through with us</p><p class="fs15" style="line-height:24px">Book a 15-minute intro call. A chance to get to know one another.</p>
 <p style="margin-top:20px"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></p></div>
-<div class="card bordered"><p class="eyebrow">Part of our story</p><p class="fs15" style="line-height:24px">@@BEAT{beat}@@</p>
-<p style="margin-top:16px"><a class="ulink" href="{{{{R}}}}#beat-{beat}">Back to the story</a></p></div>
 <ul class="explore"><li><a class="ulink" href="{{{{R}}}}insights/{cslug}/">More on {e(cname)}</a></li><li><a class="ulink" href="{{{{R}}}}insights/">All &amp;insights</a></li><li><a class="ulink" href="{{{{R}}}}faqs/">FAQs</a></li></ul>
 </div></aside>
 </div></section>
+
+{related}
 
 {CTA_CLOSE}
 '''
@@ -413,8 +450,8 @@ for n, inner in re.findall(r'id="beat-(\d)".*?<h[12][^>]*>(.*?)</h[12]>', h, re.
     labels[int(n)] = e(plain(inner))
 for name in [x[0] for x in EXTRA if x[0].startswith("art-")]:
     f = PAGES / f"{name}.html"; t = f.read_text(encoding="utf-8")
-    t = re.sub(r'@@BEAT(\d)@@', lambda m: labels[int(m.group(1))], t)
-    save_page(f, t)
+    t2 = re.sub(r'@@BEAT(\d)@@', lambda m: labels[int(m.group(1))], t)
+    if t2 != t: f.write_text(t2, encoding="utf-8")   # only fills in this script's own @@BEAT@@ tokens, so the guard doesn't apply
 
 save_page(ROOT / "build" / "extra-pages.json", json.dumps(EXTRA, indent=1, ensure_ascii=False))
 if SKIPPED: print("kept hand-edited (not overwritten):", len(SKIPPED), ", ".join(sorted(SKIPPED)[:8]), "..." if len(SKIPPED) > 8 else "")
