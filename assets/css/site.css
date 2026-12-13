@@ -1270,3 +1270,42 @@ a.pf-video:hover .pf-video-t{text-decoration:underline;text-underline-offset:5px
    &plan on linen, &portfolio on parchment, so light sections alternate and no two white sections touch */
 .page-our-approach .hero.parch{padding-top:64px;padding-bottom:80px}
 @media (max-width:760px){.page-our-approach .hero.parch{padding-top:40px;padding-bottom:56px}}
+
+/* --- Our team founders hero (Version B staggered portraits; Garry 13 Dec 11:32/11:33 UK) --- */
+.page-our-team .team-hero{background:var(--parch);padding:72px 0 64px}
+.th-portraits{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.th-p{display:block;color:var(--ink);text-decoration:none;border-radius:var(--r)}
+.th-p:focus-visible{outline:3px solid var(--olive);outline-offset:6px}
+.th-photo{display:block;height:340px;border-radius:var(--r);overflow:hidden}
+.th-p{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.th-p:hover,.th-p:focus-visible{transform:translateY(-4px)}
+.th-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.th-p:focus-visible .th-photo img,
+.th-p:hover .th-photo img{transform:scale(1.03)}
+.th-p:hover .th-name,.th-p:focus-visible .th-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.th-p2{margin-top:64px}
+.th-cap{display:block;margin-top:16px;font-size:15px;line-height:22px}
+.th-name{display:inline;font-family:var(--serif);font-size:20px;line-height:28px;color:var(--olive);letter-spacing:-0.01em;margin-bottom:2px}
+@media (prefers-reduced-motion:no-preference){
+  .th-copy,.th-p{animation:th-in .65s cubic-bezier(.2,.7,.2,1) both}
+  .th-p{animation-delay:.12s}
+  .th-p2{animation-delay:.24s}
+}
+@keyframes th-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.th-p,.th-photo img{transition:none}.th-p:hover,.th-p:focus-visible{transform:none}.th-p:hover .th-photo img,.th-p:focus-visible .th-photo img{transform:none}}
+@media (max-width:1023px){
+  .page-our-team .team-hero{padding:56px 0 56px}
+  .th-portraits{grid-column:1/-1}
+  .th-p2{margin-top:40px}
+  .th-photo{height:320px}
+}
+@media (max-width:600px){
+  .th-portraits{gap:16px}
+  .th-p2{margin-top:24px}
+  .th-photo{height:230px}
+  .th-cap{font-size:14px;line-height:20px;margin-top:12px}
+  .th-name{font-size:18px;line-height:24px}
+}
+.th-more{margin-top:32px}
+.team-intro{margin-bottom:48px}
+@media (max-width:600px){.team-intro{margin-bottom:32px}}
