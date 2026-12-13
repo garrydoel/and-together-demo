@@ -448,4 +448,43 @@
     window.addEventListener('beforeprint', revealAll);
     if (reduceMq.addEventListener) reduceMq.addEventListener('change', function () { if (reduced()) revealAll(); });
   }
+  /* About you motion (Garry 13 Dec 12:17 UK) */
+  var ay = doc.querySelector('.page-about-you');
+  if (ay) {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var par = ay.querySelector('.ay-par img');
+    if (par && !still) {
+      var ptick = false;
+      var pmove = function () {
+        ptick = false;
+        var r = par.parentElement.getBoundingClientRect(), vh = window.innerHeight;
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh;      /* -0.5 .. 0.5 around the centre */
+        par.style.transform = 'scale(1.08) translateY(' + (p * -40).toFixed(1) + 'px)';
+      };
+      window.addEventListener('scroll', function () { if (!ptick) { ptick = true; requestAnimationFrame(pmove); } }, { passive: true });
+      pmove();
+    }
+    var rises = Array.prototype.slice.call(ay.querySelectorAll('.ay-rise, .ay-step'));
+    if (rises.length && !still && 'IntersectionObserver' in window) {
+      doc.documentElement.classList.add('js');
+      var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rv-in'); rio.unobserve(e.target); } }); }, { threshold: 0.15 });
+      rises.forEach(function (el) { rio.observe(el); });
+    }
+    var steps = Array.prototype.slice.call(ay.querySelectorAll('.ay-step'));
+    var frames = Array.prototype.slice.call(ay.querySelectorAll('.ay-fimg'));
+    var dots = Array.prototype.slice.call(ay.querySelectorAll('.ay-dots li'));
+    if (steps.length && 'IntersectionObserver' in window) {
+      var setStep = function (i) {
+        steps.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+        frames.forEach(function (f, j) { f.classList.toggle('is-on', j === i); });
+        dots.forEach(function (d, j) { d.classList.toggle('is-on', j === i); });
+      };
+      setStep(0);
+      var sio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) setStep(+e.target.getAttribute('data-step')); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      steps.forEach(function (s) { sio.observe(s); });
+    }
+  }
 })();

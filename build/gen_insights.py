@@ -331,7 +331,9 @@ about = f'''<section class="hero"><div class="wrap g" style="align-items:center"
 <div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
 </div></div></section>
 '''
-(PAGES / "about-you.html").write_text(about, encoding="utf-8")
+# About you was redesigned by hand after T-067 (motion, Garry 13 Dec 12:17 UK); build/pages/about-you.html is now the source.
+if "ay-story" not in (PAGES / "about-you.html").read_text(encoding="utf-8"):
+    (PAGES / "about-you.html").write_text(about, encoding="utf-8")
 
 # ---------------- HOME patch ----------------
 hp = PAGES / "home.html"

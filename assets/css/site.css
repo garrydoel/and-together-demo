@@ -1493,3 +1493,50 @@ article:has(>.fcard-text){display:flex}
 .m-toggle svg{transition:transform .25s ease}
 .m-toggle[aria-expanded="false"] svg{transform:rotate(-90deg)}
 .mlist li.s[hidden]{display:none}
+
+/* =========================================================
+   ABOUT YOU motion (Garry 13 Dec 12:17 UK): hero photo parallax, charcoal quote band with rising lines,
+   scroll-told "Your challenges" / "How we help" with a sticky photo that cross-fades between the two steps.
+   transform/opacity only; no-JS and reduced motion = plain stacked layout, everything visible.
+   ========================================================= */
+.ay-hero{padding-top:72px}
+.ay-par img{transform:scale(1.08)}
+.ay-dark{background:var(--ink);color:var(--parch);padding:112px 0}
+.ay-dark .quote{color:#fff}
+.ay-dark p{color:var(--parch)}
+.ay-dark .amp-mark{left:auto;right:-80px;transform:translate(0,-50%);font-size:620px;opacity:.06}
+.ay-story{background:#fff}
+.ay-frame{display:none}
+.ay-step+.ay-step{margin-top:96px}
+.ay-step .ay-simg{margin-bottom:32px}
+@media (min-width:1024px){
+  .ay-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px}
+  .ay-steps{grid-column:7/13}
+  .ay-step .ay-simg{display:none}
+  .ay-frame{display:block;grid-column:1/6;position:sticky;top:120px;align-self:start;height:min(560px,calc(100vh - 200px))}
+  .ay-fimg{position:absolute;inset:0 0 48px 0;opacity:0;transform:scale(1.03);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .ay-fimg.is-on{opacity:1;transform:none}
+  .ay-fimg picture,.ay-fimg img{width:100%;height:100%;object-fit:cover;display:block}
+  .ay-dots{list-style:none;margin:0;padding:0;position:absolute;left:0;bottom:0;display:flex;gap:24px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5f5f5f}
+  .ay-dots li{padding-top:10px;border-top:2px solid var(--rule);transition:color .4s ease,border-color .4s ease}
+  .ay-dots li.is-on{color:var(--ink);border-color:var(--olive)}
+  .ay-step{min-height:min(560px,calc(100vh - 200px));display:flex;flex-direction:column;justify-content:center}
+  .ay-step+.ay-step{margin-top:160px}
+  .ay-story{padding:128px 0 160px}
+}
+.js .ay-rise,.js .ay-step{opacity:0;transform:translateY(20px)}
+.js .ay-step:focus-within{opacity:1;transform:none}
+.js .ay-step.rv-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .ay-rise.rv-in{opacity:1;transform:none;transition:opacity .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1)}
+.js .ay-rise+.ay-rise.rv-in{transition-delay:.15s}
+@media (max-width:760px){
+  .ay-hero{padding-top:40px}
+  .ay-dark{padding:72px 0}
+  .ay-dark .amp-mark{font-size:360px;right:-60px}
+  .ay-step+.ay-step{margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ay-par img{transform:none}
+  .js .ay-rise,.js .ay-step{opacity:1;transform:none}
+  .ay-fimg{transition:none}
+}
