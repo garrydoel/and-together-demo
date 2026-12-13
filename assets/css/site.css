@@ -2465,3 +2465,10 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 /* Three steps v3 (Garry 13 Dec 2026 16:38 UK "I don't think the icons work. Remove them and keep the rest"):
    icons removed from all three cards; even 24px gap from the centred numbered circle to each heading. */
 .steps3 > .step3 > h3{margin-top:24px}
+
+/* Home "In the press and on air." card images (Garry 13 Dec 17:31 UK: "include images in this section on the homepage").
+   Same as the Insights Latest videos thumbnails: 16:9, object-fit cover; radius matches the cards (var(--r)). */
+.press .press-img{aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;margin:0 0 20px;background:var(--rule)}
+.press .press-img picture,.press .press-img img{display:block;width:100%;height:100%}
+.press .press-img img{object-fit:cover}
+@media (max-width:760px){.press .press-img{margin-bottom:16px}}
