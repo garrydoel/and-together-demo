@@ -1914,62 +1914,45 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
    olive headings/accents/numbers become light olive #C3C58A (9.27:1). Olive primary buttons keep white text (4.97:1)
    and get a parchment edge (13.65:1) so they stand out from charcoal. Focus rings white. Layout and motion unchanged.
    ========================================================= */
-body:not(.page-home) main>section:first-child{background:var(--ink);color:#fff}
-body:not(.page-home) main>section:first-child h1,
-body:not(.page-home) main>section:first-child .pf-sub{color:var(--parch)}
-body:not(.page-home) main>section:first-child .kicker,
-body:not(.page-home) main>section:first-child .lead,
-body:not(.page-home) main>section:first-child .eyebrow,
-body:not(.page-home) main>section:first-child .ticks,
-body:not(.page-home) main>section:first-child .meta,
-body:not(.page-home) main>section:first-child .grey,
-body:not(.page-home) main>section:first-child p,
-body:not(.page-home) main>section:first-child .crumbs,
-body:not(.page-home) main>section:first-child .crumbs a,
-body:not(.page-home) main>section:first-child .crumbs [aria-current],
-body:not(.page-home) main>section:first-child .meta a,
-body:not(.page-home) main>section:first-child .arrow,
-body:not(.page-home) main>section:first-child .ulink,
-body:not(.page-home) main>section:first-child .th-p,
-body:not(.page-home) main>section:first-child .th-cap{color:#fff}
-body:not(.page-home) main>section:first-child .crumbs li+li::before,
-body:not(.page-home) main>section:first-child .crumbs li:not(:last-child)::after{color:rgba(255,255,255,.7)}
-body:not(.page-home) main>section:first-child .crumbs a{text-decoration-color:rgba(255,255,255,.55)}
-body:not(.page-home) main>section:first-child .crumbs a:hover{text-decoration-color:#fff}
-body:not(.page-home) main>section:first-child .num,
-body:not(.page-home) main>section:first-child .cstep .n,
-body:not(.page-home) main>section:first-child .th-name,
-body:not(.page-home) main>section:first-child .pf-other,
-body:not(.page-home) main>section:first-child .fh .serif{color:#C3C58A}
-body:not(.page-home) main>section:first-child .btn{box-shadow:0 0 0 1.5px var(--parch)}
-body:not(.page-home) main>section:first-child .btn:hover{box-shadow:0 0 0 1.5px #fff}
-body:not(.page-home) main>section:first-child :focus-visible{outline-color:#fff}
-body:not(.page-home) main>section:first-child .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
-body:not(.page-home) main>section:first-child .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
-body:not(.page-home) main>section:first-child .chip.on{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 0 0 2px #C3C58A}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child{background:var(--ink);color:#fff}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child h1,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .pf-sub{color:var(--parch)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .kicker,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .lead,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .eyebrow,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .ticks,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .meta,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .grey,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child p,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs a,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs [aria-current],
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .meta a,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .arrow,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .ulink,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .th-p,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .th-cap{color:#fff}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs li+li::before,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs li:not(:last-child)::after{color:rgba(255,255,255,.7)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs a{text-decoration-color:rgba(255,255,255,.55)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .crumbs a:hover{text-decoration-color:#fff}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .num,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .cstep .n,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .th-name,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .pf-other,
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .fh .serif{color:#C3C58A}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .btn{box-shadow:0 0 0 1.5px var(--parch)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .btn:hover{box-shadow:0 0 0 1.5px #fff}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child :focus-visible{outline-color:#fff}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
+body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background:#fff;color:var(--ink);border-color:#fff;box-shadow:0 0 0 2px #C3C58A}
 /* FAQs: olive hero becomes charcoal; the sticky chip strip matches */
-.faq-hero{background:var(--ink)}
-.faq-bar{background:var(--ink)}
-.faq-hero .chip:focus-visible,.faq-bar .chip:focus-visible{outline-color:#fff;box-shadow:none}
 /* About you: bold audience phrases stay visible on charcoal */
-.page-about-you .hero .lead strong{color:var(--parch)}
 /* Contact steps and profile stats: rules visible on charcoal */
-.page-contact main>section:first-child .cstep{border-color:rgba(236,233,214,.3)}
-.pf-hero .pf-stats li{border-top-color:rgba(236,233,214,.35)}
-.pf-hero .pf-story{border-color:var(--parch);color:var(--parch)}
-.pf-hero .pf-story:hover{background:rgba(236,233,214,.12)}
-.pf-hero .pf-story:focus-visible,.pf-hero .pf-other:focus-visible{outline-color:#fff}
 /* Our fees table: keep the black &together column distinct from the charcoal hero */
-.page-our-fees .hero .ftable thead th.u{box-shadow:inset 1.5px 0 0 rgba(236,233,214,.45),inset -1.5px 0 0 rgba(236,233,214,.45),inset 0 1.5px 0 rgba(236,233,214,.45)}
-.page-our-fees .hero .ftable .fu{box-shadow:inset 1.5px 0 0 rgba(236,233,214,.45),inset -1.5px 0 0 rgba(236,233,214,.45)}
-.page-our-fees .hero .ftable tbody tr:last-child .fu{box-shadow:inset 1.5px 0 0 rgba(236,233,214,.45),inset -1.5px 0 0 rgba(236,233,214,.45),inset 0 -1.5px 0 rgba(236,233,214,.45)}
 /* Our approach C2: the whole first-screen block (H1, intro, pillar cards, detail band) is the top, so all of it is charcoal.
    The selected card stays black, with a light olive ring so it reads on charcoal; the other cards stay white. */
-.page-our-approach .pillar-tab.black{box-shadow:0 0 0 2px #C3C58A}
-.page-our-approach .pillar-tab.black:hover{box-shadow:0 0 0 2px #C3C58A,inset 0 0 0 1.5px rgba(236,233,214,.6)}
-.page-our-approach .pillar-tab:focus-visible{outline-color:#fff}
-.page-our-approach .pillar-tab.black:focus-visible{outline-color:#fff;box-shadow:0 0 0 2px #C3C58A}
-.page-our-approach .hero .eyebrow{color:#fff}
 /* About you hero: three buttons replace the lone "Our approach" link (Garry 13 Dec 13:42 UK) */
 .ay-btns{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:32px}
 .ay-btns .btn{height:52px;padding:0 24px;font-size:16px}
@@ -2019,17 +2002,7 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .st-bring .card h3,.st-bring .card .num{color:var(--olive)}
 .st-bring :focus-visible{outline-color:#fff}
 
-/* Charcoal heroes fix: the Our fees table is open (no white card), so its labels, "Typical adviser" column and footnote sit on charcoal: make them light. Contact booking card email address was turned white by the charcoal rule: back to charcoal on the white card. */
-.page-our-fees main>section:first-child .feecard,
-.page-our-fees main>section:first-child .feecard p,
-.page-our-fees main>section:first-child .feecard p.small,
-.page-our-fees main>section:first-child .ftable .ft,
-.page-our-fees main>section:first-child .ftable .ft small,
-.page-our-fees main>section:first-child .ftable tbody th,
-.page-our-fees main>section:first-child .ftable thead th.c{color:#fff}
-.page-our-fees main>section:first-child .feecard .fh .serif{color:#C3C58A}
-.page-contact main>section:first-child .bcard .arrow{color:var(--ink)}
-.page-our-fees main>section:first-child .feecard p.small{color:#fff!important} /* beats its inline colour */
+
 
 /* =========================================================
    Home "From &insights" cards, option B "Editorial" (UX/UI Designer preview ux-review-13dec/insight-cards/B-*.png),
@@ -2085,15 +2058,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .rec-rel h2{margin:4px 0 0}
 .acard .athumb.athumb-yt{aspect-ratio:16/9;height:auto}
 .acard .athumb.athumb-yt img{width:100%;height:100%;object-fit:cover}
-
-/* Our fees hero table: the highlighted "&together" column white #FFFFFF with charcoal #1E1E1E text
-   (Garry 13 Dec 14:37 UK "Try that with the selected on in the middle white"). "Tiered down" notes charcoal (16.67:1 on white).
-   The parchment edge lines used on the black column are dropped: white already stands out on charcoal. */
-.page-our-fees .hero .ftable thead th.u,.page-our-fees .hero .ftable .fu{background:#fff;color:var(--ink)}
-.page-our-fees .hero .ftable .fu small{color:var(--ink)}
-.page-our-fees .hero .ftable thead th.u,
-.page-our-fees .hero .ftable .fu,
-.page-our-fees .hero .ftable tbody tr:last-child .fu{box-shadow:none}
 
 /* Darker olive #5C5D2C (5.62:1 on parchment) for the small olive-on-parchment text QA R4 flagged (Garry 13 Dec 14:37 UK "Darkwr olive please."):
    Our team "What you get from each" parchment card h3, and the Home founder-card names. Nothing else recoloured. */
@@ -2157,3 +2121,14 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
   .rec-beat{padding:18px 20px}
   .ytp-lg .play b{width:60px;height:60px;font-size:19px}
 }
+
+/* =========================================================
+   REVERT (Garry 13 Dec 14:47/14:48 UK: "Please reverse all the sub page greys" / "I only meant the sub pages of the inaights page").
+   The charcoal top-section rule is now scoped to &insights pages only (body.t-article, .t-hub, .t-topic: articles, hubs, topic pages,
+   Videos hub, video page). Main sub pages (About you, Our story excepted as linen, Our purpose, Our team, profiles, Our approach,
+   Our fees, FAQs, Contact) are back to their 617f7a1 hero colours. The charcoal-only knock-on rules above no longer match main pages.
+   ========================================================= */
+/* About you hero buttons (kept) on the restored light hero: outline buttons in charcoal instead of parchment. */
+.page-about-you .ay-btns .btn.btn-out{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.page-about-you .ay-btns .btn.btn-out:hover{background:rgba(30,30,30,.06);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.page-about-you .ay-btns .btn:focus-visible{outline-color:var(--ink)}
