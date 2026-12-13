@@ -1015,3 +1015,4 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
   .amp-mark{font-size:440px;left:50%}
   .amp-right .amp-mark{font-size:320px;right:-40px;left:auto}
 }
+.charcoal .card,.charcoal .card p{color:var(--ink)}
