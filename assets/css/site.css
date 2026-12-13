@@ -84,6 +84,8 @@ p+p{margin-top:16px}
 .dd-menu{position:absolute;top:calc(100% + 10px);left:-20px;min-width:200px;background:#fff;border:1px solid var(--rule);border-radius:var(--r);padding:8px 0;box-shadow:0 12px 32px rgba(30,30,30,.10);display:none;z-index:30}
 .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 .dd.open .dd-menu,.dd:focus-within .dd-menu{display:block}
+/* Keyboard fix: focus on the chevron itself does not open the menu; Enter/Space/click on it toggles .open */
+.dd:has(>.dd-toggle:focus):not(.open) .dd-menu{display:none}
 .dd.dd-closed .dd-menu{display:none!important}
 @media (hover:hover){.dd:hover .dd-menu{display:block}}
 .dd-menu a{display:block;padding:9px 20px;color:var(--ink);font-size:15px;line-height:22px}

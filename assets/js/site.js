@@ -61,7 +61,9 @@
   var hoverable = window.matchMedia && window.matchMedia('(hover: hover)').matches;
   var sync = function (dd) {
     var btn = dd.querySelector('.dd-toggle');
-    var vis = !dd.classList.contains('dd-closed') && (dd.classList.contains('open') || dd.contains(doc.activeElement) ||
+    var ae = doc.activeElement;
+    var focusOpens = dd.contains(ae) && ae !== btn; /* focus on the chevron itself does not open the menu */
+    var vis = !dd.classList.contains('dd-closed') && (dd.classList.contains('open') || focusOpens ||
       (hoverable && dd.matches(':hover')));
     btn.setAttribute('aria-expanded', String(!!vis));
   };
@@ -91,7 +93,11 @@
     });
     dd.addEventListener('focusin', function () { sync(dd); });
     dd.addEventListener('focusout', function (e) {
-      if (!dd.contains(e.relatedTarget)) { dd.classList.remove('open', 'dd-closed'); }
+      if (!dd.contains(e.relatedTarget)) {
+        dd.classList.remove('open');
+        /* keep a keyboard-opened menu closed while focus stays on the chevron */
+        dd.classList.toggle('dd-closed', e.relatedTarget === btn);
+      }
       setTimeout(function () { sync(dd); }, 0);
     });
     dd.addEventListener('mouseenter', function () { sync(dd); });
