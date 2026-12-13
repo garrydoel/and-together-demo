@@ -2030,3 +2030,26 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .page-our-fees main>section:first-child .feecard .fh .serif{color:#C3C58A}
 .page-contact main>section:first-child .bcard .arrow{color:var(--ink)}
 .page-our-fees main>section:first-child .feecard p.small{color:#fff!important} /* beats its inline colour */
+
+/* =========================================================
+   Home "From &insights" cards, option B "Editorial" (UX/UI Designer preview ux-review-13dec/insight-cards/B-*.png),
+   Garry 13 Dec 14:34 UK. Parchment cards: kind kicker with icon over a fine rule, large Libre Caslon title,
+   faint olive & watermark, arrow bottom right. Slots: each card carries data-slot and data-source ("pinned" or "dynamic");
+   in the CMS each slot can be set to pinned (editor-chosen) or dynamic (latest/related).
+   Motion is transform/opacity only, 500 ms; static with prefers-reduced-motion. Focus ring white, offset onto the olive.
+   ========================================================= */
+.hf .hf-ic.icB{position:relative;overflow:hidden;gap:0;padding:24px;min-height:232px;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .6s cubic-bezier(.2,.7,.2,1)}
+.hf .icB .icB-k{display:inline-flex;align-items:center;gap:8px;line-height:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-variant:all-small-caps;font-size:14px}
+.hf .icB .icB-k svg{display:block}
+.hf .icB .icB-rule{display:block;height:1px;background:var(--rule);margin:16px 0 20px;position:relative;z-index:1}
+.hf .icB .icB-t{position:relative;z-index:1;font-family:var(--serif);font-weight:400;font-size:26px;line-height:34px;color:var(--ink);letter-spacing:-0.015em;padding-right:8px}
+.hf .icB .icB-go{position:relative;z-index:1;margin-top:auto;padding-top:20px;display:flex;justify-content:flex-end;color:var(--ink);font-size:20px;line-height:24px}
+.hf .icB .icB-go .hf-arr{margin-left:0;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hf .icB .icB-amp{position:absolute;right:-10px;bottom:-58px;font-family:var(--serif);font-size:220px;line-height:1;color:var(--olive);opacity:.10;pointer-events:none;z-index:0}
+.hf .hf-ic.icB:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (hover:hover){
+  .hf .hf-ic.icB:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+  .hf .icB:hover .hf-arr{transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:reduce){.hf .hf-ic.icB,.hf .icB .hf-arr{transition:none!important}.hf .hf-ic.icB:hover{transform:none}}
+@media (max-width:760px){.hf .hf-ic.icB{min-height:0;padding:20px}.hf .icB .icB-t{font-size:23px;line-height:30px}.hf .icB .icB-amp{font-size:170px;bottom:-46px}}
