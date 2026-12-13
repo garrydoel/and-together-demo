@@ -1432,3 +1432,6 @@ article:has(>.fcard-text){display:flex}
 .fcard-text .fcard-link i{font-style:normal;display:inline-block;margin-left:6px;transition:transform .3s ease}
 .fcard:hover .fcard-link i{transform:translateX(4px)}
 @media (prefers-reduced-motion:reduce){.fcard-text .fcard-link i{transition:none}.fcard:hover .fcard-link i{transform:none}}
+/* --- Our team round 4: keep founder names together in hero captions; no orphaned "for" at 1024-1049 --- */
+.th-nw{white-space:nowrap}
+@media (min-width:1024px) and (max-width:1049px){.page-our-team .team-hero .th-copy h1{font-size:50px;line-height:58px}}
