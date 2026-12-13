@@ -839,3 +839,57 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
   .ay-quote{font-size:22px;line-height:30px}
   .hero .kicker span+span::before{display:none}
 }
+/* Home beat 2 right column redesign (preview) */
+/* Scoped to .hp (home #beat-2 right column). New hp- classes only; existing rules untouched. */
+.hp{padding-top:4px}
+.hp .hp-p{max-width:34em}
+.hp .hp-p+.hp-p{margin-top:0}
+/* Graphic: one big block (the business) beside a thin, exposed slice (everything else). Not data. */
+.hp-fig{margin:40px 0}
+.hp-graph{display:flex;align-items:flex-end;gap:8px;height:232px}
+.hp-biz{flex:1;align-self:stretch;margin-top:32px;background:var(--olive-dk);border-radius:var(--r);display:flex;align-items:flex-end;padding:24px}
+.hp-biz-l{font-family:var(--serif);font-size:24px;line-height:32px;color:#fff;letter-spacing:-0.01em}
+.hp-else{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;width:20px;position:relative}
+.hp-else-l{position:absolute;top:0;right:10px;white-space:nowrap;font-size:13px;line-height:16px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-right:16px}
+.hp-else-l::after{content:"";position:absolute;right:0;top:8px;width:9px;height:24px;border-top:1px solid var(--ink);border-right:1px solid var(--ink)}
+.hp-slice{flex:1;width:20px;margin-top:32px;background:var(--parch);border:1.5px dashed var(--olive-dk);border-radius:var(--r)}
+.hp-cap{margin-top:12px;font-size:13px;line-height:20px;color:#5f5f5f}
+/* The relief statement */
+.hp-say{margin-top:64px;padding-top:24px;position:relative;font-family:var(--serif);font-size:40px;line-height:48px;letter-spacing:-0.02em;color:var(--olive-dk);max-width:14em;text-wrap:balance}
+.hp-say::before{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--olive)}
+/* From &insights cards */
+.hp-reads{margin-top:56px}
+.hp-reads .eyebrow{margin-bottom:16px}
+.hp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hp-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-radius:var(--r);transition:border-color .2s ease,box-shadow .2s ease}
+.hp-thumb{display:block;border-bottom:1px solid var(--rule);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
+.hp-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hp-cbody{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px 24px}
+.hp-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r);background:var(--parch);font-size:12px;line-height:1;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.hp .hp-ct{flex:1;margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:20px;line-height:28px;letter-spacing:-0.015em;color:var(--olive-dk)}
+.hp-ct a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
+.hp-ct a:focus-visible{outline:none}
+.hp-ct a:focus-visible::after{outline:2px solid var(--olive);outline-offset:3px}
+.hp-go{margin-top:16px;font-size:20px;line-height:24px;color:var(--olive-dk);transition:transform .2s ease}
+.hp-card:hover{border-color:var(--olive);box-shadow:0 8px 24px rgba(30,30,30,.08)}
+.hp-card:hover .hp-ct a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.hp-card:hover .hp-go{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){.hp-card,.hp-go{transition:none}.hp-card:hover .hp-go{transform:none}}
+@media (max-width:1023px){
+  .hp{padding-top:0}
+}
+@media (max-width:760px){
+  .hp-fig{margin:32px 0}
+  .hp-graph{height:184px}
+  .hp-biz{padding:16px}
+  .hp-biz-l{font-size:20px;line-height:28px}
+  .hp-else-l{font-size:12px}
+  .hp-say{margin-top:48px;padding-top:20px;font-size:30px;line-height:38px}
+  .hp-reads{margin-top:48px}
+  .hp-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+  .hp-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px;min-height:48px}
+  .hp-thumb{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+  .hp-cbody{padding:0}
+  .hp .hp-ct{font-size:18px;line-height:26px;margin-top:8px}
+  .hp-go{margin-top:8px}
+}
