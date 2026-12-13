@@ -2209,29 +2209,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .faq-ask a.mail{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .faq-ask a.mail:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:2px}
 
-/* Insights hub "Latest videos" section (Garry 13 Dec 15:38 UK): same option A media cards as Home, on the light band; focus ring olive on white. */
-.ih-latest .ih-lv{margin-top:32px}
-.ih-latest .hf-ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ih-latest .hf-ic{display:flex;flex-direction:column;border:1px solid rgba(30,30,30,.12);border-radius:6px;text-decoration:none;color:var(--ink)}
-.ih-latest .hf-ic.icA{padding:0;gap:0;overflow:hidden;background:var(--parch);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .6s cubic-bezier(.2,.7,.2,1)}
-.ih-latest .icA .icA-media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
-.ih-latest .icA .icA-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.ih-latest .icA .icA-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r);background:var(--ink);color:#fff;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.ih-latest .icA .icA-badge svg{display:block}
-.ih-latest .icA .icA-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.ih-latest .icA .icA-play svg{margin-left:2px}
-.ih-latest .icA .icA-body{display:flex;flex-direction:column;gap:8px;padding:20px 24px 24px}
-.ih-latest .icA .icA-t{font-family:var(--serif);font-weight:400;font-size:22px;line-height:30px;color:var(--ink);letter-spacing:-0.01em}
-.ih-latest .hf-arr{display:inline-block;margin-left:8px;transition:transform .25s ease;color:var(--ink)}
-.ih-latest .hf-ic.icA:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
-@media (hover:hover){
-  .ih-latest .hf-ic.icA:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.14)}
-  .ih-latest .icA:hover .icA-media img{transform:scale(1.04)}
-  .ih-latest .hf-ic:hover .hf-arr{transform:translateX(4px)}
-}
-@media (prefers-reduced-motion:reduce){.ih-latest .hf-ic.icA,.ih-latest .icA .icA-media img,.ih-latest .hf-arr{transition:none!important}.ih-latest .hf-ic.icA:hover{transform:none}.ih-latest .icA:hover .icA-media img{transform:none}}
-@media (max-width:760px){.ih-latest .hf-ins-grid{grid-template-columns:1fr;gap:14px}.ih-latest .icA .icA-t{font-size:20px;line-height:28px}.ih-latest .icA .icA-body{padding:16px 20px 20px}.ih-latest .ih-lv{margin-top:24px}}
-
 /* Our story founder cards as profile links (Garry 13 Dec 15:41 UK) */
 .founders2 .fc-link{display:block;color:inherit;text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 .founders2 .fc-link:focus-visible{outline:3px solid var(--olive);outline-offset:4px}
@@ -2354,3 +2331,55 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
   .rules5 > .rule > .num.sm{top:0;transform:none}
   .rules5 > .rule > h3{margin-top:0!important;padding-top:12px}
 }
+
+/* Article readability option B, all 27 article pages (Garry 13 Dec 15:52 UK: "this one seems best"), from UX/UI Designer article-readability/src (article-common.css + option-B.css). Scoped to .t-article:not(.t-video) so the Videos page "The real value of financial advice" is unchanged. */
+/* UUD-11 · Article readability · shared overrides for A and B (injected into the LIVE article; nothing in the repo changes) */
+/* 1. Linen page background below the charcoal hero (hero is untouched) */
+.t-article:not(.t-video) .artbody{background:#F5F4EA}
+/* 2. Sidebar card stays white with a stone border so it stands out on linen */
+.t-article:not(.t-video) .railin .card.bordered{background:#FFFFFF;border:1px solid #DCDCCD}
+/* 3. Inset panels that were linen on white would vanish on linen: move them to parchment with a stone edge */
+.t-article:not(.t-video) .rec-beat{background:#ECE9D6;border:1px solid #DCDCCD}
+.t-article:not(.t-video) .prose .chart-note{background:#ECE9D6;border:1px solid #DCDCCD}
+.t-article:not(.t-video) .rec-qa{border-top-color:#DCDCCD}
+.t-article:not(.t-video) .rec-qa:last-child{border-bottom-color:#DCDCCD}
+/* 4. Brand rule: olive #727337 at 20px or smaller sits on white only.
+      List bullets/numbers (18px olive) -> darker olive #5C5D2C (6.22:1 on linen) */
+.t-article:not(.t-video) .prose li::marker{color:#5C5D2C}
+/* 5. Source/chart notes #5f5f5f are 5.78:1 on linen (below the 7:1 body target): charcoal */
+.t-article:not(.t-video) .prose .source-note,.t-article:not(.t-video) .prose .chart-note{color:#1E1E1E}
+/* 6. Garry 13 Dec 15:40 UK "this could then go into the olive green colour": Important information box on olive */
+.t-article:not(.t-video) .important{background:#727337;color:#FFFFFF}
+.t-article:not(.t-video) .important h2,.t-article:not(.t-video) .important h3,.t-article:not(.t-video) .important p,.t-article:not(.t-video) .important li{color:#FFFFFF}
+.t-article:not(.t-video) .important p{font-size:16px;line-height:26px}
+.t-article:not(.t-video) .important a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+.t-article:not(.t-video) .important :focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}
+/* Focus rings on the linen body stay olive (olive ring on linen 4.5:1, a non-text contrast pass at 3:1) */
+.t-article:not(.t-video) .artbody :focus-visible{outline:2px solid #727337;outline-offset:3px}
+.t-article:not(.t-video) .important :focus-visible{outline-color:#FFFFFF}
+@media (prefers-reduced-motion:reduce){.t-article:not(.t-video) *{transition:none!important;animation:none!important}}
+/* Option B · Libre Caslon Text body 20px / 1.65, measure ~65ch, charcoal #1E1E1E.
+   Inter kept for kickers, subheads (h3), lists, tables, notes, Q&A and metadata. */
+.t-article:not(.t-video) .prose{max-width:65ch}
+.t-article:not(.t-video) .prose>p:not(.kicker):not(.source-note):not(.chart-note){font-family:"Libre Caslon Text",Georgia,serif;font-size:20px;line-height:1.65;color:#1E1E1E}
+.t-article:not(.t-video) .prose li,.t-article:not(.t-video) .prose h3,.t-article:not(.t-video) .prose table,.t-article:not(.t-video) .rec-qa p{font-family:Inter,system-ui,sans-serif}
+.t-article:not(.t-video) .prose li{font-size:18px;line-height:1.65;color:#1E1E1E}
+.t-article:not(.t-video) .rec-qa p{font-size:18px;line-height:1.7;color:#1E1E1E}
+@media (max-width:760px){
+  .t-article:not(.t-video) .prose>p:not(.kicker):not(.source-note):not(.chart-note){font-size:19px;line-height:1.65}
+  .t-article:not(.t-video) .prose li,.t-article:not(.t-video) .rec-qa p{font-size:17px}
+}
+
+/* Our fees hero table, option C (Garry 13 Dec 15:53 UK: "go for this one please"), from UX/UI Designer fees-box/src/C.css.
+   Linen card, 1px olive border, 4px radius, no shadow; &together column olive with white text; heading #5C5D2C. Words and figures unchanged. Home fees card untouched. */
+.page-our-fees .hero .feecard.fee-rows{background:#F5F4EA;border:1px solid #727337;border-radius:4px;box-shadow:none;padding:27px 31px 23px;margin:-28px -32px -24px}
+.page-our-fees .hero .feecard .fh{border-bottom:0;padding-bottom:0;margin-bottom:20px}
+.page-our-fees main>section.hero .feecard .fh .serif{color:#5C5D2C}
+.page-our-fees .hero .ftable tbody th,.page-our-fees .hero .ftable tbody td{border-top-color:rgba(30,30,30,.14)}
+.page-our-fees .hero .ftable tbody tr:last-child .fu{border-radius:0 0 4px 4px}
+.page-our-fees .hero .ftable thead th.u{background:#727337;color:#fff}
+.page-our-fees .hero .ftable .fu{background:#727337}
+.page-our-fees .hero .ftable .fu,.page-our-fees .hero .ftable .fu small{color:#fff}
+/* Nothing is animated in this table (Garry's option C) */
+html.rv-on .page-our-fees .hero .fee-rows.fx tbody tr,html.rv-on .page-our-fees .hero .fee-rows.fx thead tr{animation:none}
+@media (max-width:760px){.page-our-fees .hero .feecard.fee-rows{padding:19px 15px 19px;margin:0 -16px}}
