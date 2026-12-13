@@ -250,6 +250,12 @@
     if (doc.body.classList.contains('page-contact')) doc.body.classList.add('ct-fx');
     /* Founder profiles: hero settles in on load */
     if (doc.querySelector('[data-pf-motion]')) doc.body.classList.add('pf-fx');
+    /* Articles: light fade-ups for the body blocks and the side rail (the page itself is unchanged) */
+    if (doc.body.classList.contains('t-article')) {
+      Array.prototype.forEach.call(doc.querySelectorAll('.artbody .post > :not(.prose), .artbody .prose > *, .artbody .rail .card'), function (el) {
+        if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', '');
+      });
+    }
     /* Our fees: fee rows slide in once on load (values never change or count) */
     Array.prototype.forEach.call(doc.querySelectorAll('.fee-rows'), function (fc) { fc.classList.add('fx'); });
   })();
