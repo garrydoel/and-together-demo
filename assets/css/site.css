@@ -1733,3 +1733,25 @@ html.rv-on .t-hub .acard[data-reveal]{transition:opacity .6s cubic-bezier(.2,.7,
 .ct-fx main .cstep:nth-child(3){animation-delay:.4s}
 .ct-fx main .bcard{animation-duration:.7s;animation-delay:.15s}
 @media (prefers-reduced-motion:reduce){.ct-fx main *{animation:none!important}}
+
+/* Founder profiles: hero settles in on load (photo eases back, intro and stats fade up one by one; hero links untouched),
+   pull quote on a charcoal '&' band with its rule drawing in; story sections keep their existing reveals */
+@keyframes pfRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pfZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+.pf-fx [data-pf-motion] .pf-photo img{animation:pfZoom .7s cubic-bezier(.22,.61,.36,1) both}
+.pf-fx [data-pf-motion] .pf-role,.pf-fx [data-pf-motion] .pf-name,.pf-fx [data-pf-motion] .pf-lead,.pf-fx [data-pf-motion] .pf-sub,.pf-fx [data-pf-motion] .pf-stats li{animation:pfRise .6s cubic-bezier(.22,.61,.36,1) both}
+.pf-fx [data-pf-motion] .pf-name{animation-delay:.08s}
+.pf-fx [data-pf-motion] .pf-lead{animation-delay:.16s}
+.pf-fx [data-pf-motion] .pf-sub{animation-delay:.24s}
+.pf-fx [data-pf-motion] .pf-stats li:nth-child(1){animation-delay:.36s}
+.pf-fx [data-pf-motion] .pf-stats li:nth-child(2){animation-delay:.46s}
+.pf-fx [data-pf-motion] .pf-stats li:nth-child(3){animation-delay:.56s}
+.pf-fx [data-pf-motion] .pf-stats li:nth-child(4){animation-delay:.66s}
+.pf-quote-sec.charcoal .pf-quote p{color:#fff}
+.pf-quote-sec.charcoal .amp-mark{opacity:.06}
+.pf-quote-sec.charcoal .pf-quote::before{transform-origin:0 50%;transition:transform .7s cubic-bezier(.22,.61,.36,1) .2s}
+html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX(0)}
+@media (prefers-reduced-motion:reduce){
+  .pf-fx [data-pf-motion] *{animation:none!important}
+  .pf-quote-sec.charcoal .pf-quote::before{transition:none;transform:none!important}
+}

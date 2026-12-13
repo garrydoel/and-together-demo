@@ -248,6 +248,8 @@
     }
     /* Contact: a subtle rise on load */
     if (doc.body.classList.contains('page-contact')) doc.body.classList.add('ct-fx');
+    /* Founder profiles: hero settles in on load */
+    if (doc.querySelector('[data-pf-motion]')) doc.body.classList.add('pf-fx');
     /* Our fees: fee rows slide in once on load (values never change or count) */
     Array.prototype.forEach.call(doc.querySelectorAll('.fee-rows'), function (fc) { fc.classList.add('fx'); });
   })();
