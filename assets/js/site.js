@@ -756,14 +756,32 @@ document.documentElement.classList.add('js');
   var a = document.querySelector('.to-top');
   if (!a) return;
   var THRESH = 400, on = false, ticking = false;
+  /* Phones (Garry 13 Dec 16:57 UK "Phones: show it only when scrolling back up"): at 760px and under the button shows only
+     while scrolling up and past about 450px; it hides while scrolling down and near the top. About 8px of movement in one
+     direction counts, so small jitters don't flicker it. Desktop is unchanged. If it has keyboard focus it stays visible. */
+  var phone = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
+  var PTHRESH = 450, JITTER = 8, lastY = window.pageYOffset || 0, anchor = lastY, dir = 0, up = false;
+  function setOn(show) {
+    if (!show && on && document.activeElement === a && a.matches(':focus-visible')) show = true;
+    if (show !== on) { on = show; a.classList.toggle('is-on', on); }
+  }
   function update() {
     ticking = false;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var show = on ? y > THRESH - 60 : y > THRESH; /* small hysteresis so it doesn't flicker at the threshold */
-    if (show !== on) { on = show; a.classList.toggle('is-on', on); }
+    if (phone.matches) {
+      var d = y - lastY; lastY = y;
+      if (d > 0) { if (dir !== 1) { dir = 1; anchor = y - d; } if (y - anchor >= JITTER) up = false; }
+      else if (d < 0) { if (dir !== -1) { dir = -1; anchor = y - d; } if (anchor - y >= JITTER) up = true; }
+      setOn(y >= PTHRESH && up);
+      return;
+    }
+    lastY = y;
+    setOn(on ? y > THRESH - 60 : y > THRESH); /* small hysteresis so it doesn't flicker at the threshold */
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+  a.addEventListener('blur', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } });
+  if (phone.addEventListener) phone.addEventListener('change', function () { lastY = window.pageYOffset || 0; anchor = lastY; dir = 0; up = false; if (!ticking) { ticking = true; requestAnimationFrame(update); } });
   a.addEventListener('click', function (e) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
