@@ -1311,32 +1311,7 @@ a.pf-video:hover .pf-video-t{text-decoration:underline;text-underline-offset:5px
 .th-more{margin-top:32px}
 .team-intro{margin-bottom:48px}
 @media (max-width:600px){.team-intro{margin-bottom:32px}}
-/* ---------- Motion: marquee band, purpose panels, scroll reveals (Garry 13 Dec 11:20 UK) ---------- */
-/* Marquee band (.mq): the live site's "We partner. We empathise. We empower." line on an olive band.
-   Contrast: the gradient reaches #6A6B33 by 20% of the band height and the text never sits above that line,
-   so the lightest olive behind the parchment text is #6A6B33 = 4.57:1 (#727337 at the very top edge is 4.07:1).
-   The text sits in the top part of the band so the pause button in the corner never covers it. */
-.mq{--mq-h:224px;--mq-fs:104px;--mq-pt:40px;position:relative;height:var(--mq-h);overflow:hidden;isolation:isolate;display:flex;align-items:flex-start;padding-top:var(--mq-pt);
-  background:linear-gradient(180deg,#727337 0%,#6A6B33 15%,#5A5B2B 55%,#4F5026 100%);color:var(--parch)}
-.mq-amp{position:absolute;z-index:0;left:50%;top:0;transform:translate(-50%,-18%);font-family:var(--serif);font-size:calc(var(--mq-h) * 1.9);line-height:1;
-  color:#3B3C1C;opacity:.28;pointer-events:none;user-select:none;-webkit-user-select:none}
-.mq-track{position:relative;z-index:1;display:flex;flex:none;width:max-content;white-space:nowrap}
-.mq-t{flex:none;margin:0;padding-right:.3em;font-family:var(--serif);font-size:var(--mq-fs);line-height:1;letter-spacing:-0.02em;color:var(--parch)}
-p.mq-t+.mq-t{margin-top:0}
-.mq.is-js .mq-track{animation:mq-run 50s linear infinite;will-change:transform}
-.mq.is-js:hover .mq-track,.mq.is-js:focus-within .mq-track,.mq.is-paused .mq-track{animation-play-state:paused}
-@keyframes mq-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq-tg{position:absolute;z-index:2;right:16px;bottom:16px;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--parch);border-radius:var(--r);
-  background:#4F5026;color:var(--parch);transition:background-color .2s ease}
-.mq-tg:hover{background:#3B3C1C}
-.mq-tg svg{width:14px;height:14px;fill:currentColor}
-.mq .mq-tg:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.mq-tg .i-play,.mq.is-paused .mq-tg .i-pause{display:none}
-.mq.is-paused .mq-tg .i-play{display:block}
-@media (max-width:1023px){.mq{--mq-h:176px;--mq-fs:80px;--mq-pt:28px}.mq-tg{right:12px;bottom:12px}}
-@media (max-width:760px){.mq{--mq-h:136px;--mq-fs:56px;--mq-pt:24px}.mq-tg{right:8px;bottom:8px;width:36px;height:36px}}
-@media (prefers-reduced-motion:reduce){.mq.is-js .mq-track{animation:none;transform:none}.mq-tg{display:none}}
-
+/* ---------- Motion: purpose panels, scroll reveals (Garry 13 Dec 11:20 UK) ---------- */
 /* Our purpose: expanding panels (.pp), rebuilt from the live About you page.
    Without JS every panel is open and stacked; the accordion styles only apply under .pp.is-js. */
 .pp-sec{background:#fff}
@@ -1418,8 +1393,6 @@ p.mq-t+.mq-t{margin-top:0}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 @media print{
   .rv{opacity:1!important;transform:none!important}
-  .mq-track{animation:none!important;transform:none!important}
-  .mq-tg{display:none}
 }
 
 /* --- Our team round 3: text-only founder cards (no repeated portraits) + hero H1 break --- */

@@ -371,38 +371,9 @@
     drift();
   }
 
-  /* ---------- Motion: marquee band, purpose panels, scroll reveals (Garry 13 Dec 11:20 UK) ---------- */
+  /* ---------- Motion: purpose panels, scroll reveals (Garry 13 Dec 11:20 UK) ---------- */
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduced = function () { return reduceMq.matches; };
-
-  /* Marquee band: animate only with JS, and always with a pause/play control (WCAG 2.2.2) */
-  var MQ_KEY = 'at-mq-paused';
-  var mqPaused = false;
-  try { mqPaused = localStorage.getItem(MQ_KEY) === '1'; } catch (err) { /* storage unavailable */ }
-  var mqBands = doc.querySelectorAll('.mq');
-  var mqSet = function (paused) {
-    mqPaused = paused;
-    try { if (paused) localStorage.setItem(MQ_KEY, '1'); else localStorage.removeItem(MQ_KEY); } catch (err) { /* ignore */ }
-    Array.prototype.forEach.call(mqBands, function (band) {
-      band.classList.toggle('is-paused', paused);
-      var b = band.querySelector('.mq-tg');
-      if (b) {
-        b.setAttribute('aria-pressed', String(paused));
-        b.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-      }
-    });
-  };
-  Array.prototype.forEach.call(mqBands, function (band) {
-    var b = doc.createElement('button');
-    b.type = 'button';
-    b.className = 'mq-tg';
-    b.innerHTML = '<svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3.5" height="12" rx=".5"/><rect x="8.5" y="1" width="3.5" height="12" rx=".5"/></svg>' +
-      '<svg class="i-play" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1.2v11.6c0 .4.4.6.7.4l9-5.8c.3-.2.3-.6 0-.8l-9-5.8C3.4.6 3 .8 3 1.2z"/></svg>';
-    b.addEventListener('click', function () { mqSet(!mqPaused); });
-    band.appendChild(b);
-    band.classList.add('is-js');
-  });
-  if (mqBands.length) mqSet(mqPaused);
 
   /* Our purpose panels: one always open; FLIP slide for the title strips on desktop */
   Array.prototype.forEach.call(doc.querySelectorAll('.pp'), function (pp) {
