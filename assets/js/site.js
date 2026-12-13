@@ -152,25 +152,13 @@
     var panels = Array.prototype.slice.call(sw.querySelectorAll('.pillar-panel'));
     var list = sw.querySelector('.pillar-tabs');
     if (tabs.length === 3 && panels.length === 3 && list) {
+      /* Garry 13 Dec 15:44 UK: the cards are real links to their pillar sections; the highlight and bottom panel
+         change only on the automatic rotation. No tab roles: each card keeps its link role and scrolls to its anchor. */
       sw.classList.add('is-tabs');
-      list.setAttribute('role', 'tablist');
-      list.setAttribute('aria-labelledby', 'pillars-label');
-      var setOrient = function () { list.setAttribute('aria-orientation', window.matchMedia('(min-width:1024px)').matches ? 'horizontal' : 'vertical'); };
-      setOrient();
-      window.addEventListener('resize', setOrient);
-      tabs.forEach(function (tab) {
-        tab.setAttribute('role', 'tab');
-        tab.setAttribute('aria-controls', 'panel-' + tab.id.replace('tab-', ''));
-      });
-      panels.forEach(function (panel) {
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('tabindex', '0');
-      });
+      sw.querySelector('.pillar-panels').setAttribute('aria-live', 'off');
       var select = function (i, focus) {
         tabs.forEach(function (tab, j) {
           var on = j === i;
-          tab.setAttribute('aria-selected', String(on));
-          tab.tabIndex = on ? 0 : -1;
           tab.classList.toggle('black', on);
           panels[j].hidden = !on;
         });
@@ -195,24 +183,6 @@
       sw.pillarSelect = select;
       sw.pillarTabs = tabs;
       var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reserve, 120); });
-      tabs.forEach(function (tab, i) {
-        tab.addEventListener('click', function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-          e.preventDefault();
-          select(i, false);
-        });
-        tab.addEventListener('keydown', function (e) {
-          var n = tabs.length, next = null;
-          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
-          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
-          else if (e.key === 'Home') next = 0;
-          else if (e.key === 'End') next = n - 1;
-          if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); select(i, false); return; }
-          if (next === null) return;
-          e.preventDefault();
-          select(next, true);
-        });
-      });
     }
   }
 
@@ -620,7 +590,7 @@
 
 
 /* Our approach C2 rotation (Garry 13 Dec 13:05 UK): &plan first; advance every 3 s with a 400 ms cross-fade;
-   a click/tap holds that pillar for 8 s, then rotation resumes from it. Pauses on hover, keyboard focus inside and
+   (until 13 Dec 15:44 UK a click/tap held that pillar for 8 s; now the cards are links to their sections). Pauses on hover, keyboard focus inside and
    off-screen; pause/play button; no auto-advance with reduced motion; never leaves &portfolio while its film plays. */
 (function () {
   var sw = document.querySelector('.pillars-switch');
@@ -653,6 +623,7 @@
     btn.type = 'button';
     btn.className = 'pillar-rot';
     btn.setAttribute('aria-label', 'Pause automatic pillar rotation');
+    btn.setAttribute('aria-pressed', 'false');
     btn.innerHTML = '<span aria-hidden="true" class="pillar-rot-ic"></span><span class="pillar-rot-tx" aria-hidden="true">Pause</span>';
     var lab = sw.querySelector('#pillars-label');
     lab.parentNode.insertBefore(btn, lab.nextSibling);
@@ -704,29 +675,8 @@
     else if (!timer) { if (remaining <= 0) remaining = STEP; arm(); progress(remaining, true); }
   }
 
-  /* user click / tap / keyboard choice: show it, hold 8 s, then resume from there */
-  function userChose(i) {
-    if (timer) { clearTimeout(timer); timer = null; }
-    show(i);
-    if (stopped) return;
-    remaining = HOLD;
-    arm();
-    progress(HOLD, !blocked() && !userPaused);
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-      userChose(i);
-    });
-    t.addEventListener('keydown', function (e) {
-      if (['ArrowDown','ArrowRight','ArrowUp','ArrowLeft','Home','End',' ','Spacebar'].indexOf(e.key) === -1) return;
-      setTimeout(function () {
-        var k = tabs.findIndex(function (x) { return x.getAttribute('aria-selected') === 'true'; });
-        if (k >= 0 && k !== cur) userChose(k);
-        else if (k === cur) { /* same tab re-selected: still a choice */ userChose(k); }
-      }, 0);
-    });
-  });
+  /* Garry 13 Dec 15:44 UK: clicking or activating a card follows its link to the pillar section and no longer
+     changes the highlight or the bottom panel; those change only on the automatic 3 s rotation. */
 
   var block = sw;
   var hov = 0;
@@ -751,6 +701,7 @@
     btn.addEventListener('click', function () {
       userPaused = !userPaused;
       btn.setAttribute('aria-label', userPaused ? 'Play automatic pillar rotation' : 'Pause automatic pillar rotation');
+      btn.setAttribute('aria-pressed', String(userPaused));
       btn.classList.toggle('is-paused', userPaused);
       btn.querySelector('.pillar-rot-tx').textContent = userPaused ? 'Play' : 'Pause';
       if (userPaused) { clear(); progress(0, false); } else { sync(); }

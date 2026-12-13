@@ -2244,3 +2244,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .os-hero-cta .arrow{color:var(--ink)}
 .os-hero-cta .btn:focus-visible,.os-hero-cta .arrow:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 @media (max-width:600px){.os-hero-cta{flex-direction:column;align-items:flex-start;gap:20px;margin-top:28px}}
+
+/* Our approach bottom panel text matches the pillar card descriptions (Garry 13 Dec 15:44 UK): Inter 16px / 400 / 24px at every width */
+@media (min-width:1024px){.page-our-approach .c-detail .pillar-panel{font-size:16px;line-height:24px}}
