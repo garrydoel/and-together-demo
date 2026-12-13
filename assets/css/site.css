@@ -1723,3 +1723,13 @@ html.rv-on .t-hub .acard[data-reveal]:not(.is-in){transform:translateY(28px)}
   .t-hub .acard:hover .athumb img,.t-hub .featlink:hover img{transform:none}
 }
 html.rv-on .t-hub .acard[data-reveal]{transition:opacity .6s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),box-shadow .5s ease}
+
+/* Contact: subtle reveal only on load (design unchanged; the form still never submits) */
+@keyframes ctRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ct-fx main h1,.ct-fx main .lead,.ct-fx main .csteps .cstep,.ct-fx main .bcard{animation:ctRise .6s cubic-bezier(.22,.61,.36,1) both}
+.ct-fx main .lead{animation-delay:.08s}
+.ct-fx main .cstep:nth-child(1){animation-delay:.2s}
+.ct-fx main .cstep:nth-child(2){animation-delay:.3s}
+.ct-fx main .cstep:nth-child(3){animation-delay:.4s}
+.ct-fx main .bcard{animation-duration:.7s;animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){.ct-fx main *{animation:none!important}}
