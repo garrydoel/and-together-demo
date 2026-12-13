@@ -1908,3 +1908,6 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
   .page-our-approach .pillar-tab .pt-prog{display:none}
 }
 @media (max-width:1023px){.page-our-approach .c-row.has-rot{padding-bottom:52px}.pillar-rot{top:auto;bottom:8px;right:14px}}
+
+/* About you hero and Our purpose "Who we're for" panel: audience phrases semibold charcoal (Garry 13 Dec 13:36 UK). */
+.page-about-you .hero .lead strong,.page-our-purpose .pp-txt strong{font-weight:600;color:#1E1E1E}

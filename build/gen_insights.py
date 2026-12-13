@@ -324,7 +324,7 @@ def ayimg(f, alt="", lazy=True):
 about = f'''<section class="hero"><div class="wrap g" style="align-items:center">
 <div class="c-1-8"><p class="kicker"><span>Built by founders. For founders and leaders.</span></p>
 <h1>Who we're for</h1>
-<p class="lead" style="margin-top:24px;max-width:580px">We specialise in helping creative entrepreneurs turn business success into personal financial freedom. Wherever you are on your journey—scaling up, preparing for an exit, or post-sale—we provide a clear financial plan and a confident partnership.</p>
+<p class="lead" style="margin-top:24px;max-width:580px">We specialise in helping <strong>creative entrepreneurs</strong> turn business success into personal financial freedom. Wherever you are on your journey—<strong>scaling up</strong>, <strong>preparing for an exit</strong>, or <strong>post-sale</strong>—we provide a clear financial plan and a confident partnership.</p>
 <div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{{{R}}}}our-approach/">Our approach</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
 <div class="c-8-13"><div class="photo mphoto">{ayimg("who-were-for-2", lazy=False)}</div></div>
 </div></section>
