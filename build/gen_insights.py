@@ -145,7 +145,7 @@ hub = f'''<section class="hero hero-hub"><div class="wrap g" style="align-items:
 </div></section>
 '''
 for n, (key, name, slug, ids) in enumerate(CATS):
-    shown = [i for i in latest(ids) if i != 3841][:3]
+    shown = latest(ids)[:3]
     bg = "" if n % 2 == 0 else ' linen'
     hub += f'''
 <section class="catband{bg}" id="{slug}"><div class="wrap">
