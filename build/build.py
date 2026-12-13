@@ -21,6 +21,11 @@ SITE = [
      "Great financial planning should give you the freedom to enjoy today, without compromising tomorrow. That is the job we do for founders and leaders.", False),
     ("our-team", "our-team", "Our team – &amp;together (Demo)", "about",
      "Matthew Abouzeid built and ran Vanguard’s largest European book of business. Mohneet Dhir led the design of Vanguard’s LifeStrategy funds.", False),
+    # Founder profiles at the live URL structure (team-profiles-mock, Garry 13 Dec 2026); meta = live sentence from each profile
+    ("matthew-abouzeid", "about-us/our-team/matthew-abouzeid", "Matthew Abouzeid – Our team – &amp;together (Demo)", "about",
+     "Fifteen years inside Vanguard, with a front-row seat to how advice and investing really work.", False),
+    ("mohneet-dhir", "about-us/our-team/mohneet-dhir", "Mohneet Dhir – Our team – &amp;together (Demo)", "about",
+     "Institutional portfolio architect. Former senior leader in Vanguard's multi-asset team.", False),
     ("our-approach", "our-approach", "Our approach – &amp;together (Demo)", "what",
      "Three parts, one plan. &amp;plan maps your money, business and goals. &amp;portfolio invests for the long term. &amp;together keeps it on track as life changes.", False),
     ("our-fees", "our-fees", "Our fees – &amp;together (Demo)", "what",
@@ -36,7 +41,7 @@ SITE = [
 ABOUT = [("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team")]
 WHAT = [("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs")]
 # Inner pages rebuilt to the T-060 Malewicz mocks (Garry 13 Dec 10:50 UK); styles scoped under body.mw
-MW = {"our-story", "our-purpose", "our-team", "our-approach", "our-fees", "faqs"}
+MW = {"our-story", "our-purpose", "our-team", "our-approach", "our-fees", "faqs", "matthew-abouzeid", "mohneet-dhir"}
 MW_CLASS = " mw"
 INERT = 'href="#" aria-disabled="true"'
 

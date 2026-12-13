@@ -1,5 +1,5 @@
 /* &together demo – small progressive enhancements only:
-   mobile menu, desktop dropdowns, FAQ accordion, demo booking card, inert links. Nothing is ever sent. */
+   mobile menu, desktop dropdowns, FAQ accordion, demo booking card, inert links, scroll reveals. Nothing is ever sent. */
 (function () {
   'use strict';
   var doc = document;
@@ -181,6 +181,61 @@
       });
     }
   }
+
+  /* ---------- Reveals + timeline line (progressive enhancement) ----------
+     Content is visible by default. Only when JS runs, IntersectionObserver exists and motion is allowed
+     do we add html.rv-on, under which [data-reveal] starts hidden and fades/slides in once.
+     ?reveal=all or window.revealAll() shows everything at once (screenshots); so does printing. */
+  (function () {
+    var root = doc.documentElement;
+    var items = Array.prototype.slice.call(doc.querySelectorAll('[data-reveal]'));
+    var lines = Array.prototype.slice.call(doc.querySelectorAll('[data-timeline]'));
+    if (!items.length && !lines.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var io = null, ticking = false;
+    var revealAll = function () {
+      root.classList.add('rv-all');
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      lines.forEach(function (l) { l.style.setProperty('--tl', '1'); });
+      if (io) { io.disconnect(); io = null; }
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+    var drawLines = function () {
+      ticking = false;
+      var vh = window.innerHeight || root.clientHeight;
+      lines.forEach(function (l) {
+        var r = l.getBoundingClientRect();
+        var p = (vh * 0.7 - r.top) / (r.height || 1);
+        l.style.setProperty('--tl', String(Math.max(0, Math.min(1, p)).toFixed(4)));
+      });
+    };
+    function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(drawLines); } }
+    window.revealAll = revealAll;
+    window.addEventListener('beforeprint', revealAll);
+    if (reduce || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return; /* everything stays visible, line fully drawn */
+    if (/[?&]reveal=all\b/.test(location.search)) { revealAll(); return; }
+    /* anything already on screen is shown at once (no hide/flash) */
+    var vh0 = window.innerHeight || root.clientHeight;
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh0 && r.bottom > 0) el.classList.add('is-in');
+    });
+    if (lines.length) { drawLines(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll, { passive: true }); }
+    root.classList.add('rv-on');
+    io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.style.setProperty('--rv-d', Math.min(n, 4) * 90 + 'ms'); /* small stagger for siblings revealed together */
+        n++;
+        el.classList.add('is-in');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el) { if (!el.classList.contains('is-in')) io.observe(el); });
+  })();
 
   /* Pillar anchors: move keyboard focus to the section we scroll to */
   doc.addEventListener('click', function (e) {
