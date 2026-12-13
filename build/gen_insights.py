@@ -146,6 +146,9 @@ def chips(current=None):
             out += f'<a class="chip on" href="{{{{R}}}}insights/{slug}/" aria-current="page">{e(name)}</a>'
         else:
             out += f'<a class="chip" href="{{{{R}}}}insights/{slug}/">{e(name)}</a>'
+    # Videos chip at the end of every topic sub-hub, as on the main &insights hub (Garry 13 Dec 18:13 UK "videos vanished from the end of these filters").
+    if current:
+        out += '<a class="chip" href="{{R}}insights/videos/">Videos</a>'
     return f'<nav class="chips" aria-label="Insights topics">{out}</nav>'
 
 EXTRA = []   # slug, outdir, title, section, desc, dark, extra_head, bodycls

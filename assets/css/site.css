@@ -2475,3 +2475,36 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 
 /* Three steps middle card: the three questions are a real list (QA R7/R8 LOW). Same look as the former <p>: no list markers. */
 ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-left:0}
+
+/* "Beyond finance" on Matthew's profile and Our team (Garry 13 Dec 2026 18:12 UK "make this look more interesting please"):
+   three parchment cards with a 3px olive top rule, an About you style olive line icon per role, and a faint & watermark
+   in the section corner. Wording unchanged. Reveal uses the existing staggered [data-reveal] (opacity/transform only).
+   Contrast: headings #5C5D2C on parchment 5.62:1; eyebrows and body charcoal on parchment 13.65:1; olive icon on its tile 4.97:1. */
+.bf-sec{position:relative;overflow:hidden}
+.bf-sec > .wrap{position:relative;z-index:1}
+.bf-amp{position:absolute;z-index:0;right:-20px;top:-70px;font-family:var(--serif);font-size:420px;line-height:1;color:var(--olive);opacity:.07;pointer-events:none;user-select:none;-webkit-user-select:none}
+.bf-cards{align-items:stretch}
+.bf-cards > .bf-card{
+  position:relative;display:flex;flex-direction:column;background:var(--parch);border-top:3px solid var(--olive);
+  border-radius:0 0 var(--r) var(--r);padding:28px 28px 32px!important;
+}
+.bf-sec-team .bf-cards > .bf-card{background:var(--linen)}
+.bf-ico{flex:none;display:block;width:48px;height:48px;margin:0 0 20px;color:var(--olive)}
+.bf-ico .bf-tile{fill:#fff}
+.bf-ico .bf-fill{fill:#F5F4EA}
+.bf-cards > .bf-card h3{color:#5C5D2C}
+.bf-cards > .bf-card .eyebrow{margin-bottom:10px}
+@media (max-width:1023px){
+  .bf-cards > .bf-card{padding:24px 24px 28px!important}
+  .bf-amp{font-size:280px;top:-40px;right:-30px}
+}
+@media (max-width:760px){
+  .bf-ico{margin-bottom:16px}
+}
+
+/* About you: the same bouncing down-arrow cue as below Our purpose's Three steps, below the "Your challenges" tabs
+   (Garry 13 Dec 2026 18:14 UK "add the same moving down arrow you added on another of the earlier pages on this one").
+   Reuses .s3-cue markup, styles and motion; only the placement spacing differs. Label = the next section's heading. */
+.ay-cue{margin:0;padding:0 0 56px;background:#fff}
+#ready-to-build-your-plan{scroll-margin-top:32px}
+@media (max-width:760px){.ay-cue{padding-bottom:40px}}
