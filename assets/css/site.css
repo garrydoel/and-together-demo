@@ -1704,3 +1704,22 @@ html.rv-on .fee-rows.fx thead tr{animation:feeRow .5s cubic-bezier(.22,.61,.36,1
 @media (hover:hover){
   .hf .hf-fc:hover,.hf .hf-ic:hover{box-shadow:0 14px 32px rgba(0,0,0,.28);border-color:rgba(236,233,214,.7)}
 }
+/* &insights hub: cards lift with a slow photo zoom, cards cascade in per topic, Investing band on charcoal */
+.t-hub .acard{transition:transform .5s cubic-bezier(.22,.61,.36,1),box-shadow .5s cubic-bezier(.22,.61,.36,1)}
+.t-hub .acard .athumb img{transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.t-hub .featlink img{transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){
+  html body.t-hub .acard:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(30,30,30,.14)}
+  .t-hub .acard:hover .athumb img,.t-hub .featlink:hover img{transform:scale(1.05)}
+}
+html body.t-hub .acard:focus-within{transform:translateY(-6px)}
+html.rv-on .t-hub .acard[data-reveal]:not(.is-in){transform:translateY(28px)}
+.ih-dark .cathead h2,.ih-dark .cathead .eyebrow{color:#fff}
+.ih-dark .cathead>.ulink{color:#fff}
+.ih-dark .acard{border-color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .t-hub .acard,.t-hub .acard .athumb img,.t-hub .featlink img{transition:none}
+  html body.t-hub .acard:hover,html body.t-hub .acard:focus-within{transform:none}
+  .t-hub .acard:hover .athumb img,.t-hub .featlink:hover img{transform:none}
+}
+html.rv-on .t-hub .acard[data-reveal]{transition:opacity .6s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),transform .6s cubic-bezier(.2,.7,.2,1) var(--rv-d,0ms),box-shadow .5s ease}

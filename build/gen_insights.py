@@ -12,6 +12,17 @@ ROOT = Path(__file__).resolve().parent.parent
 IB = Path("/workspace/and-together/insights-build")
 SRCIMG = IB / "site" / "insights-assets" / "img"
 PAGES = ROOT / "build" / "pages"
+import os, sys
+# Overwrite guard (T-066 motion, 13 Dec 2026): since T-067 the pages in build/pages have been edited by hand
+# (hero CTA removals 958f670, About you and &insights motion, home redesigns). This generator now only writes a
+# page that is missing or unchanged; pass --force (or GEN_FORCE=1) to overwrite hand edits deliberately.
+FORCE = "--force" in sys.argv or os.environ.get("GEN_FORCE") == "1"
+SKIPPED = []
+def save_page(path, text):
+    if path.exists() and not FORCE and path.read_text(encoding="utf-8") != text:
+        SKIPPED.append(path.name)
+        return
+    path.write_text(text, encoding="utf-8")
 IMG = ROOT / "assets" / "img" / "insights"
 IMG.mkdir(parents=True, exist_ok=True)
 
@@ -139,7 +150,7 @@ hub = f'''<section class="hero hero-hub"><div class="wrap g" style="align-items:
 <div class="c-1-8"><p class="kicker"><span>Built by founders. For founders and leaders.</span><span>{len(DEPLOY)} articles, guides, videos and podcasts</span></p>
 <h1>&amp;insights</h1>
 <p class="lead" style="margin-top:24px;max-width:560px">Clear thinking on planning, investing and exit, for founders and leaders.</p>
-<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" {href(feat["slug"])}>Read the latest guide</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
+<div class="ctarow hero-link"><a class="ulink" {href(feat["slug"])}>Read the latest guide</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
 <div class="c-8-13"><a class="photo mphoto featlink" {href(feat["slug"])} aria-label="Latest guide: {ea(html.unescape(feat["title"]))}">{picture(3841, "", lazy=False)}<span class="play"><b aria-hidden="true">›</b>Latest guide · {dfmt(feat["date"])}</span></a></div>
 <div class="c-1-13">{chips()}</div>
 </div></section>
@@ -154,7 +165,7 @@ for n, (key, name, slug, ids) in enumerate(CATS):
 </div></section>
 '''
 hub += "\n" + CTA_CLOSE + "\n"
-(PAGES / "insights.html").write_text(hub, encoding="utf-8")
+save_page(PAGES / "insights.html", hub)
 EXTRA.append(("insights", "insights", "&amp;insights – &amp;together (Demo)", "insights",
               "Clear thinking on planning, investing and exit, for founders and leaders.", False, "", "t-hub"))
 
@@ -175,7 +186,7 @@ for key, name, slug, ids in CATS:
 
 {CTA_CLOSE}
 '''
-    (PAGES / f"insights-{slug}.html").write_text(topic, encoding="utf-8")
+    save_page(PAGES / f"insights-{slug}.html", topic)
     EXTRA.append((f"insights-{slug}", f"insights/{slug}", f"{name.replace('&together', '&amp;together')} – &amp;insights – &amp;together (Demo)".replace("&amp;amp;", "&amp;"), "insights",
                   f"{name.replace('&together', '&amp;together')}: articles, guides, videos and podcasts from &amp;together.", False, "", "t-topic"))
 
@@ -283,7 +294,7 @@ def build_article(pid):
     for h in re.findall(r'href="([^"]*)"', body):
         assert h.startswith(("{{R}}", "#")), (slug, h)
     name = f"art-{pid}"
-    (PAGES / f"{name}.html").write_text(body, encoding="utf-8")
+    save_page(PAGES / f"{name}.html", body)
     title = html.escape(html.unescape(P["title"]), quote=False)
     EXTRA.append((name, slug, f"{title} – &amp;together (Demo)", "insights", ea(html.unescape(P["desc"])), False, ld, "t-article"))
 
@@ -331,9 +342,7 @@ about = f'''<section class="hero"><div class="wrap g" style="align-items:center"
 <div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>
 </div></div></section>
 '''
-# About you was redesigned by hand after T-067 (motion, Garry 13 Dec 12:17 UK); build/pages/about-you.html is now the source.
-if "ay-story" not in (PAGES / "about-you.html").read_text(encoding="utf-8"):
-    (PAGES / "about-you.html").write_text(about, encoding="utf-8")
+save_page(PAGES / "about-you.html", about)   # hand-redesigned (motion, Garry 13 Dec 12:17 UK): kept by the guard
 
 # ---------------- HOME patch ----------------
 hp = PAGES / "home.html"
@@ -381,7 +390,7 @@ if 'id="beat-2"' not in h:
 '''
     h = h[:i0] + presses + h[i1 + len('</div>'):]
     rep('<section class="dark breather"><div class="wrap g"><div class="c-1-9">\n<h2 class="h-56">Ready', '<section class="dark breather" id="beat-7"><div class="wrap g"><div class="c-1-9">\n<h2 class="h-56">Ready')
-    hp.write_text(h, encoding="utf-8")
+    save_page(hp, h)
 
 # beat labels for the article rail: the home page's own headings
 labels = {}
@@ -390,9 +399,10 @@ for n, inner in re.findall(r'id="beat-(\d)".*?<h[12][^>]*>(.*?)</h[12]>', h, re.
 for name in [x[0] for x in EXTRA if x[0].startswith("art-")]:
     f = PAGES / f"{name}.html"; t = f.read_text(encoding="utf-8")
     t = re.sub(r'@@BEAT(\d)@@', lambda m: labels[int(m.group(1))], t)
-    f.write_text(t, encoding="utf-8")
+    save_page(f, t)
 
-json.dump(EXTRA, open(ROOT / "build" / "extra-pages.json", "w"), indent=1, ensure_ascii=False)
+save_page(ROOT / "build" / "extra-pages.json", json.dumps(EXTRA, indent=1, ensure_ascii=False))
+if SKIPPED: print("kept hand-edited (not overwritten):", len(SKIPPED), ", ".join(sorted(SKIPPED)[:8]), "..." if len(SKIPPED) > 8 else "")
 REPORT["beats"] = BEATS; REPORT["beat_labels"] = labels
 REPORT["tbc_count"] = len(TBC); REPORT["tbc_pages"] = sorted(set(TBC))
 json.dump(REPORT, open("/workspace/and-together/t067/gen-report.json", "w"), indent=1, ensure_ascii=False)

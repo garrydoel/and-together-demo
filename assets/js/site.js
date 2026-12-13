@@ -311,6 +311,11 @@
       });
     });
   })();
+  /* once a reveal has played, drop its stagger delay so hover effects respond at once */
+  doc.addEventListener('transitionend', function (e) {
+    var t = e.target;
+    if (t && t.hasAttribute && t.hasAttribute('data-reveal') && t.classList.contains('is-in')) t.style.setProperty('--rv-d', '0ms');
+  });
   /* MOTION-ALL-HOOKS-END */
 
   /* ---------- Reveals + timeline line (progressive enhancement) ----------
