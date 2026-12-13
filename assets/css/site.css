@@ -1791,3 +1791,54 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 #portfolio-principles h3{color:var(--ink)}
 .tl-card .tl-tag{display:inline-block;margin-top:14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:5px 10px}
 .tbc[hidden]{display:none}  /* UX fix A1: hidden must beat .tbc{display:inline} */
+
+/* =========================================================
+   Our purpose hero: "Watch the film" dead link removed; kicker, H1, lead and the full film still
+   fit in the first screen at 1440x900 and 1280x800 (Garry 13 Dec 12:55 UK).
+   Tighter top/bottom padding and gap above the image; image height follows the viewport height
+   (never above the original 460px, never below 340px so the dome and "&together" type stay in the crop).
+   ========================================================= */
+@media (min-width:1024px){
+  .page-our-purpose main>.hero{padding-top:24px;padding-bottom:16px}
+  .page-our-purpose main>.hero .mt72{margin-top:20px}
+  .page-our-purpose main>.hero .hero-photo{height:clamp(340px,calc(100vh - 478px),460px)!important}
+}
+
+/* =========================================================
+   Click-to-play YouTube players (Garry 13 Dec 12:56 UK): Our team "Seen on Interactive Investor" cards and
+   Mohneet profile LifeStrategy card. Local thumbnail + play button; the iframe is only created on click.
+   ========================================================= */
+.ytp{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:4px}
+.ytp-btn{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.ytp-btn img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.ytp .play{left:12px;bottom:12px;padding:6px;border-radius:50%}
+.ytp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytp-btn:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.tv-card .ytp{margin-bottom:14px}
+.tv-card{padding-top:20px}
+@media (hover:hover){.ytp-btn:hover img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.ytp-btn img{transition:none}.ytp-btn:hover img{transform:none}}
+@media (max-width:760px){.tv-card .ytp{margin-bottom:12px}.tv-card{padding-top:16px}}
+
+/* FAQs hero on olive #727337 with the '&' watermark (Garry 13 Dec 12:57 UK).
+   H1 parchment #ECE9D6 (large text, 4.07:1); kicker and lead white (4.97:1). Chips parchment with charcoal text (13.65:1).
+   Focus ring: charcoal ring with a parchment gap, visible on olive and on parchment. */
+.faq-hero{background:var(--olive);color:#fff}
+.faq-hero h1{color:var(--parch)}
+.faq-hero .kicker,.faq-hero .lead{color:#fff}
+.faq-hero .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
+.faq-hero .chip:hover{border-color:var(--ink)}
+.faq-hero .chip:focus-visible,.faq-bar .chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--parch)}
+.faq-bar{background:var(--olive);border-bottom-color:rgba(236,233,214,.35)}
+.faq-bar .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
+.faq-bar .chip.on{background:var(--ink);color:var(--parch);border-color:var(--ink)}
+
+/* &insights hub hero on charcoal #1E1E1E with the '&' watermark (Garry 13 Dec 12:58 UK).
+   H1 parchment (13.65:1); kicker and lead white (16.6:1); "Read the latest guide" link white; chips parchment with charcoal text. */
+.ih-hero{background:var(--ink);color:#fff}
+.ih-hero h1{color:var(--parch)}
+.ih-hero .kicker,.ih-hero .lead,.ih-hero .ulink{color:#fff}
+.ih-hero .kicker span+span::before{background:currentColor}
+.ih-hero .chip{background:var(--parch);color:var(--ink);border-color:var(--parch)}
+.ih-hero .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
+.ih-hero :focus-visible,.ih-hero .chip:focus-visible{outline:3px solid #fff;outline-offset:3px}

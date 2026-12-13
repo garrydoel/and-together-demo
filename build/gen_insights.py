@@ -146,7 +146,7 @@ EXTRA = []   # slug, outdir, title, section, desc, dark, extra_head, bodycls
 
 # ---------------- HUB ----------------
 feat = data[3841]
-hub = f'''<section class="hero hero-hub"><div class="wrap g" style="align-items:center">
+hub = f'''<section class="hero hero-hub charcoal ampband ih-hero"><span class="amp-mark" aria-hidden="true">&amp;</span><div class="wrap g" style="align-items:center">
 <div class="c-1-8"><p class="kicker"><span>Built by founders. For founders and leaders.</span><span>{len(DEPLOY)} articles, guides, videos and podcasts</span></p>
 <h1>&amp;insights</h1>
 <p class="lead" style="margin-top:24px;max-width:560px">Clear thinking on planning, investing and exit, for founders and leaders.</p>

@@ -611,3 +611,26 @@
     }
   }
 })();
+
+/* Click-to-play YouTube (youtube-nocookie) players: .ytp[data-yt]. Nothing is requested from YouTube until the button is clicked. */
+(function () {
+  var boxes = document.querySelectorAll('.ytp[data-yt]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var btn = box.querySelector('.ytp-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      if (box.querySelector('iframe')) return;
+      var id = box.getAttribute('data-yt'), title = box.getAttribute('data-yt-title') || 'Video';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0';
+      f.title = title;
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      box.innerHTML = '';
+      box.appendChild(f);
+      f.setAttribute('tabindex', '-1');
+      try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
+    });
+  });
+})();
