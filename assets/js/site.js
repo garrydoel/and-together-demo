@@ -212,6 +212,43 @@
     }
   }
 
+  /* ---------- Motion on all pages (Garry 13 Dec 12:17 UK): page hooks that feed the shared reveal system below ---------- */
+  (function () {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !('IntersectionObserver' in window)) return; /* static page, everything visible */
+    /* Our story: pull quote revealed word by word (screen readers get the sentence once, unsplit) */
+    Array.prototype.forEach.call(doc.querySelectorAll('.st-words'), function (p) {
+      var t = p.textContent, words = t.split(/\s+/).filter(Boolean);
+      var sr = doc.createElement('span'); sr.className = 'sr-only'; sr.textContent = t;
+      var vis = doc.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+      words.forEach(function (w, i) {
+        var s = doc.createElement('span'); s.className = 'w'; s.style.setProperty('--wi', i); s.textContent = w;
+        vis.appendChild(s); if (i < words.length - 1) vis.appendChild(doc.createTextNode(' '));
+      });
+      p.textContent = ''; p.appendChild(sr); p.appendChild(vis);
+      p.setAttribute('data-reveal', 'words');
+    });
+    /* & watermark drift on bands marked data-drift */
+    var drifts = Array.prototype.slice.call(doc.querySelectorAll('[data-drift]'));
+    if (drifts.length && window.requestAnimationFrame) {
+      var dt = false;
+      var drift = function () {
+        dt = false;
+        var vh = window.innerHeight;
+        drifts.forEach(function (b) {
+          var m = b.querySelector('.amp-mark'); if (!m) return;
+          var r = b.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > vh) return;
+          var p = (vh - r.top) / (vh + r.height);          /* 0 entering, 1 leaving */
+          m.style.translate = '0 ' + ((0.5 - p) * 120).toFixed(1) + 'px';
+        });
+      };
+      window.addEventListener('scroll', function () { if (!dt) { dt = true; window.requestAnimationFrame(drift); } }, { passive: true });
+      drift();
+    }
+  })();
+  /* MOTION-ALL-HOOKS-END */
+
   /* ---------- Reveals + timeline line (progressive enhancement) ----------
      Content is visible by default. Only when JS runs, IntersectionObserver exists and motion is allowed
      do we add html.rv-on, under which [data-reveal] starts hidden and fades/slides in once.

@@ -1601,3 +1601,39 @@ article:has(>.fcard-text){display:flex}
   .hf .hf-ic{padding:20px}
 }
 @media (max-width:380px){.hf .wrap{width:calc(100% - 40px)}}
+
+/* =========================================================
+   MOTION ON ALL PAGES (Garry 13 Dec 12:17 UK) – one effect per page, transform/opacity only.
+   Hidden states only exist under html.rv-on (JS + IntersectionObserver + motion allowed).
+   ========================================================= */
+/* Our story: charcoal pull quote (word by word), & watermark drift, "What it shaped" timeline line that draws with scroll */
+.st-quote .quote{color:#fff}
+.st-quote .amp-mark{opacity:.07}
+[data-drift] .amp-mark{will-change:translate}
+html.rv-on [data-reveal="words"]{opacity:1;transform:none}
+.st-words .w{display:inline-block}
+html.rv-on [data-reveal="words"] .w{opacity:0;transform:translateY(.35em);transition:opacity .5s cubic-bezier(.22,.61,.36,1),transform .5s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--wi,0)*55ms)}
+html.rv-on [data-reveal="words"].is-in .w{opacity:1;transform:none}
+html.rv-all [data-reveal="words"] .w{transition:none}
+.st-tl{position:relative}
+.st-tl::before,.st-tl::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;border-radius:1px;pointer-events:none}
+.st-tl::before{background:var(--rule)}
+.st-tl::after{background:var(--olive);transform-origin:0 50%;transform:scaleX(1)}
+html.rv-on .st-tl::after{transform:scaleX(var(--tl,0))}
+html.rv-all .st-tl::after{transform:scaleX(1)}
+.st-tl>.rule{position:relative;border-top-color:transparent;padding-top:40px!important}
+.st-tl>.rule::before{content:"";position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--olive);transition:transform .5s cubic-bezier(.22,.61,.36,1) .15s}
+html.rv-on .st-tl>.rule:not(.is-in)::before{transform:scale(0)}
+@media (max-width:760px){
+  .st-tl::before,.st-tl::after{left:5px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .st-tl::after{transform-origin:50% 0;transform:scaleY(1)}
+  html.rv-on .st-tl::after{transform:scaleY(var(--tl,0))}
+  html.rv-all .st-tl::after{transform:scaleY(1)}
+  .st-tl>.rule{padding:0 0 8px 32px!important}
+  .st-tl>.rule::before{top:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-words .w,html.rv-on [data-reveal="words"] .w{opacity:1!important;transform:none!important;transition:none!important}
+  .st-tl::after,html.rv-on .st-tl::after{transform:none!important}
+  .st-tl>.rule::before{transform:none!important}
+}
