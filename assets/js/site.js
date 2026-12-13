@@ -246,7 +246,30 @@
       window.addEventListener('scroll', function () { if (!dt) { dt = true; window.requestAnimationFrame(drift); } }, { passive: true });
       drift();
     }
+    /* Our fees: fee rows slide in once on load (values never change or count) */
+    Array.prototype.forEach.call(doc.querySelectorAll('.fee-rows'), function (fc) { fc.classList.add('fx'); });
   })();
+  /* Our fees: the five rules become an accordion (buttons with aria-expanded); without JS every rule shows */
+  Array.prototype.forEach.call(doc.querySelectorAll('.fee-acc'), function (ol) {
+    Array.prototype.forEach.call(ol.children, function (li, i) {
+      var h = li.querySelector('h3'), body = li.querySelector('p.fs15l');
+      if (!h || !body) return;
+      var id = 'fee-rule-' + (i + 1);
+      var btn = doc.createElement('button');
+      btn.type = 'button'; btn.className = 'fa-btn'; btn.setAttribute('aria-controls', id);
+      var t = doc.createElement('span'); t.className = 'fa-t'; t.textContent = h.textContent;
+      var ic = doc.createElement('span'); ic.className = 'fa-ic'; ic.setAttribute('aria-hidden', 'true'); ic.textContent = '+';
+      btn.appendChild(t); btn.appendChild(ic);
+      h.textContent = ''; h.appendChild(btn); h.style.marginTop = '8px';
+      body.id = id; body.classList.add('fa-p');
+      var set = function (open, anim) {
+        btn.setAttribute('aria-expanded', String(open)); body.hidden = !open;
+        body.classList.remove('fa-in'); if (open && anim) { void body.offsetWidth; body.classList.add('fa-in'); }
+      };
+      set(i === 0, false);
+      btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true', true); });
+    });
+  });
   /* MOTION-ALL-HOOKS-END */
 
   /* ---------- Reveals + timeline line (progressive enhancement) ----------
