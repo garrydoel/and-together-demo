@@ -2417,3 +2417,42 @@ html.rv-on .page-our-fees .hero .fee-rows.fx tbody tr,html.rv-on .page-our-fees 
 @media (prefers-reduced-motion:reduce){
   .s3-cue-arrow.is-bounce{animation:none}
 }
+
+/* Our approach pillar bottom panel: mini feature panel (Garry 13 Dec 16:03 UK "yep, much better"), from UX/UI Designer pillar-panel/src. Wording verbatim; rotation and card links unchanged. */
+.page-our-approach .c-detail .pillar-panels{position:relative}
+.page-our-approach .c-detail .pillar-panels::before{content:"";position:absolute;left:32px;top:28px;bottom:28px;width:3px;background:#727337;border-radius:2px}
+.page-our-approach .c-detail .pillar-panel{padding-left:28px}
+.page-our-approach .c-detail .pillar-panel .pp-kick{font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5C5D2C;margin:0 0 6px}
+.page-our-approach .c-detail .pillar-panel .pp-strap{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:30px;line-height:38px;letter-spacing:-0.015em;color:#1E1E1E;margin:0 0 6px}
+.page-our-approach .c-detail .pillar-panel .pp-desc{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:24px;color:#1E1E1E;margin:0}
+@media (min-width:1024px){.page-our-approach .c-detail .pillar-panel .pil-btn{grid-row:1/-1;align-self:center}}
+@media (max-width:1023px){
+  .page-our-approach .c-detail .pillar-panels::before{left:24px;top:22px;bottom:22px}
+  .page-our-approach .c-detail .pillar-panel{padding-left:22px}
+  .page-our-approach .c-detail .pillar-panel .pp-strap{font-size:26px;line-height:34px}
+  .page-our-approach .c-detail .pillar-panel .pp-kick{font-size:12px;line-height:18px}
+}
+
+/* Floating "Back to top" on every page (Garry 13 Dec 16:03 UK "can we have a small floating 'back to top' with an arrow on every page";
+   16:04 UK "it should only show once you ,move down on a page"): hidden at the top, shown after about 400px of scroll, hidden again near the top.
+   Olive pill with white text and arrow; 44px circle with the arrow only on mobile. Opacity and transform only. */
+.to-top{position:fixed;right:24px;bottom:24px;z-index:40;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;background:var(--olive);color:#fff;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(30,30,30,.18)}
+html.js .to-top{opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s,background-color .2s ease}
+html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear 0s,background-color .2s ease}
+.to-top:hover{background:#5f6030;color:#fff}
+.to-top svg{display:block;flex:none}
+.to-top:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:760px){.to-top{right:16px;bottom:16px;width:44px;height:44px;padding:0}.to-top .to-top-tx{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){html.js .to-top,html.js .to-top.is-on{transition:none!important;transform:none}}
+@media print{.to-top{display:none!important}}
+
+/* Home wealth illustration: "Everything else" label in a small box with a short olive leader to the thin bar
+   (Garry 13 Dec 16:07 UK: "bold or underline this or put it in a box - otherewise it is easy to miss"). Wording and caption unchanged. */
+.hw-else-l{padding:5px 8px 4px;margin-bottom:10px;background:#ECE9D6;border:1px solid #5C5D2C;border-radius:4px;font-family:Inter,system-ui,sans-serif;font-weight:700;color:#5C5D2C}
+.hw-else-l::before{left:8px;bottom:-11px;height:10px;background:#727337}
+/* narrow screens: the box may extend left over the gap only, never past the screen edge */
+@media (max-width:1023px){.hw-else{justify-items:end}.hw-else-l{font-size:11px;letter-spacing:.05em;padding:5px 6px 4px}.hw-else-l::before{left:auto;right:8px}}
+@media (min-width:1024px){.hw-chart{grid-template-columns:minmax(0,1fr) 146px}}
+/* Clearance so the floating "Back to top" never covers footer text at the bottom of the page */
+.site-footer{padding-bottom:96px}
+@media (max-width:760px){.site-footer{padding-bottom:84px}}

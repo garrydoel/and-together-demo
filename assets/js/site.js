@@ -746,3 +746,31 @@
   io.observe(arrow);
   if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) arrow.classList.remove('is-bounce'); });
 })();
+
+document.documentElement.classList.add('js');
+/* Floating "Back to top" (Garry 13 Dec 16:03 UK; 16:04 UK "it should only show once you ,move down on a page").
+   Shown after about 400px of scroll, hidden again under about 400px (visibility:hidden keeps it out of the tab order while hidden).
+   Click: smooth scroll to the top and focus moves to the main content; jumps with no smooth scroll under reduced motion.
+   Without JavaScript the link is a plain #main link. */
+(function () {
+  var a = document.querySelector('.to-top');
+  if (!a) return;
+  var THRESH = 400, on = false, ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var show = on ? y > THRESH - 60 : y > THRESH; /* small hysteresis so it doesn't flicker at the threshold */
+    if (show !== on) { on = show; a.classList.toggle('is-on', on); }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+  a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: calm ? 'auto' : 'smooth' });
+    var m = document.getElementById('main');
+    if (m) { try { m.focus({ preventScroll: true }); } catch (err) { m.focus(); } }
+    if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+})();
