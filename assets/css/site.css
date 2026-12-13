@@ -1726,7 +1726,7 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
    Scoped to #beat-3; Our purpose's three questions are unchanged.
    ========================================================= */
 #beat-3 .hq-two .tq{display:inline}
-#beat-3 .hq-two .tq:first-child{margin-right:.375em}
+#beat-3 .hq-two .tq:first-child{margin-right:.25em}
 #beat-3 .hq-two .tq:last-child{display:block}
 /* Keep "Is work optional?" together so "Is" is never left alone at the end of a line on narrow screens */
 #beat-3 .hq-two .tq:nth-child(2){white-space:nowrap}
@@ -2557,3 +2557,9 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .ay-dark .amp-mark,.pf-quote-sec.charcoal .amp-mark{opacity:calc(.06 * var(--amp-soft))}
 .te-amp{opacity:calc(.06 * var(--amp-soft))}
 .bf-amp{opacity:calc(.07 * var(--amp-soft))}
+
+/* Step 2 list dots: after the gaps and divider lines were removed, the 2nd and 3rd dots kept their old 22px top
+   (12px line centre + 10px padding), so they sat 10px too low. Same 12px top as the first dot, centred on the first text line. */
+.steps3 .threeq .tq + .tq::before{top:12px}
+/* Home questions band: halve the WHOLE visible gap (48px -> about 24px at 1440): margin .25em (12px) + the normal space.
+   On phones the two questions sit on separate lines, so the margin has no visible effect there. */
