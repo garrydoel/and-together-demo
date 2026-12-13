@@ -111,7 +111,7 @@ def page(slug, outdir, title, section, desc, dark):
 {header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
 {body.strip()}
 </main>
-{footer(R, HOME)}</body>
+{(footer(R, HOME).replace('</div></footer>', '\n<p class="credit">Hero photo: Daniel Olah / Unsplash</p></div></footer>') if slug == 'home' else footer(R, HOME))}</body>
 </html>
 '''
     out = ROOT / outdir / "index.html"

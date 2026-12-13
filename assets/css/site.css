@@ -179,12 +179,6 @@ section{padding:112px 0}
 @media (min-width:1440px){
   .home-hero .bg{width:calc(100% - 800px - max(32px, (100% - 1200px) / 2))}
 }
-/* Above 1440 (hero round 2, Garry 13 Dec 10:33 UK): photo stays inside the 1200px container.
-   Left start stays at container left + 800px; right edge aligns with the container's right edge
-   (= right edge of the header "Book a call" button), so the outer margins are equal. Width = 400px. */
-@media (min-width:1441px){
-  .home-hero .bg{right:calc((100% - 1200px) / 2);width:400px}
-}
 .home-hero .wrap{position:relative;padding-top:200px}
 .kick{font-size:14px;letter-spacing:.04em;color:var(--parch);margin-bottom:28px}
 .kick .kb{display:inline}
@@ -521,3 +515,23 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
 
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* =========================================================
+   HOME HERO ROUND 3 (Garry 13 Dec 10:36 UK): full-bleed mountain photo
+   ========================================================= */
+.home-hero .bg,.home-hero .bg picture{position:absolute;inset:0;width:100%;height:100%;margin:0;order:0}
+.home-hero .bg picture{display:block}
+.home-hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.home-hero .bg::after{content:"";position:absolute;inset:0;display:block;background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.62) 45%,rgba(0,0,0,.48) 100%),rgba(0,0,0,.18)}
+.home-hero .wrap{position:relative;z-index:1}
+.site-footer .credit{margin-top:12px;font-size:12px;line-height:18px;opacity:.8}
+@media (max-width:1023px){
+  .home-hero{display:block;padding:104px 0 72px}
+  .home-hero .wrap{padding-top:0}
+  .home-hero .bg,.home-hero .bg picture{position:absolute;inset:0;width:100%;height:100%;margin:0}
+  .home-hero .bg img{object-position:60% 50%}
+  .home-hero .bg::after{display:block;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.66) 100%)}
+}
+@media (max-width:760px){
+  .home-hero{padding:104px 0 64px}
+}
