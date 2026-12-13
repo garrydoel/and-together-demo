@@ -2456,3 +2456,15 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 /* Clearance so the floating "Back to top" never covers footer text at the bottom of the page */
 .site-footer{padding-bottom:96px}
 @media (max-width:760px){.site-footer{padding-bottom:84px}}
+
+
+/* Three steps v2 (Garry 13 Dec 2026 16:26 UK "put the number in the center of each box and the image at the start
+   of the text"): the numbered circle is centred across each card; each card's icon sits directly above its heading,
+   aligned with the start of the text, the same in all three cards. Cue, step arrows, wording unchanged. */
+.steps3 > .step3 > .s3-num{align-self:center}
+.steps3 > .step3 > .s3-ico{align-self:flex-start}
+.steps3 > .step3 > h3{margin-top:16px}
+@media (max-width:1023px){
+  /* stacked: the down arrows follow the centred circles */
+  .steps3 > .step3 > .s3-arrow{left:50%;margin-left:-26px}
+}
