@@ -186,7 +186,7 @@ for key, name, slug, ids in CATS:
 
 {CTA_CLOSE}
 '''
-    if slug == "founders-wealth":
+    if slug in ("founders-wealth", "investing", "advice-and-fees", "about-together"):
         # UX fix A2 (Garry 13 Dec 12:49 UK): no first-screen "Book your 15-minute call" button; keep "All &insights"
         _o = '<div class="ctarow"><a class="btn" href="{{R}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{R}}insights/">All &amp;insights</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div>'
         assert topic.count(_o) == 1
@@ -299,12 +299,15 @@ def build_article(pid):
     assert "[client to confirm" not in body and "mailto:" not in body and "tel:" not in body
     for h in re.findall(r'href="([^"]*)"', body):
         assert h.startswith(("{{R}}", "#")), (slug, h)
-    if slug == "why-fees-matter-more-than-you-think":
-        # UX fix A1 (Garry 13 Dec 12:49 UK): hide the two "to be confirmed" lines until compliance confirms them
-        for _o, _n in (('<p class="fs15">Qualifications and credentials:', '<p class="fs15" hidden>Qualifications and credentials:'),
-                       ('<span class="tbc">Page-level risk warning', '<span class="tbc" hidden>Page-level risk warning')):
-            assert body.count(_o) == 1, _o
-            body = body.replace(_o, _n)
+    # UX fix A1 (why-fees-matter) and QA R4 (all articles): hide every "to be confirmed" placeholder until the client fills it in.
+    # Listed in /workspace/and-together/hidden-placeholders.md. Only the placeholder elements are hidden; no text is removed.
+    for _o, _n in (('<span>By <span class="grey">Author to be confirmed</span></span>', '<span hidden>By <span class="grey">Author to be confirmed</span></span>'),
+                   ('<p class="serif aname grey">Author to be confirmed</p>', '<p class="serif aname grey" hidden>Author to be confirmed</p>'),
+                   ('<p class="fs15">Qualifications and credentials:', '<p class="fs15" hidden>Qualifications and credentials:'),
+                   ('<span class="tbc">Page-level risk warning', '<span class="tbc" hidden>Page-level risk warning'),
+                   ('<span class="tbc">to be confirmed</span></p>', '<span class="tbc" hidden>to be confirmed</span></p>'),
+                   ('<span class="tbc">Nomura: to be confirmed</span>', '<span class="tbc" hidden>Nomura: to be confirmed</span>')):
+        body = body.replace(_o, _n)
     name = f"art-{pid}"
     save_page(PAGES / f"{name}.html", body)
     title = html.escape(html.unescape(P["title"]), quote=False)
