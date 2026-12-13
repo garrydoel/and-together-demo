@@ -179,6 +179,12 @@ section{padding:112px 0}
 @media (min-width:1440px){
   .home-hero .bg{width:calc(100% - 800px - max(32px, (100% - 1200px) / 2))}
 }
+/* Above 1440 (hero round 2, Garry 13 Dec 10:33 UK): photo stays inside the 1200px container.
+   Left start stays at container left + 800px; right edge aligns with the container's right edge
+   (= right edge of the header "Book a call" button), so the outer margins are equal. Width = 400px. */
+@media (min-width:1441px){
+  .home-hero .bg{right:calc((100% - 1200px) / 2);width:400px}
+}
 .home-hero .wrap{position:relative;padding-top:200px}
 .kick{font-size:14px;letter-spacing:.04em;color:var(--parch);margin-bottom:28px}
 .kick .kb{display:inline}
