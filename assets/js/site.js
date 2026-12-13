@@ -270,6 +270,47 @@
       btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true', true); });
     });
   });
+  /* FAQs: answers fade in when opened; a chip bar slides in once the hero chips scroll away and marks the group you're in */
+  Array.prototype.forEach.call(doc.querySelectorAll('.q[aria-controls]'), function (btn) {
+    var ans = doc.getElementById(btn.getAttribute('aria-controls')), ic = btn.querySelector('.ic');
+    btn.addEventListener('click', function () {
+      if (ic) { ic.classList.remove('spin'); void ic.offsetWidth; ic.classList.add('spin'); }
+      if (ans && !ans.hidden) { ans.classList.remove('fa-in'); void ans.offsetWidth; ans.classList.add('fa-in'); }
+    });
+  });
+  (function () {
+    var src = doc.querySelector('.faq-chips');
+    if (!src || !('IntersectionObserver' in window)) return;
+    var bar = doc.createElement('div'); bar.className = 'faq-bar'; bar.setAttribute('aria-hidden', 'true');
+    var wrap = doc.createElement('div'); wrap.className = 'wrap';
+    var clone = src.cloneNode(true); clone.classList.remove('faq-chips'); clone.removeAttribute('aria-label');
+    Array.prototype.forEach.call(clone.querySelectorAll('a'), function (a) { a.setAttribute('tabindex', '-1'); });
+    wrap.appendChild(clone); bar.appendChild(wrap); doc.body.appendChild(bar);
+    var chips = Array.prototype.slice.call(clone.querySelectorAll('a'));
+    var grps = chips.map(function (a) { return doc.querySelector(a.getAttribute('href')); });
+    var heroGone = false, inList = false;
+    var show = function () { bar.classList.toggle('on', heroGone && inList); };
+    new IntersectionObserver(function (es) { heroGone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; show(); }).observe(src);
+    var list = grps[0] && grps[0].parentElement;
+    if (list) new IntersectionObserver(function (es) { inList = es[0].isIntersecting; show(); }, { rootMargin: '0px 0px -40% 0px' }).observe(list);
+    var cur = -1;
+    var spy = function () {
+      var y = window.innerHeight * 0.3, idx = 0;
+      grps.forEach(function (g, i) { if (g && g.getBoundingClientRect().top < y) idx = i; });
+      if (idx !== cur) { cur = idx; chips.forEach(function (c, i) { c.classList.toggle('on', i === idx); }); }
+    };
+    var st = false;
+    window.addEventListener('scroll', function () { if (!st) { st = true; window.requestAnimationFrame(function () { st = false; spy(); }); } }, { passive: true });
+    spy();
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [src].concat([clone]).forEach(function (nav) {
+      nav.addEventListener('click', function (e) {
+        var a = e.target.closest('a'); if (!a) return;
+        var g = doc.querySelector(a.getAttribute('href')); if (!g || calm) return;
+        g.classList.remove('faq-hit'); void g.offsetWidth; g.classList.add('faq-hit');
+      });
+    });
+  })();
   /* MOTION-ALL-HOOKS-END */
 
   /* ---------- Reveals + timeline line (progressive enhancement) ----------

@@ -1663,3 +1663,27 @@ html.rv-on .fee-rows.fx thead tr{animation:feeRow .5s cubic-bezier(.22,.61,.36,1
   .fee-rows tbody tr,.fee-rows thead tr,.fee-acc .fa-p.fa-in{animation:none!important}
   .fee-acc .fa-ic{transition:none}
 }
+
+/* FAQs: smooth answers, category chips that follow you down the page (sliding bar + current group), charcoal ask band */
+.faq-ask .mail{color:#fff}
+.faq-ask h2{color:#fff}
+.chip{transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.chip:hover{transform:translateY(-2px)}
+.faq-bar{position:fixed;left:0;right:0;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);transform:translateY(-110%);opacity:0;transition:transform .5s cubic-bezier(.22,.61,.36,1),opacity .5s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+.faq-bar.on{transform:none;opacity:1;pointer-events:auto}
+.faq-bar .chips{margin:0;padding:12px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px}
+.faq-bar .chips::-webkit-scrollbar{display:none}
+.faq-bar .chip{flex:none;height:36px;font-size:14px}
+.faq-bar .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grp.faq-hit>div:first-child h2{animation:faqHit .7s cubic-bezier(.22,.61,.36,1)}
+@keyframes faqHit{0%{opacity:.2;transform:translateX(-12px)}100%{opacity:1;transform:none}}
+.a.fa-in{animation:faIn .5s cubic-bezier(.22,.61,.36,1) both}
+.q .ic.spin{animation:icSpin .45s cubic-bezier(.22,.61,.36,1)}
+@keyframes icSpin{from{transform:rotate(-180deg)}to{transform:none}}
+@media (max-width:760px){.faq-bar .chips{padding:10px 20px;margin:0 -20px}}
+@media (prefers-reduced-motion:reduce){
+  .chip:hover{transform:none}
+  .faq-bar{transition:none}
+  .grp.faq-hit>div:first-child h2,.a.fa-in,.q .ic.spin{animation:none!important}
+}
+.page-faqs .grp{scroll-margin-top:88px}
