@@ -1638,7 +1638,7 @@ html.rv-on .st-tl>.rule:not(.is-in)::before{transform:scale(0)}
   .st-tl>.rule::before{transform:none!important}
 }
 
-/* Our fees: fee rows slide in on load, five rules as an accordion, olive "Why is building the plan free?" band */
+/* Our fees: fee rows slide in on load, olive "Why is building the plan free?" band */
 @keyframes feeRow{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 html.rv-on .fee-rows.fx tbody tr{animation:feeRow .6s cubic-bezier(.22,.61,.36,1) both}
 html.rv-on .fee-rows.fx tbody tr:nth-child(1){animation-delay:.15s}
@@ -1646,22 +1646,12 @@ html.rv-on .fee-rows.fx tbody tr:nth-child(2){animation-delay:.27s}
 html.rv-on .fee-rows.fx tbody tr:nth-child(3){animation-delay:.39s}
 html.rv-on .fee-rows.fx tbody tr:nth-child(4){animation-delay:.51s}
 html.rv-on .fee-rows.fx thead tr{animation:feeRow .5s cubic-bezier(.22,.61,.36,1) both}
-.fee-acc .fa-btn{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-.fee-acc .fa-btn h3,.fee-acc .fa-t{margin:0}
-.fee-acc .fa-t{font:inherit;color:inherit;letter-spacing:inherit}
-.fee-acc .fa-ic{flex:none;width:28px;height:28px;margin-top:2px;border:1px solid var(--rule);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;color:var(--ink);background:#fff;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
-.fee-acc .fa-btn[aria-expanded="true"] .fa-ic{transform:rotate(45deg)}
-.fee-acc .fa-btn:hover .fa-ic{border-color:var(--ink)}
-.fee-acc .fa-btn:focus-visible{outline:3px solid var(--olive);outline-offset:4px;border-radius:2px}
-.fee-acc .fa-p{margin-top:12px}
-.fee-acc .fa-p.fa-in{animation:faIn .5s cubic-bezier(.22,.61,.36,1) both}
 @keyframes faIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .fee-q .eyebrow,.fee-q h2,.fee-q .lead{color:#fff}
 .fee-q a.arrow{color:#fff}
 .fee-q .amp-mark{opacity:.09}
 @media (prefers-reduced-motion:reduce){
-  .fee-rows tbody tr,.fee-rows thead tr,.fee-acc .fa-p.fa-in{animation:none!important}
-  .fee-acc .fa-ic{transition:none}
+  .fee-rows tbody tr,.fee-rows thead tr{animation:none!important}
 }
 
 /* FAQs: smooth answers, category chips that follow you down the page (sliding bar + current group), charcoal ask band */
@@ -1911,3 +1901,9 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 
 /* About you hero and Our purpose "Who we're for" panel: audience phrases semibold charcoal (Garry 13 Dec 13:36 UK). */
 .page-about-you .hero .lead strong,.page-our-purpose .pp-txt strong{font-weight:600;color:#1E1E1E}
+
+/* Our fees: five rules back to open columns (Garry 13 Dec 13:38 UK); gentle staggered fade-in on scroll via data-reveal
+   (opacity + transform only; static and fully visible with reduced motion or without JavaScript). */
+
+/* Our approach hero intro: "Three parts, one plan." semibold, same colour as the surrounding text (Garry 13 Dec 13:39 UK). */
+.page-our-approach .hero .lead strong{font-weight:600;color:inherit}
