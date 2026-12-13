@@ -1993,7 +1993,7 @@ body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background
 
 /* Our story (Garry 13 Dec 14:00 UK): linen hero instead of charcoal, "What we bring" on olive #727337, then the white section.
    Olive: headings parchment (4.07:1, large text), eyebrow and all other text white (4.97:1). Cards stay white with their own colours. */
-body.page-our-story main>section.hero{background:var(--linen);color:var(--ink)}
+body.page-our-story main>section.hero{background:var(--parch);color:var(--ink)}
 body.page-our-story main>section.hero h1{color:var(--olive)}
 body.page-our-story main>section.hero .kicker,body.page-our-story main>section.hero .lead,body.page-our-story main>section.hero p{color:var(--ink)}
 body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
@@ -2133,3 +2133,4 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .page-about-you .ay-btns .btn.btn-out{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .page-about-you .ay-btns .btn.btn-out:hover{background:rgba(30,30,30,.06);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .page-about-you .ay-btns .btn:focus-visible{outline-color:var(--ink)}
+/* Our story hero: linen #F5F4EA -> parchment #ECE9D6, the computed background of the Our team hero "Financial freedom for founders and leaders." (Garry 13 Dec 14:58 UK). Text, video card and olive "What we bring" unchanged. */
