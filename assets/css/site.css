@@ -1542,3 +1542,62 @@ article:has(>.fcard-text){display:flex}
   .js .ay-rise,.js .ay-step{opacity:1;transform:none}
   .ay-fimg{transition:none}
 }
+
+/* =========================================================
+   HOME: "Built by founders." section redesign (Garry 13 Dec 12:18 UK)
+   Charcoal band; row 1 copy + larger film, row 2 two founder cards, row 3 three &insights cards.
+   ========================================================= */
+.hf{--hf-olive:#C3C58A;background:var(--ink);color:var(--parch);padding:96px 0}
+.hf h2,.hf h3,.hf .num{color:var(--hf-olive)}
+.hf p{color:var(--parch)}
+.hf .hf-r1{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.hf .hf-copy h2{margin-bottom:24px}
+.hf .hf-stat{margin-top:32px;padding-top:24px;border-top:1px solid rgba(236,233,214,.22)}
+.hf .hf-stat .num{margin-bottom:4px}
+.hf .hf-story{margin-top:32px}
+.hf .arrow{color:var(--parch)}
+.hf .hf-film{margin:0;aspect-ratio:16/9;height:auto}
+.hf .hf-film img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 45%!important;transform:scale(1.36);transform-origin:0 50%} /* crop the poster's black right-hand bar, as the old wide crop did */
+.hf .hf-founders{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+.hf .hf-fc{display:grid;grid-template-columns:152px minmax(0,1fr);gap:28px;align-items:center;padding:20px;border:1px solid rgba(236,233,214,.16);border-radius:6px;background:#262626;color:var(--parch);text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
+.hf .hf-fc img{display:block;width:152px;height:190px;object-fit:cover;object-position:50% 12%;border-radius:4px}
+.hf .hf-fc-t{display:flex;flex-direction:column;align-items:flex-start}
+.hf .hf-fc h3{font-size:24px;line-height:30px;margin-bottom:8px}
+.hf .hf-line{font-size:16px;line-height:24px;color:var(--parch)}
+.hf .hf-fc .arrow{margin-top:16px;color:var(--parch)}
+.hf .hf-ins{margin-top:56px;padding-top:28px;border-top:1px solid rgba(236,233,214,.22)}
+.hf .hf-ins .eyebrow{color:var(--hf-olive);margin-bottom:20px}
+.hf .hf-ins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.hf .hf-ic{display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px;border:1px solid rgba(236,233,214,.16);border-radius:6px;background:#262626;color:var(--parch);text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
+.hf .hf-ic .bl-type{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--hf-olive)}
+.hf .hf-ic-t{font-size:17px;line-height:26px;font-weight:500}
+.hf .hf-arr{display:inline-block;margin-left:8px;transition:transform .25s ease}
+@media (hover:hover){
+  .hf .hf-fc:hover,.hf .hf-ic:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.35);border-color:rgba(195,197,138,.55)}
+  .hf .hf-ic:hover .hf-arr,.hf .hf-fc:hover .arrow::after{transform:translateX(4px)}
+}
+.hf a:focus-visible{outline:2px solid var(--hf-olive);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.hf .hf-fc,.hf .hf-ic,.hf .hf-arr{transition:none}}
+@media (max-width:1023px){
+  .hf .hf-r1{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px}
+  .hf .hf-fc{grid-template-columns:120px minmax(0,1fr);gap:20px;padding:16px}
+  .hf .hf-fc img{width:120px;height:156px}
+}
+@media (max-width:899px){
+  .hf .hf-r1{grid-template-columns:1fr;gap:36px}
+  .hf .keep-br br{display:none}
+}
+@media (max-width:760px){
+  .hf{padding:72px 0}
+  .hf .hf-r1{grid-template-columns:1fr;gap:32px}
+  .hf .hf-film{height:auto!important;margin-top:0}
+  .hf .hf-founders{grid-template-columns:1fr;gap:16px;margin-top:40px}
+  .hf .hf-fc{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px}
+  .hf .hf-fc img{width:88px;height:112px}
+  .hf .hf-fc .arrow{white-space:nowrap}
+  .hf .hf-fc h3{font-size:21px;line-height:28px}
+  .hf .hf-ins{margin-top:44px}
+  .hf .hf-ins-grid{grid-template-columns:1fr;gap:14px}
+  .hf .hf-ic{padding:20px}
+}
+@media (max-width:380px){.hf .wrap{width:calc(100% - 40px)}}

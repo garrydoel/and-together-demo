@@ -416,6 +416,7 @@
     Array.prototype.forEach.call(sections, function (sec) {
       var wrap = sec.querySelector(':scope > .wrap');
       if (!wrap) return;
+      if (sec.id === 'beat-4') return; /* redesigned founders section uses its own [data-reveal] stagger */
       Array.prototype.forEach.call(wrap.children, function (el) {
         var group = el.classList.contains('g') && el.children.length > 1 && !el.classList.contains('pp');
         if (group) {
