@@ -535,3 +535,13 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
 @media (max-width:760px){
   .home-hero{padding:104px 0 64px}
 }
+
+/* Three questions: one question per line with clear space between (Garry 13 Dec 10:47 UK) */
+.threeq .tq{display:block;text-wrap:balance}
+.threeq .tq + .tq{margin-top:24px}
+.threeq .tq.muted{color:#ECE9D6}
+.threeq-sm .tq + .tq{margin-top:16px}
+@media (max-width:760px){
+  .threeq .tq + .tq{margin-top:18px}
+  .threeq-sm .tq + .tq{margin-top:12px}
+}
