@@ -2472,3 +2472,6 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 .press .press-img picture,.press .press-img img{display:block;width:100%;height:100%}
 .press .press-img img{object-fit:cover}
 @media (max-width:760px){.press .press-img{margin-bottom:16px}}
+
+/* Three steps middle card: the three questions are a real list (QA R7/R8 LOW). Same look as the former <p>: no list markers. */
+ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-left:0}
