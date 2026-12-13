@@ -2372,12 +2372,6 @@ html.rv-on .page-our-fees .hero .fee-rows.fx tbody tr,html.rv-on .page-our-fees 
   background:var(--olive);display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:24px;line-height:1;color:#fff;
 }
-.steps3 > .step3 > .s3-ico{flex:none;display:block;width:48px;height:48px;margin-top:24px;color:var(--olive)}
-.steps3 .s3-ico .s3-tile{fill:#ECE9D6}
-.steps3 .s3-ico .s3-fill{fill:#F5F4EA}
-.steps3 > .step3.black > .s3-ico{color:#C9CB8E}
-.steps3 > .step3.black > .s3-ico .s3-tile{fill:#2A2A2A}
-.steps3 > .step3.black > .s3-ico .s3-fill{fill:#1E1E1E}
 .steps3 > .step3 > h3{margin-top:20px}
 /* arrows from one circle to the next: sit in the 32px grid gap, level with the circle centres */
 .steps3 > .step3 > .s3-arrow{
@@ -2462,9 +2456,12 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
    of the text"): the numbered circle is centred across each card; each card's icon sits directly above its heading,
    aligned with the start of the text, the same in all three cards. Cue, step arrows, wording unchanged. */
 .steps3 > .step3 > .s3-num{align-self:center}
-.steps3 > .step3 > .s3-ico{align-self:flex-start}
 .steps3 > .step3 > h3{margin-top:16px}
 @media (max-width:1023px){
   /* stacked: the down arrows follow the centred circles */
   .steps3 > .step3 > .s3-arrow{left:50%;margin-left:-26px}
 }
+
+/* Three steps v3 (Garry 13 Dec 2026 16:38 UK "I don't think the icons work. Remove them and keep the rest"):
+   icons removed from all three cards; even 24px gap from the centred numbered circle to each heading. */
+.steps3 > .step3 > h3{margin-top:24px}
