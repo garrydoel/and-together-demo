@@ -150,3 +150,7 @@ if __name__ == "__main__":
     if extra.exists():
         for p in json.load(open(extra, encoding="utf-8")):
             page(*p)
+    vids = ROOT / "build" / "extra-videos.json"   # Videos hub and video page (Garry 13 Dec 14:39 UK "Looks good")
+    if vids.exists():
+        for p in json.load(open(vids, encoding="utf-8")):
+            page(*p)

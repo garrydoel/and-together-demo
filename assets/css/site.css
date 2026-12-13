@@ -2053,3 +2053,69 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 }
 @media (prefers-reduced-motion:reduce){.hf .hf-ic.icB,.hf .icB .hf-arr{transition:none!important}.hf .hf-ic.icB:hover{transform:none}}
 @media (max-width:760px){.hf .hf-ic.icB{min-height:0;padding:20px}.hf .icB .icB-t{font-size:23px;line-height:30px}.hf .icB .icB-amp{font-size:170px;bottom:-46px}}
+
+/* =========================================================
+   Videos hub /insights/videos/ and video page /insights/videos/the-real-value-of-financial-advice/
+   (from preview/article-template 52563ad; Garry 13 Dec 14:39 UK "Looks good"). Only the rules these two pages use.
+   ========================================================= */
+.hero-rec{background:var(--ink);color:#fff}
+.hero-rec h1{color:var(--parch)}
+.hero-rec .kicker,.hero-rec .meta,.hero-rec .meta a{color:#fff}
+.hero-rec .meta a{text-decoration:underline;text-underline-offset:4px}
+.hero-rec .crumbs a{color:#fff;text-decoration-color:rgba(255,255,255,.45)}
+.hero-rec .crumbs a:hover{text-decoration-color:#fff}
+.hero-rec .crumbs li+li::before{color:rgba(255,255,255,.6)}
+.hero-rec .crumbs [aria-current]{color:rgba(255,255,255,.78)}
+.hero-rec a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.rec-meta{align-items:baseline}
+.rec-meta .rec-d{font-weight:600}
+.rec-meta .rec-d time{font-weight:400}
+.rec-player{margin:0}
+.rec-player figcaption{margin-top:12px;color:inherit;opacity:.85}
+.artbody .rec-player figcaption{color:#5f5f5f;opacity:1}
+.ytp-lg{border-radius:var(--r)}
+.ytp-lg .play{left:50%;top:50%;bottom:auto;padding:0;background:transparent;border-radius:50%;transform:translate(-50%,-50%)}
+.ytp-lg .play b{width:72px;height:72px;font-size:22px;padding-left:5px;box-shadow:0 6px 24px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+@media (hover:hover){.ytp-lg .ytp-btn:hover .play b{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ytp-lg .play b{transition:none}.ytp-lg .ytp-btn:hover .play b{transform:none}}
+.ytp-xl{margin-bottom:12px}
+.vpage .answer{margin-top:40px}
+.vpage .transcript{margin-top:8px}
+.rec-rel .agrid{margin-top:28px}
+.rec-rel h2{margin:4px 0 0}
+.acard .athumb.athumb-yt{aspect-ratio:16/9;height:auto}
+.acard .athumb.athumb-yt img{width:100%;height:100%;object-fit:cover}
+
+/* Our fees hero table: the highlighted "&together" column white #FFFFFF with charcoal #1E1E1E text
+   (Garry 13 Dec 14:37 UK "Try that with the selected on in the middle white"). "Tiered down" notes charcoal (16.67:1 on white).
+   The parchment edge lines used on the black column are dropped: white already stands out on charcoal. */
+.page-our-fees .hero .ftable thead th.u,.page-our-fees .hero .ftable .fu{background:#fff;color:var(--ink)}
+.page-our-fees .hero .ftable .fu small{color:var(--ink)}
+.page-our-fees .hero .ftable thead th.u,
+.page-our-fees .hero .ftable .fu,
+.page-our-fees .hero .ftable tbody tr:last-child .fu{box-shadow:none}
+
+/* Darker olive #5C5D2C (5.62:1 on parchment) for the small olive-on-parchment text QA R4 flagged (Garry 13 Dec 14:37 UK "Darkwr olive please."):
+   Our team "What you get from each" parchment card h3, and the Home founder-card names. Nothing else recoloured. */
+.page-our-team .te-card.te-light .te-head h3{color:#5C5D2C}
+.page-home .hf .hf-fc h3{color:#5C5D2C}
+
+/* Home "From &insights" cards: option A "Media cards" replaces option B (Garry 13 Dec 14:40 UK "This one").
+   Real local thumbnails, charcoal PODCAST/VIDEO badge, white play button, Libre Caslon title with arrow. Slot attributes kept.
+   Motion transform/opacity only, 500 ms; static with prefers-reduced-motion. Focus ring white, offset onto the olive. */
+.hf .hf-ic.icA{padding:0;gap:0;overflow:hidden;background:var(--parch);transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .6s cubic-bezier(.2,.7,.2,1)}
+.hf .icA .icA-media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+.hf .icA .icA-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hf .icA .icA-badge{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r);background:var(--ink);color:#fff;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hf .icA .icA-badge svg{display:block}
+.hf .icA .icA-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hf .icA .icA-play svg{margin-left:2px}
+.hf .icA .icA-body{display:flex;flex-direction:column;gap:8px;padding:20px 24px 24px}
+.hf .icA .icA-t{font-family:var(--serif);font-weight:400;font-size:22px;line-height:30px;color:var(--ink);letter-spacing:-0.01em}
+.hf .hf-ic.icA:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media (hover:hover){
+  .hf .hf-ic.icA:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+  .hf .icA:hover .icA-media img{transform:scale(1.04)}
+}
+@media (prefers-reduced-motion:reduce){.hf .hf-ic.icA,.hf .icA .icA-media img,.hf .icA .hf-arr{transition:none!important}.hf .hf-ic.icA:hover{transform:none}.hf .icA:hover .icA-media img{transform:none}}
+@media (max-width:760px){.hf .icA .icA-t{font-size:20px;line-height:28px}.hf .icA .icA-body{padding:16px 20px 20px}}
