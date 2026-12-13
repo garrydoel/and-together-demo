@@ -115,4 +115,78 @@
       if (note) { note.hidden = false; }
     });
   });
+  /* ---------- Our approach: pillar switcher (progressive enhancement of anchor cards) ---------- */
+  var sw = doc.querySelector('.pillars-switch');
+  if (sw) {
+    var tabs = Array.prototype.slice.call(sw.querySelectorAll('.pillar-tab'));
+    var panels = Array.prototype.slice.call(sw.querySelectorAll('.pillar-panel'));
+    var list = sw.querySelector('.pillar-tabs');
+    if (tabs.length === 3 && panels.length === 3 && list) {
+      sw.classList.add('is-tabs');
+      list.setAttribute('role', 'tablist');
+      list.setAttribute('aria-labelledby', 'pillars-label');
+      list.setAttribute('aria-orientation', 'vertical');
+      tabs.forEach(function (tab) {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', 'panel-' + tab.id.replace('tab-', ''));
+      });
+      panels.forEach(function (panel) {
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('tabindex', '0');
+      });
+      var select = function (i, focus) {
+        tabs.forEach(function (tab, j) {
+          var on = j === i;
+          tab.setAttribute('aria-selected', String(on));
+          tab.tabIndex = on ? 0 : -1;
+          tab.classList.toggle('black', on);
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+      };
+      var start = 2;
+      for (var k = 0; k < tabs.length; k++) if (location.hash === '#' + tabs[k].id.replace('tab-', '') + '-tab') start = k;
+      select(start, false);
+      /* reserve the tallest panel height on desktop so switching doesn't move the page */
+      var reserve = function () {
+        var box = sw.querySelector('.pillar-panels');
+        box.style.removeProperty('--pp-min');
+        var max = 0, shown = panels.map(function (pn) { return !pn.hidden; });
+        panels.forEach(function (pn) { pn.hidden = false; });
+        panels.forEach(function (pn) { max = Math.max(max, pn.offsetHeight); });
+        panels.forEach(function (pn, j) { pn.hidden = !shown[j]; });
+        var cs = getComputedStyle(box);
+        box.style.setProperty('--pp-min', (max + parseFloat(cs.paddingTop) + parseFloat(cs.borderTopWidth)) + 'px');
+      };
+      reserve();
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(reserve);
+      var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(reserve, 120); });
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          select(i, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var n = tabs.length, next = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % n;
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + n) % n;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = n - 1;
+          if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); select(i, false); return; }
+          if (next === null) return;
+          e.preventDefault();
+          select(next, true);
+        });
+      });
+    }
+  }
+
+  /* Pillar anchors: move keyboard focus to the section we scroll to */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#plan"], a[href="#portfolio"], a[href="#together"]');
+    if (!a || a.getAttribute('role') === 'tab') return;
+    var t = doc.getElementById(a.getAttribute('href').slice(1));
+    if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, 0);
+  });
 })();

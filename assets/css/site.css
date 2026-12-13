@@ -546,7 +546,7 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
   .threeq-sm .tq + .tq{margin-top:12px}
 }
 
-/* =========================================================
+/* ==================================================
    T-067: About you and &insights (hub, topic pages, articles).
    Uses the demo tokens and components; nothing here changes other pages.
    ========================================================= */
@@ -892,4 +892,126 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
   .hp-cbody{padding:0}
   .hp .hp-ct{font-size:18px;line-height:26px;margin-top:8px}
   .hp-go{margin-top:8px}
+}
+
+/* =========================================================
+   OUR APPROACH: pillar switcher (local preview, Garry 13 Dec 10:44 UK)
+   ========================================================= */
+.pillars-switch .pillar-tabs{display:grid;gap:16px}
+.pillars .pillar-tab{display:block;color:var(--ink);cursor:pointer;transition:box-shadow .18s ease,background-color .18s ease,color .18s ease}
+.pillars .pillar-tab .serif{display:block}
+.pillars .pillar-tab .sub{display:block;font-size:16px;line-height:24px;margin-top:4px}
+.pillars .pillar-tab.black{color:var(--parch)}
+@media (hover:hover){
+  .pillars .pillar-tab:not(.black):hover{box-shadow:inset 0 0 0 1.5px var(--olive)}
+  .pillars .pillar-tab.black:hover{box-shadow:inset 0 0 0 1.5px rgba(236,233,214,.6)}
+}
+.pillars .pillar-tab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.pillars .pillar-tab.black:focus-visible{outline-color:#fff}
+/* detail panels: stacked list of all three when JS is off */
+.pillar-panels{border-top:1px solid var(--rule);padding:24px 32px 0;display:grid;gap:24px}
+.pillar-panel{font-size:16px;line-height:24px;color:var(--ink)}
+.pillar-panel p+p{margin-top:8px}
+.pillar-panel .pp-name{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.pillar-panel .pp-name .serif{font-size:24px;line-height:32px}
+.pillar-panel .pp-label{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.pillar-panel .arrow{margin-top:14px;min-height:44px;align-items:center}
+.pillar-panel .arrow::after{content:"↓"}
+/* enhanced: tabs + one panel at a time */
+.pillars-switch.is-tabs .pillar-panel .pp-name{display:none}
+.pillars-switch.is-tabs .pillar-panel[hidden]{display:none}
+.pillars-switch.is-tabs .pillar-panel{animation:pillarIn .2s ease both}
+@keyframes pillarIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pillar-sec{scroll-margin-top:24px}
+.pillar-sec:focus{outline:none}
+@media (min-width:1024px){.pillars-switch.is-tabs .pillar-panels{min-height:var(--pp-min,0)}}
+@media (max-width:760px){
+  .pillars .pillar-tab .sub{font-size:16px;line-height:24px}
+  .pillar-panels{padding:20px 24px 0;gap:20px}
+}
+
+/* =========================================================
+   MALEWICZ INNER PAGES (T-060 mocks, page-redesigns/malewicz/src; Garry 13 Dec 10:50 UK)
+   body.mw = Our story, Our purpose, Our team, Our approach, Our fees, FAQs.
+   Header, nav and footer stay shared with Home and Contact; only <main> follows the mock system.
+   ========================================================= */
+.mw main{--r:6px}
+.mw .eyebrow{font-size:14px}
+.mw .btn{box-shadow:0 8px 24px rgba(114,115,55,.35)}
+.mw .btn:hover{box-shadow:0 10px 28px rgba(114,115,55,.42)}
+/* secondary links: underlined text links, as the mock's .link */
+.mw main .arrow{font-size:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mw main .arrow::after{content:none}
+.mw main .dark .arrow{color:#fff}
+.mw main a.arrow:hover{text-decoration-thickness:2px}
+/* demo-only: links with nowhere to go yet read as inert (dotted, no hover change) */
+.mw main a.arrow[aria-disabled="true"],.mw main a.arrow[aria-disabled="true"]:hover{text-decoration-style:dotted;text-decoration-thickness:1px}
+/* pillar switcher keeps its down-arrow cue */
+.mw .pillar-panel .arrow{display:inline-flex;gap:8px}
+.mw .pillar-panel .arrow::after{content:"↓";text-decoration:none}
+/* Our fees hero: table sits straight on the hero, as the mock; the required "Our fees at a glance" title stays above it */
+.mw .feecard{background:none;border:0;border-radius:0;padding:0}
+.mw .feecard .fh{border-bottom:0;padding-bottom:0;margin-bottom:16px}
+.mw .feecard .fh .serif{font-size:24px;line-height:32px}
+@media (min-width:761px){
+  .mw main .wrap{width:min(1120px,calc(100% - 64px))}
+  .mw h2{line-height:48px}
+}
+@media (min-width:1280px){
+  .mw .ftable col.c1{width:168px}
+  .mw .ftable col.c3{width:152px}
+}
+
+/* keep "6–12 weeks" on one line */
+.nw{white-space:nowrap}
+
+/* =========================================================
+   INSIGHTS HUB + TOPIC PAGES: tighter spacing (Garry 13 Dec 11:07 UK "the spacing on this page is terrible, you don't see what is below")
+   First row of article cards starts inside a 1440x800 first screen; whole guide cover shown, never cropped.
+   ========================================================= */
+.t-hub .hero-hub,.t-topic .hero-topic{padding:40px 0 24px}
+.t-hub .hero-hub .chips,.t-topic .hero-topic .chips{margin-top:32px}
+.t-hub main>section:not(.hero-hub):not(.dark),.t-topic main>section:not(.hero-topic):not(.dark){padding:64px 0}
+.t-hub main>.hero-hub+section,.t-topic main>.hero-topic+section{padding-top:40px}
+.t-hub .agrid,.t-topic .agrid{margin-top:24px}
+.t-hub .mphoto,.t-topic .mphoto{height:auto;background:none}
+.t-hub .mphoto picture,.t-hub .mphoto img,.t-topic .mphoto picture,.t-topic .mphoto img{height:auto;object-fit:contain}
+@media (max-width:760px){
+  .t-hub .hero-hub,.t-topic .hero-topic{padding:32px 0 16px}
+  .t-hub main>section:not(.hero-hub):not(.dark),.t-topic main>section:not(.hero-topic):not(.dark){padding:48px 0}
+  .t-hub main>.hero-hub+section,.t-topic main>.hero-topic+section{padding-top:32px}
+  .t-hub .mphoto,.t-topic .mphoto{aspect-ratio:auto}
+}
+
+/* Our approach: &portfolio intro + the live site's own film (self-hosted MP4, poster, no autoplay; Garry 13 Dec 11:13 UK) */
+.pf-intro .lead{margin-top:0}
+.vfilm{margin:0;aspect-ratio:16/9;background:#000}
+.vfilm video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.pillar-panel .pp-film{margin-left:24px}
+.mw .pillar-panel .pp-film::after{content:"▶";font-size:11px}
+#portfolio-film,#portfolio-principles{scroll-margin-top:24px}
+@media (max-width:760px){
+  .pillar-panel .pp-film{margin-left:0;display:flex}
+  .pillar-panel .arrow{margin-top:8px}
+}
+
+/* Our approach: darker bands with the live site's & watermark (Garry 13 Dec 11:14 UK) */
+.ampband{position:relative;overflow:hidden;isolation:isolate}
+.ampband>.wrap{position:relative;z-index:1}
+.amp-mark{position:absolute;z-index:0;top:50%;left:calc(50% - 560px + 300px);transform:translate(-50%,-50%);font-family:var(--serif);font-size:760px;line-height:1;color:#fff;opacity:.08;pointer-events:none;user-select:none;-webkit-user-select:none}
+.amp-right .amp-mark{left:auto;right:-60px;transform:translate(0,-50%);font-size:560px;opacity:.05}
+.olive{background:var(--olive);color:#fff}
+.olive h2,.olive h3,.olive .eyebrow,.olive p{color:#fff}
+.olive :focus-visible,.charcoal :focus-visible{outline-color:#fff}
+.charcoal{background:var(--ink);color:var(--parch)}
+.charcoal h2,.charcoal>.wrap>.g .eyebrow{color:#fff}
+.charcoal>.wrap>.g p{color:var(--parch)}
+.charcoal .ticks{color:var(--parch)}
+.card.char{background:var(--ink);color:var(--parch)}
+.card.char .quote,.card.char p{color:var(--parch)}
+.btn.btn-parch,.mw .btn.btn-parch{background:var(--parch);color:var(--ink);box-shadow:none}
+.btn.btn-parch:hover,.mw .btn.btn-parch:hover{background:#fff;box-shadow:none}
+@media (max-width:760px){
+  .amp-mark{font-size:440px;left:50%}
+  .amp-right .amp-mark{font-size:320px;right:-40px;left:auto}
 }

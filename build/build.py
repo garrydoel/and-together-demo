@@ -35,6 +35,9 @@ SITE = [
 
 ABOUT = [("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team")]
 WHAT = [("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs")]
+# Inner pages rebuilt to the T-060 Malewicz mocks (Garry 13 Dec 10:50 UK); styles scoped under body.mw
+MW = {"our-story", "our-purpose", "our-team", "our-approach", "our-fees", "faqs"}
+MW_CLASS = " mw"
 INERT = 'href="#" aria-disabled="true"'
 
 
@@ -111,7 +114,7 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls=""):
 <script src="{R}assets/js/site.js" defer></script>
 {extra_head}
 </head>
-<body class="page-{slug}{(" " + bodycls) if bodycls else ""}">
+<body class="page-{slug}{(" " + bodycls) if bodycls else ""}{MW_CLASS if slug in MW else ''}">
 {header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
 {body.strip()}
 </main>
