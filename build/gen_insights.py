@@ -135,9 +135,13 @@ def row(pid):
             f'<p class="eyebrow">{e(p["kicker"])} · {dfmt(p["date"])}</p><h2 class="t">{e(p["title"])}</h2>'
             f'<p class="fs16">{e(p["opening"])}</p>'
             f'<a class="ulink" {href(p["slug"])} aria-label="{ea(ACTION[p["kind"]] + ": " + html.unescape(p["title"]))}">{ACTION[p["kind"]]}</a></div></article>')
+# Chip labels (Garry 13 Dec 15:03 UK: "that is not needed", circling "About &together:" on the chip): the chip reads "Press and podcasts".
+# The topic hub's H1, title, description and URL keep the full category name.
+CHIP_LABEL = {"about": "Press and podcasts"}
 def chips(current=None):
     out = '<a class="chip" href="{{R}}insights/">All &amp;insights</a>' if current else ""
     for key, name, slug, ids in CATS:
+        name = CHIP_LABEL.get(key, name)
         if key == current:
             out += f'<a class="chip on" href="{{{{R}}}}insights/{slug}/" aria-current="page">{e(name)}</a>'
         else:
