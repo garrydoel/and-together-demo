@@ -189,4 +189,31 @@
     var t = doc.getElementById(a.getAttribute('href').slice(1));
     if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, 0);
   });
+  /* Our approach motion: staggered fade-up on the six principles + slow drift on the & watermark.
+     transform/opacity/translate only; skipped entirely under prefers-reduced-motion; content is visible without JS. */
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pf = doc.getElementById('portfolio-principles');
+  if (pf && !calm && 'IntersectionObserver' in window) {
+    var items = Array.prototype.slice.call(pf.children);
+    var below = items.filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.92; });
+    below.forEach(function (el, i) { el.classList.add('rv'); el.style.setProperty('--rv-d', ((i % 3) * 110) + 'ms'); });
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('rv-in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    below.forEach(function (el) { io.observe(el); });
+  }
+  var band = doc.querySelector('#together .amp-mark');
+  if (band && !calm) {
+    var host = band.parentElement, tick = false;
+    var drift = function () {
+      tick = false;
+      var r = host.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      var p = (vh - r.top) / (vh + r.height);          /* 0 as the band enters, 1 as it leaves */
+      band.style.translate = '0 ' + Math.round((0.5 - p) * 90) + 'px';
+    };
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(drift); } }, { passive: true });
+    window.addEventListener('resize', drift);
+    drift();
+  }
 })();

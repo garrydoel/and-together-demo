@@ -82,16 +82,19 @@ def header(slug, R, HOME, section, dark):
             f'</div>{mmenu}</header>\n')
 
 
-def footer(R, HOME):
+def footer(R, HOME, credit=""):
     links = [("about-you", "About you"), ("our-story", "Our story"), ("our-purpose", "Our purpose"), ("our-team", "Our team"),
              ("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs"), ("insights", "&amp;insights"),
              ("contact", "Contact")]
     row = "".join(f'<li><a href="{R}{s}/">{t}</a></li>' if s else f'<li><a {INERT}>{t}</a></li>' for s, t in links)
-    row += '<li class="email">hello@and-together.co.uk</li>'
-    return f'''<footer class="site-footer"><div class="wrap"><div class="ftop"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-olive.svg" alt="&amp;together" width="116" height="28"></a><nav aria-label="Footer"><ul class="flinks">{row}</ul></nav></div>
-<ul class="legal"><li><a {INERT}>Privacy</a></li><li><a {INERT}>Complaints</a></li><li><a {INERT}>Instagram</a></li></ul>
-<p>Our services relate to certain investments whose prices are dependent on fluctuations in the financial markets beyond our control. Investments and the income from them may go down as well as up and you may get back less than the amount invested. Past performance cannot be used as a reliable prediction of future performance.</p>
-<p>&amp;together Advisory Limited is an Appointed Representative of New Leaf Distribution Ltd which is authorised and regulated by the Financial Conduct Authority: FCA Number 460421. New Leaf Registered Office: 165–167 High Street, Rayleigh, Essex SS6 7QA. © 2026 &amp;together</p></div></footer>
+    credit = f'\n<p class="credit">{credit}</p>' if credit else ""
+    # Layout (Garry 13 Dec 10:42 UK, compact footer): one 12-column grid shared with the page.
+    # Row 1: logo (cols 1-3) | page links (cols 4-12). Row 2: email, Privacy/Complaints/Instagram and the
+    # home-page photo credit (cols 1-3) | risk warning (cols 4-8) | regulatory text (cols 9-12).
+    return f'''<footer class="site-footer"><div class="wrap fgrid"><a class="logo" href="{HOME}"><img src="{R}assets/img/04-logo-olive.svg" alt="&amp;together" width="116" height="28"></a><nav class="fnav" aria-label="Footer"><ul class="flinks">{row}</ul></nav>
+<div class="fmeta"><p class="email">hello@and-together.co.uk</p><ul class="legal"><li><a {INERT}>Privacy</a></li><li><a {INERT}>Complaints</a></li><li><a {INERT}>Instagram</a></li></ul></div>
+<p class="frisk">Our services relate to certain investments whose prices are dependent on fluctuations in the financial markets beyond our control. Investments and the income from them may go down as well as up and you may get back less than the amount invested. Past performance cannot be used as a reliable prediction of future performance.</p>
+<p class="freg">&amp;together Advisory Limited is an Appointed Representative of New Leaf Distribution Ltd which is authorised and regulated by the Financial Conduct Authority: FCA Number 460421. New Leaf Registered Office: 165–167 High Street, Rayleigh, Essex SS6 7QA. © 2026 &amp;together</p>{credit}</div></footer>
 '''
 
 
@@ -118,7 +121,7 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls=""):
 {header(slug, R, HOME, section, dark)}<main id="main" tabindex="-1">
 {body.strip()}
 </main>
-{(footer(R, HOME).replace('</div></footer>', '\n<p class="credit">Hero photo: Daniel Olah / Unsplash</p></div></footer>') if slug == 'home' else footer(R, HOME))}</body>
+{footer(R, HOME, "Hero photo: Daniel Olah / Unsplash" if slug == "home" else "")}</body>
 </html>
 '''
     out = ROOT / outdir / "index.html"
