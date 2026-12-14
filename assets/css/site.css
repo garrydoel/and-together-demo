@@ -1622,7 +1622,7 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
    Scoped to #beat-3; Our purpose's three questions are unchanged.
    ========================================================= */
 #beat-3 .hq-two .tq{display:inline}
-#beat-3 .hq-two .tq:first-child{margin-right:.25em}
+/* margin-right removed: single normal space between "enough?" and "Is" (Garry 14 Dec 2026 14:39 UK: "please remove the double spacing here") */
 #beat-3 .hq-two .tq:last-child{display:block}
 /* Keep "Is work optional?" together so "Is" is never left alone at the end of a line on narrow screens */
 #beat-3 .hq-two .tq:nth-child(2){white-space:nowrap}
@@ -2726,3 +2726,55 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 }
 
 .page-home #beat-5 .ribbon .part.card{background:transparent}
+/* =========================================================
+   Our approach: Idea 3 ribbon echo at the top of each pillar (#plan, #portfolio, #together), replacing the small "Pillar one/two/three" eyebrow
+   (Garry 14 Dec 2026 14:36 UK: "could you have this and apply it to the other two. and the imagess at the top should hyperlink to the sections").
+   Source: UX/UI Designer idea-3. Current segment dark olive #5C5D2C with white text, earlier segments linen, later segments white, 1px Stone Rule outline.
+   Every segment is a link to its pillar. On phones (<=760px) the non-current segments show only their numeral.
+   Focus ring: 2px, offset 3px, drawn on the <li> (not clipped by the arrow clip-path): ink on light sections, white on the olive pillar three.
+   Static, no motion. Scoped to .page-our-approach .pl-rb.
+   ========================================================= */
+.page-our-approach .pl-rb-nav{display:block}
+.page-our-approach #together > .wrap > .pl-rb-nav{grid-column:1/-1}
+.page-our-approach .pl-rb{grid-column:1/-1;width:100%;display:flex;list-style:none;margin:0 0 56px;padding:0}
+.page-our-approach .pl-rb li{flex:1 1 0;display:flex;margin:0;padding:0;position:relative;--bd:var(--rule)}
+.page-our-approach .pl-rb li + li{margin-left:-32px}
+.page-our-approach .pl-rb li .cl{display:flex;flex:1;background:var(--bd);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
+.page-our-approach .pl-rb li + li .cl{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-our-approach .pl-rb a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;margin:1px;padding:24px 64px 24px 40px;min-height:104px;text-decoration:none;color:var(--ink);background:#fff;clip-path:polygon(0 0,calc(100% - 36.5px) 0,100% 50%,calc(100% - 36.5px) 100%,0 100%);position:relative;cursor:pointer}
+.page-our-approach .pl-rb li + li a{padding-left:80px;clip-path:polygon(0 0,calc(100% - 36.5px) 0,100% 50%,calc(100% - 36.5px) 100%,0 100%,36.5px 50%)}
+.page-our-approach .pl-rb .past a{background:var(--linen)}
+.page-our-approach .pl-rb a[aria-current]{background:#5C5D2C;color:#fff}
+.page-our-approach .pl-rb .rl{display:block;margin:0;font-family:var(--sans);font-weight:600;font-size:16px;line-height:1.2;letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.page-our-approach .pl-rb .rn{display:block;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:-.02em;color:inherit}
+.page-our-approach .pl-rb .rd{display:none}
+.page-our-approach .pl-rb a:focus-visible{outline:none}
+.page-our-approach .pl-rb li:has(> .cl > a:focus-visible){outline:2px solid var(--ink);outline-offset:3px;border-radius:2px;z-index:2}
+.page-our-approach .olive .pl-rb li{--bd:var(--linen)}
+.page-our-approach .olive .pl-rb li:has(> .cl > a:focus-visible){outline-color:#fff}
+@media (hover:hover){
+  .page-our-approach .pl-rb a:hover:not([aria-current]){background:var(--parch)}
+  .page-our-approach .olive .pl-rb a:hover:not([aria-current]){background:#fff}
+}
+@media (max-width:760px){
+  .page-our-approach .pl-rb{margin-bottom:32px}
+  .page-our-approach .pl-rb li:has(a[aria-current]){flex:2.6 1 0}
+  .page-our-approach .pl-rb li + li{margin-left:-14px}
+  .page-our-approach .pl-rb li .cl{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+  .page-our-approach .pl-rb li + li .cl{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%,18px 50%)}
+  .page-our-approach .pl-rb a{padding:14px 26px 14px 18px;min-height:76px;gap:3px;align-items:flex-start;clip-path:polygon(0 0,calc(100% - 18.5px) 0,100% 50%,calc(100% - 18.5px) 100%,0 100%)}
+  .page-our-approach .pl-rb li + li a{padding-left:34px;clip-path:polygon(0 0,calc(100% - 18.5px) 0,100% 50%,calc(100% - 18.5px) 100%,0 100%,18.5px 50%)}
+  .page-our-approach .pl-rb .rl{font-size:14px;letter-spacing:.1em}
+  .page-our-approach .pl-rb .rn{font-size:23px}
+  .page-our-approach .pl-rb li:not(:has(a[aria-current])) .rl,.page-our-approach .pl-rb li:not(:has(a[aria-current])) .rn{display:none}
+  .page-our-approach .pl-rb li:not(:has(a[aria-current])) .rd{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1;color:var(--ink);align-self:center}
+  .page-our-approach .pl-rb li + li:not(:has(a[aria-current])) a{padding-left:30px}
+}
+
+/* Our approach pillar headings on one line at desktop (Garry 14 Dec 2026 14:37 UK: "also now we are removing the first part of the headline, please have the headline on one line").
+   The <br> in each heading is removed; each heading may run past its grid column into the empty gutter beside the film/card, never over it.
+   "Your financial roadmap." fits from 1024 up. "A plan that moves with you." fits from 1104 up; "Six principles, applied consistently." from 1184 up.
+   Below those widths the heading wraps naturally at the same size. */
+@media (min-width:1024px){.page-our-approach #plan h2{white-space:nowrap}}
+@media (min-width:1104px){.page-our-approach #together h2{white-space:nowrap}}
+@media (min-width:1184px){.page-our-approach #portfolio .pf-intro h2{white-space:nowrap}}
