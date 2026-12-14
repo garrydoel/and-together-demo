@@ -2978,3 +2978,6 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 .os2-sec{scroll-margin-top:24px}
 @media (max-width:860px){.os2-idx{margin-top:40px}}
 @media (max-width:760px){.os2-idx-l li a{grid-template-columns:44px 1fr 20px;padding:18px 0}}
+
+/* Our story chapter 2: "Vanguard" bold in white (Garry 14 Dec 2026 16:33 UK). */
+.os2-dk strong{font-weight:700;color:#fff}
