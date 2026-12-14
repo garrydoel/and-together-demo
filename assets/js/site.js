@@ -842,22 +842,17 @@ document.documentElement.classList.add('js');
   }
 })();
 
-/* ---------- "How we get started." 5-step card: scroll-linked filled dot (Garry 14 Dec 2026 14:32 UK) ----------
+/* ---------- "How we get started." 5-step card: scroll-linked fill, snapping step to step (Garry 14 Dec 2026 14:32 UK; 14:40 UK) ----------
    Progress 0 -> 1 as the card scrolls through the viewport: 0 when the card top is at 80% of the viewport height,
    1 when the card bottom reaches 35% of the viewport height (or, for a tall card, when the card top reaches 8%,
-   so the card is still in view when step 5 is reached, e.g. on phones). The filled dot moves along the path through the five
-   step circles (left to right on desktop, top to bottom on the stacked phone layout), and each circle is filled while
-   the dot is on it. Scrolling back reverses it. Transform only. Not started under prefers-reduced-motion; without JS
-   the card stays as designed (step 1 filled). */
+   so the card is still in view when step 5 is reached, e.g. on phones). Progress is split into 5 equal bands; the
+   band decides which single step is filled (1, 2, 3, 4, 5). No dot travels between steps. Scrolling back reverses it.
+   Not started under prefers-reduced-motion; without JS the card stays as designed (step 1 filled). */
 (function () {
   var ol = document.querySelector('ol.steps5');
   if (!ol) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  var dot = null, circles = [], mks = [], centres = [], ticking = false, active = false;
-  function measure() {
-    var o = ol.getBoundingClientRect();
-    centres = circles.map(function (c) { var r = c.getBoundingClientRect(); return { x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2, r: r.width / 2 }; });
-  }
+  var mks = [], ticking = false, active = false, current = -1;
   function update() {
     ticking = false;
     if (!active) return;
@@ -866,38 +861,29 @@ document.documentElement.classList.add('js');
     var start = vh * 0.8, end = Math.max(vh * 0.35 - r.height, vh * 0.08);
     var p = (start - r.top) / (start - end);
     p = Math.max(0, Math.min(1, p));
-    var f = p * (centres.length - 1), i = Math.min(centres.length - 2, Math.floor(f)), k = f - i;
-    var a = centres[i], b = centres[i + 1];
-    var x = a.x + (b.x - a.x) * k, y = a.y + (b.y - a.y) * k;
-    dot.style.transform = 'translate(' + (x - 20) + 'px,' + (y - 20) + 'px)';
-    centres.forEach(function (c, n) {
-      var d = Math.sqrt((c.x - x) * (c.x - x) + (c.y - y) * (c.y - y));
-      mks[n].classList.toggle('is-filled', d < c.r * 0.5);
-    });
+    var n = Math.min(mks.length - 1, Math.floor(p * mks.length));
+    if (n === current) return;
+    current = n;
+    mks.forEach(function (m, i) { m.classList.toggle('is-filled', i === n); });
   }
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   function start() {
     if (active) return;
     active = true;
+    current = -1;
     mks = Array.prototype.slice.call(ol.querySelectorAll('.mk'));
-    circles = mks.map(function (m) { return m.firstElementChild; });
-    dot = document.createElement('span');
-    dot.className = 's5-dot';
-    dot.setAttribute('aria-hidden', 'true');
-    ol.insertBefore(dot, ol.firstChild);
     ol.classList.add('s5-live');
-    measure(); update();
+    update();
   }
   function stop() {
     if (!active) return;
     active = false;
+    current = -1;
     ol.classList.remove('s5-live');
     mks.forEach(function (m) { m.classList.remove('is-filled'); });
-    if (dot && dot.parentNode) dot.parentNode.removeChild(dot);
-    dot = null;
   }
   window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', function () { if (active) { measure(); request(); } }, { passive: true });
+  window.addEventListener('resize', request, { passive: true });
   if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) stop(); else start(); });
   if (!(calm && calm.matches)) start();
 })();

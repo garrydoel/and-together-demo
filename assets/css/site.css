@@ -2671,16 +2671,13 @@ html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:440ms}
 .page-home #beat-3.dark .ticks{color:var(--ink)}
 .page-home #beat-3.dark :focus-visible{outline-color:var(--ink)}
 
-/* Our approach "How we get started." 5-step card: scroll-linked filled dot (Garry 14 Dec 2026 14:32 UK:
-   "please make the black dot move across from the left to the right as you scroll down").
-   JS adds .s5-live (only without prefers-reduced-motion) and a decorative .s5-dot that slides along the step path
-   with transform only; each circle fills (number turns white) while the dot is on it. Without JS or with reduced
-   motion the card is unchanged: step 1 filled. */
-.steps5.s5-live{position:relative}
-.steps5.s5-live .mk.first span:first-child{background:transparent;color:var(--ink)}
-.steps5.s5-live .mk span:first-child{position:relative;z-index:1;background:transparent;transition:color .2s ease}
-.steps5.s5-live .mk.is-filled span:first-child{color:#fff}
-.steps5 .s5-dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--black);z-index:0;pointer-events:none;will-change:transform}
+/* Our approach "How we get started." 5-step card: scroll-linked fill that snaps from step to step (Garry 14 Dec 2026 14:32 UK,
+   changed 14:40 UK: "no sorry, it needs to show in one, then 2, then 3 - not inbetweem").
+   JS adds .s5-live (only without prefers-reduced-motion) and .is-filled on exactly one step at a time, in order 1-5.
+   The fill changes with a short background-colour/colour fade; nothing moves. Without JS or with reduced motion the
+   card is unchanged: step 1 filled. */
+.steps5.s5-live .mk span:first-child{background:#fff;color:var(--ink);transition:background-color .2s ease,color .2s ease}
+.steps5.s5-live .mk.is-filled span:first-child{background:var(--black);color:#fff}
 
 /* Home ribbon: slide in from the left (Garry 14 Dec 2026 14:22 UK), then the dark olive travels p1 -> p2 -> p3.
    Overlay ::before (same arrow clip as the panel) fades in/out; text colour fades with it. Final state unchanged. */
