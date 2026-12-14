@@ -3052,3 +3052,6 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
   html.js .to-top.to-top-away,html.js .to-top.to-top-away.is-on{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.js .to-top.to-top-away,html.js .to-top.to-top-away.is-on{transition:none!important}}
+
+/* Back-to-top on phones (QA R37 MED): while the button has focus it stays visible and usable even if .to-top-away is set. */
+@media (max-width:760px){html.js .to-top.to-top-away:focus,html.js .to-top.to-top-away.is-on:focus{opacity:1;visibility:visible;pointer-events:auto}}

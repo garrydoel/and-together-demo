@@ -826,7 +826,11 @@ document.documentElement.classList.add('js');
   if (!btn || !block || !('IntersectionObserver' in window)) return;
   var mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
   var visible = false;
-  function apply() { btn.classList.toggle('to-top-away', !!(mq.matches && visible)); }
+  /* QA R37 MED: never hide the button while it has keyboard focus, or focus would drop to the page body.
+     While it is focused the hide is skipped; on blur it is re-evaluated and hides if the block is still in view. */
+  function apply() { var focused = document.activeElement === btn; btn.classList.toggle('to-top-away', !!(mq.matches && visible && !focused)); }
+  btn.addEventListener('focus', apply);
+  btn.addEventListener('blur', apply);
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; apply(); }, { threshold: 0 }).observe(block);
   if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
 })();
