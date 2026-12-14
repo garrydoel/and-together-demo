@@ -2779,3 +2779,8 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
   .vrow .vtt{font-size:17px;line-height:1.35;margin-top:4px}
   .vrow .vgo{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px;justify-content:flex-start;white-space:normal}
 }
+
+/* Videos > Latest: no-JS fallback (QA R30). The <noscript> iframes only render when JavaScript is off; the play buttons are hidden then. */
+noscript .ytp-nojs{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;border:0}
+noscript:has(.ytp-nojs){display:block;position:absolute;inset:0}
+.vyt .vthumb:has(noscript .ytp-nojs) .ytp{display:none}
