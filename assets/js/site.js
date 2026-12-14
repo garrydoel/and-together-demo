@@ -797,56 +797,45 @@ document.documentElement.classList.add('js');
     if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
   });
 })();
-/* Home "How it starts" trail (Garry 14 Dec 2026 13:10 UK): draws the olive path through the step rings and builds it
-   on scroll, once. The path is generated from the ring positions, so it follows the layout at any width.
-   html.trail-js: JS drew the path (hides the CSS fallback line). html.trail-anim: motion allowed, so the start state is hidden.
-   Without JS, with reduced motion, or without IntersectionObserver, the finished line and all steps are visible. */
+/* Home "Your plan, in three parts" + "How it starts" scroll build
+   (Garry 14 Dec 2026 13:10 UK; line removed 13:25 UK "please get rid of the line";
+    13:26 UK "please have the your plan in three parts also build - first, then the how it works").
+   Ribbon panels build in one at a time (left to right, or top to bottom where stacked), then steps 1 to 4 in order.
+   Steps never start before the ribbon has finished; if they are not yet on screen, they start when they come into view.
+   Plays once. html.trail-anim is added only when JS runs, IntersectionObserver exists and motion is allowed;
+   otherwise everything is visible. */
 (function () {
+  var ribbon = document.querySelector('.page-home #beat-5 .ribbon');
   var wrap = document.querySelector('.page-home #beat-5 [data-trail]');
-  if (!wrap) return;
+  if (!ribbon || !wrap) return;
   var root = document.documentElement;
-  var svg = wrap.querySelector('svg.trail:not(.trail-fb)'), path = svg.querySelector('path');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wob = [.7, -.9, .5, -.6, .8, -.5, .4, -.8];
-  function pathFrom(p) {
-    var d = 'M' + p[0].x.toFixed(1) + ' ' + p[0].y.toFixed(1);
-    for (var i = 0; i < p.length - 1; i++) {
-      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6, c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
-      d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
-    }
-    return d;
-  }
-  function build() {
-    var dots = Array.prototype.slice.call(wrap.querySelectorAll('[data-dot]'));
-    if (dots.length < 2) return;
-    var wr = wrap.getBoundingClientRect(), W = wr.width, H = wr.height;
-    var c = dots.map(function (d) { var r = d.getBoundingClientRect(); return { x: r.left - wr.left + r.width / 2, y: r.top - wr.top + r.height / 2 }; });
-    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var horiz = Math.abs(c[c.length - 1].x - c[0].x) > Math.abs(c[c.length - 1].y - c[0].y), pts = [], n = c.length, k = 0;
-    if (horiz) pts.push({ x: -60, y: c[0].y - 44 }); else pts.push({ x: c[0].x, y: Math.max(0, c[0].y - 6) });
-    for (var i = 0; i < n; i++) {
-      pts.push(c[i]);
-      if (i < n - 1) {
-        var a = c[i], b = c[i + 1], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, w = wob[k++ % wob.length] * (horiz ? 10 : 9);
-        pts.push(horiz ? { x: m.x, y: m.y + w } : { x: m.x + w, y: m.y });
-      }
-    }
-    if (horiz) pts.push({ x: W + 60, y: c[n - 1].y + 50 }); else pts.push({ x: c[n - 1].x + 4, y: Math.min(H, c[n - 1].y + 70) });
-    path.setAttribute('d', pathFrom(pts)); path.setAttribute('pathLength', '1');
-    root.classList.add('trail-js');
-  }
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var RIBBON_DONE = 1050; /* last panel starts at 500ms + 550ms */
+  var ribbonDone = false, stepsSeen = false;
+  function maybeSteps() { if (ribbonDone && stepsSeen) wrap.classList.add('in'); }
   try {
-    build();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
-    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 100); });
-    if (!reduce && 'IntersectionObserver' in window) {
-      root.classList.add('trail-anim');
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { build(); wrap.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.35 });
-      io.observe(wrap);
-    }
+    root.classList.add('trail-anim');
+    var ioR = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        ioR.unobserve(e.target);
+        ribbon.classList.add('in');
+        setTimeout(function () { ribbonDone = true; maybeSteps(); }, RIBBON_DONE);
+      });
+    }, { threshold: 0.3 });
+    ioR.observe(ribbon);
+    var ioS = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        ioS.unobserve(e.target);
+        stepsSeen = true;
+        maybeSteps();
+      });
+    }, { threshold: 0.35 });
+    ioS.observe(wrap);
+    /* If the steps are reached before the ribbon was ever seen (e.g. jump via anchor), do not hold them forever:
+       start the ribbon build as soon as the steps are seen. */
   } catch (err) {
     root.classList.remove('trail-anim');
   }
