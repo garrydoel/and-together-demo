@@ -3121,3 +3121,36 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
   .home-hero.hh2 .acts{margin-top:32px}
   .home-hero.hh2 .gr-hq{margin-top:16px}
 }
+
+/* Our team "Beyond finance / Matthew, outside work.": UX Option 1, dark olive editorial band
+   (Garry 14 Dec 2026 20:04 UK "this one please"). Scoped to section.bf-sec-team (Our team only).
+   Three open columns with parchment hairlines, parchment outline icons, roles in white Libre Caslon Text,
+   big parchment Caslon figures (aria-hidden, repeating words already in the sentences), descriptions in linen.
+   Existing [data-reveal] fade/slide kept (opacity/transform only). */
+section.bf-sec-team{background:#55562A;color:#F5F4EA}
+section.bf-sec-team .bf-amp{color:#F5F4EA;opacity:.06}
+section.bf-sec-team .eyebrow{color:#ECE9D6}
+section.bf-sec-team h2{color:#fff}
+section.bf-sec-team .bf-cards{margin-top:48px!important}
+section.bf-sec-team .bf-cards > .bf-card{background:transparent;border-top:1px solid rgba(236,233,214,.45);border-radius:0;padding:36px 0 0!important;display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
+section.bf-sec-team .bf-ico{width:88px;height:88px;margin:0 0 28px;color:#ECE9D6}
+section.bf-sec-team .bf-ico .bf-tile,section.bf-sec-team .bf-ico .bf-fill{fill:none}
+section.bf-sec-team .bf-ico *{stroke-width:1.1}
+section.bf-sec-team .bf-card h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:36px;color:#fff;letter-spacing:0;margin-bottom:32px}
+section.bf-sec-team .bf-card .fs15{color:#F5F4EA;font-size:16px;line-height:26px}
+section.bf-sec-team .ux-fig{font-family:var(--serif);font-size:56px;line-height:1;color:#ECE9D6;margin:0 0 20px;padding-top:24px;border-top:1px solid rgba(236,233,214,.25);letter-spacing:-.01em;align-self:start}
+@media (min-width:1024px){
+ section.bf-sec-team .bf-cards{grid-template-rows:auto auto auto auto}
+ section.bf-sec-team .bf-card:nth-child(2),section.bf-sec-team .bf-card:nth-child(3){border-left:1px solid rgba(236,233,214,.25);padding-left:40px!important;margin-left:-16px}
+ section.bf-sec-team .bf-card:nth-child(1),section.bf-sec-team .bf-card:nth-child(2){padding-right:40px!important}
+}
+@media (max-width:1023px){
+ section.bf-sec-team .bf-cards > .bf-card{display:flex;flex-direction:column}
+}
+@media (max-width:760px){
+ section.bf-sec-team .bf-cards{margin-top:36px!important}
+ section.bf-sec-team .bf-cards > .bf-card{padding-top:28px!important}
+ section.bf-sec-team .bf-ico{width:64px;height:64px;margin-bottom:20px}
+ section.bf-sec-team .bf-card h3{font-size:26px;line-height:32px;margin-bottom:24px}
+ section.bf-sec-team .ux-fig{font-size:52px;margin-bottom:16px;padding-top:20px}
+}
