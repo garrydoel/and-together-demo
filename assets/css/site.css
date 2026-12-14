@@ -3040,3 +3040,7 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
   #portfolio-principles>.rule:nth-child(n+2){border-top:1px solid rgba(114,115,55,.35);padding-top:28px!important}
   #portfolio-principles>.rule:nth-child(-n+5){padding-bottom:12px!important}
 }
+
+/* &insights hub topic sections: same 4-smaller-cards-per-row layout as Latest videos, 4 on desktop (1100px+), 2 on tablet (761-1099px), 1 on phone. A topic with only 3 items keeps its 3 cards at the 4-up size, left-aligned (Garry 14 Dec 16:34 UK: "please apply this to every part as well"). */
+@media (min-width:1100px){#founders-wealth .agrid,#investing .agrid,#advice-and-fees .agrid,#about-together .agrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1099px){#founders-wealth .agrid,#investing .agrid,#advice-and-fees .agrid,#about-together .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
