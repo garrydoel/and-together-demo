@@ -3154,3 +3154,9 @@ section.bf-sec-team .ux-fig{font-family:var(--serif);font-size:56px;line-height:
  section.bf-sec-team .bf-card h3{font-size:26px;line-height:32px;margin-bottom:24px}
  section.bf-sec-team .ux-fig{font-size:52px;margin-bottom:16px;padding-top:20px}
 }
+
+/* Home hero higher (Garry 14 Dec 2026 20:07 UK: "should this not move slichtly higher" ... "thanks, please just implement this one").
+   Whole hero text group moves up: 40px at >=1024px (padding-top 222.5px -> 182.5px),
+   15px at <=860px (48px -> 33px, proportionate: 40 x 48/130.5). 861-1023px unchanged. Internal gaps unchanged. */
+@media (min-width:1024px){.home-hero.hh2 .hh2-top{padding-top:182.5px}}
+@media (max-width:860px){.home-hero.hh2 .hh2-top{padding-top:33px}}
