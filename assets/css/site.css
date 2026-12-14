@@ -3110,3 +3110,14 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 .page-home #beat-6{padding-bottom:48px}
 .grq{padding-top:32px}
 @media (max-width:760px){.page-home #beat-6{padding-bottom:28px}.grq{padding-top:21px}}
+/* UUD-19 proposed spacing: Home hero left column. Spacing only (Garry 14 Dec 2026 20:04 UK: "agreed, please go for this one"). */
+.home-hero.hh2 .gr-top{margin-bottom:12px}
+.home-hero.hh2 .sub{margin-top:16px}
+.home-hero.hh2 .acts{margin-top:48px}
+.home-hero.hh2 .gr-hq{margin-top:16px}
+@media (max-width:760px){
+  .home-hero.hh2 .gr-top{margin-bottom:12px}
+  .home-hero.hh2 .sub{margin-top:16px}
+  .home-hero.hh2 .acts{margin-top:32px}
+  .home-hero.hh2 .gr-hq{margin-top:16px}
+}
