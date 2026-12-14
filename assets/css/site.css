@@ -2601,8 +2601,66 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 #who-were-for.op-tabs{scroll-margin-top:32px}
 .ay-tabs:not(.js) .ay-tabs-ph[data-ph="2"]{display:none}
 
-/* Our purpose: the sideways panels replaced by the About you tabs component (Garry 14 Dec 2026 08:59 UK
-   "please use this design on the purpose section"). Same markup classes, CSS and JS as About you; only the
-   anchor offset for the Three steps cue link and the third photo without JavaScript differ. */
-#who-were-for.op-tabs{scroll-margin-top:32px}
-.ay-tabs:not(.js) .ay-tabs-ph[data-ph="2"]{display:none}
+/* =========================================================
+   HOME HERO v2 (Garry 14 Dec 2026 10:53 UK "Yes, apply mockup v2 to the demo homepage"; 10:49 "Keep the three & cards as in v2")
+   Mountain photo hero, sentence-case headline, subheading, button + link, and three linen &plan / &portfolio / &together cards
+   on the bottom of the photo (inside the first 1440x900 screen). Scoped to .home-hero.hh2 (Home only). No motion.
+   ========================================================= */
+.home-hero.hh2{display:flex;flex-direction:column;height:auto;min-height:860px;padding:0;background:#0c1c20}
+.home-hero.hh2 .bg img{object-position:100% 30%}
+.home-hero.hh2 .bg::after{background:
+ linear-gradient(90deg,rgba(9,24,28,.94) 0%,rgba(9,24,28,.88) 34%,rgba(9,24,28,.55) 54%,rgba(9,24,28,.12) 78%,rgba(9,24,28,0) 100%),
+ linear-gradient(180deg,rgba(9,24,28,.55) 0%,rgba(9,24,28,0) 22%,rgba(9,24,28,.18) 60%,rgba(9,24,28,.82) 100%)}
+.home-hero.hh2 .hh2-top{padding-top:150px;padding-bottom:0}
+.home-hero.hh2 h1{font-size:52px;line-height:60px;text-transform:none;letter-spacing:-.005em;max-width:760px;white-space:normal}
+.home-hero.hh2 .sub{font-size:22px;line-height:31px;font-weight:600;max-width:600px;margin-top:24px}
+.home-hero.hh2 .acts{display:flex;align-items:center;gap:36px;margin-top:32px}
+.home-hero.hh2 .acts .arrow{display:inline-flex;color:#fff;font-weight:500}
+.home-hero.hh2 .arrow::after{content:"→";font-size:18px}
+.home-hero.hh2 .btn i{font-style:normal}
+.home-hero.hh2 .hh2-cards{margin-top:auto;position:relative;width:min(1200px,calc(100% - 64px));padding:44px 0 36px}
+.hh2-cards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hh2-cards li{display:flex}
+.hh2-card{flex:1;display:grid;grid-template-columns:44px 1px 1fr 22px;column-gap:20px;align-items:center;min-height:132px;padding:24px;background:var(--linen);color:var(--ink);border:0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-decoration:none}
+.hh2-card:hover{background:#fff}
+.hh2-card svg{width:40px;height:40px;color:var(--olive);align-self:center}
+.hh2-card .sep{align-self:stretch;background:rgba(92,93,44,.38);margin:4px 0}
+.hh2-card .txt{display:block;text-align:left}
+.hh2-card .t{display:block;margin:0;font-family:var(--serif);font-weight:400;font-size:23px;line-height:29px;letter-spacing:0;color:var(--ink)}
+.hh2-card .d{display:block;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);margin-top:4px}
+.hh2-card .go{font-size:22px;line-height:1;color:var(--olive);justify-self:end;align-self:center}
+.hh2-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:1100px){
+  .home-hero.hh2 h1{font-size:44px;line-height:52px}
+  .hh2-card{grid-template-columns:36px 1px 1fr 18px;column-gap:12px;padding:18px 16px}
+  .hh2-card .t{font-size:21px;line-height:27px}
+  .hh2-card .d{font-size:14px;line-height:20px}
+}
+@media (max-width:1023px){
+  .home-hero.hh2{display:flex;min-height:0;padding:0}
+  .home-hero.hh2 .hh2-top{padding-top:72px}
+}
+@media (max-width:860px){
+  .home-hero.hh2{display:block}
+  .home-hero.hh2 .bg img{object-position:78% 40%}
+  .home-hero.hh2 .bg::after{background:linear-gradient(180deg,rgba(9,24,28,.82) 0%,rgba(9,24,28,.78) 55%,rgba(9,24,28,.88) 100%)}
+  .home-hero.hh2 .hh2-top{padding-top:48px}
+  .home-hero.hh2 .hh2-cards{width:auto;margin:0;padding:36px 24px 48px}
+  .hh2-cards ul{grid-template-columns:1fr;gap:12px}
+  .hh2-card{min-height:0;padding:18px 20px;grid-template-columns:40px 1px 1fr 20px;column-gap:16px}
+  .hh2-card .t{font-size:22px;line-height:28px}
+  .hh2-card .d{font-size:15px;line-height:22px}
+}
+@media (max-width:760px){
+  .home-hero.hh2{padding:0}
+}
+@media (max-width:600px){
+  .home-hero.hh2 h1{font-size:36px;line-height:42px}
+  .home-hero.hh2 .sub{font-size:19px;line-height:28px;margin-top:18px}
+  .home-hero.hh2 .acts{display:block;margin-top:28px}
+  .home-hero.hh2 .acts .arrow{margin-top:22px;display:flex;justify-content:center}
+}
+@media (max-width:380px){
+  .home-hero.hh2 .hh2-cards{padding-left:20px;padding-right:20px}
+  .hh2-card{padding:16px;column-gap:12px}
+}
