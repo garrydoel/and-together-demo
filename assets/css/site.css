@@ -2781,7 +2781,11 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 .home-hero.hh2 .whw-item .d{font-size:13.5px;line-height:1.55;font-weight:300;color:rgba(255,255,255,.78)}
 
 /* Home band "We know investing..." paragraph: "&together" olive and bold, same treatment as "Vanguard" (Garry 14 Dec 2026 14:44 UK: "make this olive and bold please"). */
-.page-home .kb .intro .tg{font-weight:700;font-size:1.18em;line-height:1;color:var(--olive)}
+/* Real Inter italic, subset to "&together" (4.8 KB), used only by the Home band word below. */
+@font-face{font-family:"Inter Italic";src:url("../fonts/Inter-Italic-tg.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap;unicode-range:U+0026,U+0065,U+0067,U+0068,U+006F,U+0072,U+0074,U+2122}
+/* 15:03 UK (Garry: "I think put the font back to normal size and weight, but keep the colour and make it italic please"):
+   same size, weight and line-height as the paragraph; olive kept; true italic. */
+.page-home .kb .intro .tg{font-family:"Inter Italic",var(--sans);font-style:italic;font-weight:inherit;font-size:inherit;line-height:inherit;color:var(--olive)}
 
 /* Our approach pillar ribbon: no sideways scroll on small tablets, 761-803px (fix for 02e6559).
    Cause: the flex segments kept min-width:auto, so the 2nd and 3rd segments could not shrink below their text plus the 80px/64px arrow padding;
