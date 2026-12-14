@@ -3016,3 +3016,27 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @media (prefers-reduced-motion:reduce){.hf-ins-band .hf-ic.icA,.hf-ins-band .icA .icA-media img,.hf-ins-band .hf-arr{transition:none!important}.hf-ins-band .hf-ic.icA:hover{transform:none}.hf-ins-band .icA:hover .icA-media img{transform:none}}
 @media (max-width:1279px){.hf-ins-band .hf-ins-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media (max-width:760px){.hf-ins-band{padding:48px 0 56px}.hf-ins-band .hf-ins-grid{grid-template-columns:1fr;gap:14px}.hf-ins-band .icA .icA-t{font-size:20px;line-height:28px}.hf-ins-band .icA .icA-body{padding:16px 20px 20px}}
+
+/* Our approach six-principle grid, thin internal gridlines (Garry 14 Dec 2026 16:20 UK). 1px olive rgba(114,115,55,.35) lines, no outer border. */
+#portfolio-principles>.rule{border-top:0}
+#portfolio-principles>.rule{position:relative}
+@media (min-width:1024px){
+  /* vertical lines centred in the 32px column gaps, between columns 1|2 and 2|3, full height of the grid */
+  #portfolio-principles>.rule:nth-child(3n+2)::before,#portfolio-principles>.rule:nth-child(3n)::before{content:"";position:absolute;top:0;bottom:0;left:-16px;width:1px;background:rgba(114,115,55,.35)}
+  /* horizontal line centred in the gap between the two rows, running across the full grid width */
+  #portfolio-principles>.rule:nth-child(n+4)::after{content:"";position:absolute;top:-8px;left:-16px;right:-16px;height:1px;background:rgba(114,115,55,.35)}
+  #portfolio-principles>.rule:nth-child(4)::after{left:0}
+  #portfolio-principles>.rule:nth-child(6)::after{right:0}
+  /* side padding so text never touches a vertical line (line sits 16px from the cell edge) */
+  #portfolio-principles>.rule:nth-child(3n+1){padding-right:16px!important}
+  #portfolio-principles>.rule:nth-child(3n+2){padding-left:16px!important;padding-right:16px!important}
+  #portfolio-principles>.rule:nth-child(3n){padding-left:16px!important}
+  /* breathing room above and below the horizontal line */
+  #portfolio-principles>.rule:nth-child(-n+3){padding-bottom:24px!important}
+  #portfolio-principles>.rule:nth-child(n+4){padding-top:32px!important}
+}
+@media (max-width:1023px){
+  /* stacked: horizontal dividers only, between items */
+  #portfolio-principles>.rule:nth-child(n+2){border-top:1px solid rgba(114,115,55,.35);padding-top:28px!important}
+  #portfolio-principles>.rule:nth-child(-n+5){padding-bottom:12px!important}
+}
