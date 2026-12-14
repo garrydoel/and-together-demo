@@ -3090,3 +3090,12 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 #beat-5 .gr-swap blockquote p{color:var(--ink)}
 #beat-5 .gr-swap figcaption{color:var(--olive-dk)}
 @media (max-width:760px){.home-hero.hh2 .gr-top{gap:6px 16px;margin-bottom:14px}.home-hero.hh2 .gr-hq{font-size:14px;line-height:20px;margin-top:16px}.home-hero.hh2 .gr-hq blockquote p{font-size:16px;line-height:22px}.gr-swap blockquote p{font-size:17px;line-height:25px}}
+
+/* Home quote band heading (Garry 14 Dec 2026 19:55 UK: "please add the google five stars and number here with Google Reviews so it is clear what these are"). Same style as the hero rating line, ink text on the linen band. No motion. */
+.grq .grq-head{margin:0 0 28px;font-family:var(--sans);font-size:15px;line-height:22px;font-weight:500;letter-spacing:0}
+.grq .grq-rating{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:15px;line-height:22px;font-weight:500;color:var(--ink);text-decoration:none}
+.grq .grq-rating .gr-stars{display:inline-flex;gap:2px;color:var(--olive)}
+.grq .grq-rating .gr-stars svg{width:17px;height:17px;fill:currentColor;display:block}
+.grq .grq-rating:hover > span:not(.sr-only){text-decoration:underline;text-underline-offset:4px}
+.grq .grq-rating:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
+@media (max-width:760px){.grq .grq-head{margin-bottom:20px;font-size:14px;line-height:20px}.grq .grq-rating{font-size:14px;line-height:20px}.grq .grq-rating .gr-stars svg{width:16px;height:16px}}
