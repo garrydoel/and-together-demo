@@ -2506,6 +2506,8 @@ html.trail-anim .page-home #beat-5 .trail-wrap .stp.in > *{opacity:1;transform:n
 
 /* Home ribbon overlay layer ::before (same arrow clip as the panel). Kept invisible; the dark-olive travel/wipe is removed
    so the ribbon is static in its final colours (Garry 14 Dec 2026 16:18 and 16:40 UK). */
+.page-home #beat-5 .plans.ribbon{overflow:hidden}
+.page-home #beat-5 .ribbon .part{position:relative;isolation:isolate}
 .page-home #beat-5 .ribbon .part::before{content:"";position:absolute;inset:0;background:var(--olive-dk);opacity:0;z-index:-1;pointer-events:none}
 
 /* Ribbon panels are links (Garry 14 Dec 2026 14:24 UK). Arrow shapes move to ::after / ::before layers so the

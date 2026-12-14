@@ -418,7 +418,7 @@
       if (sec.id === 'beat-4') return; /* redesigned founders section uses its own [data-reveal] stagger */
       Array.prototype.forEach.call(wrap.children, function (el) {
         var group = el.classList.contains('g') && el.children.length > 1 && !el.classList.contains('pp');
-        if (group && el.classList.contains('ribbon')) group = false; /* Home "Your plan, in three parts" ribbon is static (Garry 14 Dec 2026 16:18 and 16:40 UK) */
+        if (el.classList.contains('ribbon')) return; /* Home "Your plan, in three parts" ribbon is static: no reveal (Garry 14 Dec 2026 16:18 and 16:40 UK) */
         if (group) {
           Array.prototype.forEach.call(el.children, function (c, k) { targets.push([c, Math.min(k, 2) * 60]); });
         } else {
