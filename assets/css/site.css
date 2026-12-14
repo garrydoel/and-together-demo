@@ -2594,3 +2594,15 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
   .page-contact .ct-close h2{font-size:30px;line-height:38px}
   .page-contact .ct-amp{font-size:460px;top:-20px;right:-110px;bottom:auto;transform:none}
 }
+
+/* Our purpose: the sideways panels replaced by the About you tabs component (Garry 14 Dec 2026 08:59 UK
+   "please use this design on the purpose section"). Same markup classes, CSS and JS as About you; only the
+   anchor offset for the Three steps cue link and the third photo without JavaScript differ. */
+#who-were-for.op-tabs{scroll-margin-top:32px}
+.ay-tabs:not(.js) .ay-tabs-ph[data-ph="2"]{display:none}
+
+/* Our purpose: the sideways panels replaced by the About you tabs component (Garry 14 Dec 2026 08:59 UK
+   "please use this design on the purpose section"). Same markup classes, CSS and JS as About you; only the
+   anchor offset for the Three steps cue link and the third photo without JavaScript differ. */
+#who-were-for.op-tabs{scroll-margin-top:32px}
+.ay-tabs:not(.js) .ay-tabs-ph[data-ph="2"]{display:none}

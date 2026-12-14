@@ -682,10 +682,10 @@
   if (!stopped) { remaining = STEP; arm(); progress(STEP, !blocked()); }
 })();
 
-/* About you tabs (Garry 13 Dec 15:46 UK). Real ARIA tabs; #how-we-help opens the second tab, #your-challenges the first. */
-(function () {
-  var root = document.querySelector('.ay-tabs');
-  if (!root) return;
+/* About you tabs (Garry 13 Dec 15:46 UK). Real ARIA tabs; #how-we-help opens the second tab, #your-challenges the first.
+   Runs once per .ay-tabs on the page: About you, and the Our purpose tabs that reuse this component (Garry 14 Dec 2026 08:59 UK). */
+Array.prototype.forEach.call(document.querySelectorAll('.ay-tabs'), function (root) {
+
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
   var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
   var phs = Array.prototype.slice.call(root.querySelectorAll('.ay-tabs-ph'));
@@ -709,8 +709,10 @@
     });
   });
   function fromHash(scroll) {
-    var h = location.hash.replace('#', '');
+    var h = decodeURIComponent(location.hash.replace('#', ''));
     var i = h === 'how-we-help' ? 1 : h === 'your-challenges' ? 0 : -1;
+    /* Our purpose tabs use their own panel ids (op-who, op-challenges, op-help); #who-were-for is the section id, kept for the Three steps cue link. */
+    if (i < 0 && h) { if (h === 'who-were-for') h = 'op-who'; i = panels.map(function (p) { return p.id; }).indexOf(h); if (i >= 0 && h.indexOf('op-') !== 0) i = -1; }
     if (i < 0) return;
     select(i);
     if (scroll) root.scrollIntoView({ block: 'start', behavior: 'auto' });
@@ -723,7 +725,8 @@
     select(a.getAttribute('href') === '#how-we-help' ? 1 : 0);
     if (location.hash === a.getAttribute('href')) { e.preventDefault(); root.scrollIntoView({ block: 'start', behavior: 'auto' }); }
   });
-})();
+
+});
 
 
 /* ---------- "Who we're for" cue under the Three steps (Garry 13 Dec 2026 16:02 UK) ----------
