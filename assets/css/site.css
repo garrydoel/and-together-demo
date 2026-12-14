@@ -2469,6 +2469,8 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 html.trail-anim .page-home #beat-5 .trail-wrap .stp > *{opacity:0;transform:translateY(12px);transition:opacity 550ms ease,transform 550ms ease}
 /* Garry 14 Dec 2026 15:04 UK: steps reveal one at a time, tied to scroll (site.js adds .in to each .stp in order). */
 html.trail-anim .page-home #beat-5 .trail-wrap .stp.in > *{opacity:1;transform:none}
+/* QA R36 MED: steps already in view after a jump or fresh #beat-5 load are shown with no transition (site.js adds .now). */
+html.trail-anim .page-home #beat-5 .trail-wrap .stp.now > *{transition:none}
 @media (prefers-reduced-motion:reduce){
   html.trail-anim .page-home #beat-5 .trail-wrap .stp > *{opacity:1;transform:none;transition:none}
 }

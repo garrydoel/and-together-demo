@@ -661,8 +661,12 @@ document.documentElement.classList.add('js');
     timer = null;
     if (shown >= steps.length) return;
     if (!all && shown >= wanted) return;
+    /* QA R36 MED: after a jump or fresh #beat-5 load, steps already in view show straight away, with no fade and no stagger. */
+    var instant = jumped && !all && docTop(steps[shown]) - (window.pageYOffset || root.scrollTop) < (window.innerHeight || root.clientHeight);
+    if (instant) steps[shown].classList.add('now');
     steps[shown].classList.add('in');
     shown++;
+    if (instant) { revealNext(); return; }
     if (shown < steps.length && (all || shown < wanted)) timer = setTimeout(revealNext, STAGGER);
   }
   function schedule() { if (!timer) timer = setTimeout(revealNext, shown === 0 ? 0 : STAGGER); }
@@ -677,6 +681,12 @@ document.documentElement.classList.add('js');
     hist.push([now, y]);
     while (hist.length > 1 && now - hist[0][0] > WINDOW) hist.shift();
     for (var k = 0; k < hist.length; k++) if (Math.abs(y - hist[k][1]) > JUMP) { jumped = true; break; }
+    /* QA R36 MED: the steps' container (.trail-wrap) has its own generic scroll reveal (.rv, 600ms fade).
+       After a jump or fresh #beat-5 load, if it is in view, show it at once with no fade. */
+    if (jumped && wrap.classList.contains('rv') && !wrap.classList.contains('rv-in')) {
+      var wr = wrap.getBoundingClientRect();
+      if (wr.top < vh && wr.bottom > 0) { wrap.style.transition = 'none'; wrap.classList.add('rv-in'); }
+    }
     var line = vh * LINE, n = 0, i;
     if (window.innerWidth >= 1024) {
       var first = docTop(steps[0]) - line;
