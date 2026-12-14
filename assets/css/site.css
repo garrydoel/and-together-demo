@@ -3025,3 +3025,9 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 .page-home .hf .hf-portraits .th-p:focus-visible{outline-color:#fff}
 @media (max-width:1023px){.page-home .hf .hf-portraits{margin-top:40px}}
 @media (max-width:600px){.page-home .hf .hf-portraits{margin-top:32px}}
+
+/* &insights hub cards (QA R36 MED): card links had outline:none, so keyboard focus showed only as the lift, and nothing at all under reduced motion.
+   Focused card gets the site's existing card focus ring, the same 2px olive outline with 3px offset used by .vcard/.vrow and .acard:has(.arrow:focus-visible). Works with and without reduced motion. */
+@supports selector(:has(*)){
+  .t-hub .acard:has(.ulink:focus-visible){outline:2px solid var(--olive);outline-offset:3px}
+}
