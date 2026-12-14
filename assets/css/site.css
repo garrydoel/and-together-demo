@@ -2563,3 +2563,20 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .steps3 .threeq .tq + .tq::before{top:12px}
 /* Home questions band: halve the WHOLE visible gap (48px -> about 24px at 1440): margin .25em (12px) + the normal space.
    On phones the two questions sit on separate lines, so the margin has no visible effect there. */
+
+/* Contact page only (Garry 14 Dec 2026 08:25 UK: "please apply the & effect to the live site" and "please also apply this bottom section colours
+   and the bar with We Partner. We em... etc so olive green bottom and then the current footer but with olive green as above").
+   1. Faint olive & behind the booking card, opacity .06 (the same softened level as the other pages' & watermarks).
+   2. Olive #727337 closing band with the original Contact line "We partner. We empathise. We empower." (static; markup from before bfd0438).
+   3. The current footer on olive #727337, white text (4.97:1), thin light divider between band and footer, white logo, white focus rings. */
+.page-contact .ct-amp{color:var(--olive);opacity:.06;left:auto;right:-40px;top:50%;transform:translate(0,-50%);font-size:720px}
+.page-contact .ct-close{background:var(--olive)}
+.page-contact .site-footer{background:var(--olive);color:#fff;border-top:1px solid rgba(255,255,255,.35);--fmute:#fff}
+.page-contact .site-footer .legal{color:#fff}
+.page-contact .site-footer .logo img{filter:brightness(0) invert(1)}
+.page-contact .site-footer :focus-visible{outline-color:#fff}
+.page-contact .to-top{background:var(--ink)}
+.page-contact .to-top:hover{background:#000}
+.page-contact .to-top:focus-visible{outline-color:#fff}
+@media (max-width:1023px){.page-contact .ct-amp{font-size:520px;right:-60px}}
+@media (max-width:760px){.page-contact .ct-amp{font-size:400px;right:-40px;top:auto;bottom:-40px;transform:none}}

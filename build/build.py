@@ -67,7 +67,7 @@ def header(slug, R, HOME, section, dark):
         lis = "".join(f'<li><a href="{R}{s}/"{cur(slug, s)}>{t}</a></li>' for s, t in items)
         chev = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" '
                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>')
-        return (f'<li class="dd"><a class="dd-link" href="{R}{top}/"{on(key)}>{label}<sup aria-hidden="true">(3)</sup></a>'
+        return (f'<li class="dd"><a class="dd-link" href="{R}{top}/"{on(key)}>{label}</a>'
                 f'<button type="button" class="dd-btn dd-toggle" aria-expanded="false" aria-controls="dd-{key}" aria-label="{label} pages">{chev}</button>'
                 f'<ul class="dd-menu" id="dd-{key}">{lis}</ul></li>')
 
