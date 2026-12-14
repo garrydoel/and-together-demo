@@ -2619,22 +2619,22 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .home-hero.hh2 .arrow::after{content:"→";font-size:18px}
 .home-hero.hh2 .btn i{font-style:normal}
 .home-hero.hh2 .hh2-cards{margin-top:auto;position:relative;width:min(1200px,calc(100% - 64px));padding:44px 0 36px}
-.hh2-cards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.hh2-cards li{display:flex}
-.hh2-card{flex:1;display:grid;grid-template-columns:44px 1px 1fr 22px;column-gap:20px;align-items:center;min-height:132px;padding:24px;background:var(--linen);color:var(--ink);border:0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-decoration:none}
-.hh2-card:hover{background:#fff}
-.hh2-card svg{width:40px;height:40px;color:var(--olive);align-self:center}
-.hh2-card .sep{align-self:stretch;background:rgba(92,93,44,.38);margin:4px 0}
-.hh2-card .txt{display:block;text-align:left}
-.hh2-card .t{display:block;margin:0;font-family:var(--serif);font-weight:400;font-size:23px;line-height:29px;letter-spacing:0;color:var(--ink)}
-.hh2-card .d{display:block;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);margin-top:4px}
-.hh2-card .go{font-size:22px;line-height:1;color:var(--olive);justify-self:end;align-self:center}
-.hh2-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.home-hero.hh2 .hh2-cards ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.home-hero.hh2 .hh2-cards li{display:flex}
+.home-hero.hh2 .hh2-card{flex:1;display:grid;grid-template-columns:44px 1px 1fr 22px;column-gap:20px;align-items:center;min-height:132px;padding:24px;background:var(--linen);color:var(--ink);border:0;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-decoration:none}
+.home-hero.hh2 .hh2-card:hover{background:#fff}
+.home-hero.hh2 .hh2-card svg{width:40px;height:40px;color:var(--olive);align-self:center}
+.home-hero.hh2 .hh2-card .sep{align-self:stretch;background:rgba(92,93,44,.38);margin:4px 0}
+.home-hero.hh2 .hh2-card .txt{display:block;text-align:left}
+.home-hero.hh2 .hh2-card .t{display:block;margin:0;font-family:var(--serif);font-weight:400;font-size:23px;line-height:29px;letter-spacing:0;color:var(--ink)}
+.home-hero.hh2 .hh2-card .d{display:block;font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);margin-top:4px}
+.home-hero.hh2 .hh2-card .go{font-size:22px;line-height:1;color:var(--olive);justify-self:end;align-self:center}
+.home-hero.hh2 .hh2-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (max-width:1100px){
   .home-hero.hh2 h1{font-size:44px;line-height:52px}
-  .hh2-card{grid-template-columns:36px 1px 1fr 18px;column-gap:12px;padding:18px 16px}
-  .hh2-card .t{font-size:21px;line-height:27px}
-  .hh2-card .d{font-size:14px;line-height:20px}
+  .home-hero.hh2 .hh2-card{grid-template-columns:36px 1px 1fr 18px;column-gap:12px;padding:18px 16px}
+  .home-hero.hh2 .hh2-card .t{font-size:21px;line-height:27px}
+  .home-hero.hh2 .hh2-card .d{font-size:14px;line-height:20px}
 }
 @media (max-width:1023px){
   .home-hero.hh2{display:flex;min-height:0;padding:0}
@@ -2646,10 +2646,10 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
   .home-hero.hh2 .bg::after{background:linear-gradient(180deg,rgba(9,24,28,.82) 0%,rgba(9,24,28,.78) 55%,rgba(9,24,28,.88) 100%)}
   .home-hero.hh2 .hh2-top{padding-top:48px}
   .home-hero.hh2 .hh2-cards{width:auto;margin:0;padding:36px 24px 48px}
-  .hh2-cards ul{grid-template-columns:1fr;gap:12px}
-  .hh2-card{min-height:0;padding:18px 20px;grid-template-columns:40px 1px 1fr 20px;column-gap:16px}
-  .hh2-card .t{font-size:22px;line-height:28px}
-  .hh2-card .d{font-size:15px;line-height:22px}
+  .home-hero.hh2 .hh2-cards ul{grid-template-columns:1fr;gap:12px}
+  .home-hero.hh2 .hh2-card{min-height:0;padding:18px 20px;grid-template-columns:40px 1px 1fr 20px;column-gap:16px}
+  .home-hero.hh2 .hh2-card .t{font-size:22px;line-height:28px}
+  .home-hero.hh2 .hh2-card .d{font-size:15px;line-height:22px}
 }
 @media (max-width:760px){
   .home-hero.hh2{padding:0}
@@ -2662,5 +2662,5 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 }
 @media (max-width:380px){
   .home-hero.hh2 .hh2-cards{padding-left:20px;padding-right:20px}
-  .hh2-card{padding:16px;column-gap:12px}
+  .home-hero.hh2 .hh2-card{padding:16px;column-gap:12px}
 }
