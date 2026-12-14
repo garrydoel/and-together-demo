@@ -2514,6 +2514,7 @@ html.trail-anim .page-home #beat-5 .trail-wrap .stp.in > *{opacity:1;transform:n
    keyboard focus outline is not clipped by clip-path. Room for the outline inside the wrapper: 10px padding, offset margins. */
 .page-home #beat-5 .plans.ribbon{padding:10px;margin-left:-10px;margin-right:-10px;margin-bottom:-10px}
 .page-home #beat-5 .ribbon .part{display:block;color:var(--ink);text-decoration:none;cursor:pointer}
+.page-home #beat-5 .ribbon .p3{color:#fff} /* static ribbon defect in 551d9b8/8dda6c2: the line above set every panel to ink, so the &together description was dark on dark olive; restore the old motion's final-state white (light &together title stays #fff via .p3 .serif) */
 .page-home #beat-5 .ribbon .part::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
 .page-home #beat-5 .ribbon .p1::after{background:var(--linen);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
 .page-home #beat-5 .ribbon .p2::after{background:#fff;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
