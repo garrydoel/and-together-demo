@@ -3039,3 +3039,9 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @supports selector(:has(*)){
   .t-article .acard:has(.ulink:focus-visible){outline:2px solid var(--olive);outline-offset:3px}
 }
+
+/* Home founders band, phones (QA R36 LOW): while scrolling back up, the round back-to-top button (fixed, right 16px, 44px wide)
+   passed over Mohneet's portrait link and caption. The portrait block gets right padding so its right edge stays left of the
+   button at every scroll position. Bottom spacing can't help, because the button is fixed and content scrolls under it.
+   The button itself is unchanged. Scoped to .page-home. */
+@media (max-width:760px){.page-home .hf .hf-portraits{padding-right:52px}}
