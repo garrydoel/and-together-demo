@@ -754,3 +754,33 @@ document.documentElement.classList.add('js');
   if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) stop(); else start(); });
   if (!(calm && calm.matches)) start();
 })();
+
+/* Our story chapter anchors on a fresh hash load (QA R35 LOW, 14 Dec 2026): the browser's first jump can land before
+   fonts and layout settle, so the chapter top drifts from the 24px that clicks and keyboard use. Once fonts are ready
+   and the page has loaded, re-apply the same scroll (scroll-margin-top 24px) once, instantly. Skipped if the visitor
+   has already scrolled, clicked, touched or typed, or if the hash changed. No effect without JS. */
+(function () {
+  if (!document.body.classList.contains('page-our-story') || !location.hash) return;
+  var id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+  var el = document.getElementById(id);
+  if (!el || !el.classList.contains('os2-sec')) return;
+  var moved = false;
+  function mark() { moved = true; }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, mark, { passive: true }); });
+  window.addEventListener('hashchange', mark);
+  function fix() {
+    var h;
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (moved || h !== id) return;
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    el.scrollIntoView({ block: 'start', behavior: 'auto' });
+    root.style.scrollBehavior = prev;
+  }
+  function settled() {
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    fonts.then(function () { requestAnimationFrame(function () { requestAnimationFrame(fix); }); });
+  }
+  if (document.readyState === 'complete') settled(); else window.addEventListener('load', settled);
+})();
