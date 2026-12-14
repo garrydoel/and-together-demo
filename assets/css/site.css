@@ -247,11 +247,7 @@ section{padding:112px 0}
 /* =========================================================
    INNER PAGES (mw.css)
    ========================================================= */
-/* Our approach: pillars panel and step strip */
-.pillars{display:grid;gap:16px;background:var(--linen);padding:32px;border-radius:var(--r)}
-.pillars .card{padding:24px 32px}
-.pillars .serif{font-size:32px;line-height:40px}
-.pillars .card div+div{font-size:16px;line-height:24px;margin-top:4px}
+
 .steps5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin-top:40px;padding:32px}
 .steps5 .mk{display:flex;align-items:center;gap:16px}
 .steps5 .mk span:first-child{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);border:1px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;flex:none}
@@ -474,9 +470,8 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
 
   /* inner */
   .photo.hero-photo{height:260px!important}
-  .pillars{padding:24px}
-  .pillars .card{padding:20px 24px}
-  .pillars .serif{font-size:28px;line-height:36px}
+
+  
   .steps5{grid-template-columns:1fr;gap:0;padding:8px 24px}
   .steps5>li{display:grid;grid-template-columns:56px 1fr;padding:16px 0;border-top:1px solid var(--rule)}
   .steps5>li:first-child{border-top:0}
@@ -550,7 +545,6 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
   .day span{font-size:12px}
   .flinks{font-size:14px}
 }
-
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -695,7 +689,6 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
   .feat{row-gap:24px!important}
   .railin .btn{width:100%}
 }
-
 
 .art-cover{aspect-ratio:3/2;width:100%}
 .c-4-13{grid-column:4/13}.c-1-13{grid-column:1/13}
@@ -858,40 +851,11 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
 }
 
 /* =========================================================
-   OUR APPROACH: pillar switcher (local preview, Garry 13 Dec 10:44 UK)
+   OUR APPROACH: pillar section anchors
    ========================================================= */
-.pillars-switch .pillar-tabs{display:grid;gap:16px}
-.pillars .pillar-tab{display:block;color:var(--ink);cursor:pointer;transition:box-shadow .18s ease,background-color .18s ease,color .18s ease}
-.pillars .pillar-tab .serif{display:block}
-.pillars .pillar-tab .sub{display:block;font-size:16px;line-height:24px;margin-top:4px}
-.pillars .pillar-tab.black{color:var(--parch)}
-@media (hover:hover){
-  .pillars .pillar-tab:not(.black):hover{box-shadow:inset 0 0 0 1.5px var(--olive)}
-  .pillars .pillar-tab.black:hover{box-shadow:inset 0 0 0 1.5px rgba(236,233,214,.6)}
-}
-.pillars .pillar-tab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
-.pillars .pillar-tab.black:focus-visible{outline-color:#fff}
-/* detail panels: stacked list of all three when JS is off */
-.pillar-panels{border-top:1px solid var(--rule);padding:24px 32px 0;display:grid;gap:24px}
-.pillar-panel{font-size:16px;line-height:24px;color:var(--ink)}
-.pillar-panel p+p{margin-top:8px}
-.pillar-panel .pp-name{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.pillar-panel .pp-name .serif{font-size:24px;line-height:32px}
-.pillar-panel .pp-label{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.pillar-panel .arrow{margin-top:14px;min-height:44px;align-items:center}
-.pillar-panel .arrow::after{content:"↓"}
-/* enhanced: tabs + one panel at a time */
-.pillars-switch.is-tabs .pillar-panel .pp-name{display:none}
-.pillars-switch.is-tabs .pillar-panel[hidden]{display:none}
-.pillars-switch.is-tabs .pillar-panel{animation:pillarIn .2s ease both}
-@keyframes pillarIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
 .pillar-sec{scroll-margin-top:24px}
 .pillar-sec:focus{outline:none}
-@media (min-width:1024px){.pillars-switch.is-tabs .pillar-panels{min-height:var(--pp-min,0)}}
-@media (max-width:760px){
-  .pillars .pillar-tab .sub{font-size:16px;line-height:24px}
-  .pillar-panels{padding:20px 24px 0;gap:20px}
-}
 
 /* =========================================================
    MALEWICZ INNER PAGES (T-060 mocks, page-redesigns/malewicz/src; Garry 13 Dec 10:50 UK)
@@ -909,9 +873,7 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
 .mw main a.arrow:hover{text-decoration-thickness:2px}
 /* demo-only: links with nowhere to go yet read as inert (dotted, no hover change) */
 .mw main a.arrow[aria-disabled="true"],.mw main a.arrow[aria-disabled="true"]:hover{text-decoration-style:dotted;text-decoration-thickness:1px}
-/* pillar switcher keeps its down-arrow cue */
-.mw .pillar-panel .arrow{display:inline-flex;gap:8px}
-.mw .pillar-panel .arrow::after{content:"↓";text-decoration:none}
+
 /* Our fees hero: table sits straight on the hero, as the mock; the required "Our fees at a glance" title stays above it */
 .mw .feecard{background:none;border:0;border-radius:0;padding:0}
 .mw .feecard .fh{border-bottom:0;padding-bottom:0;margin-bottom:16px}
@@ -950,13 +912,8 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
 .pf-intro .lead{margin-top:0}
 .vfilm{margin:0;aspect-ratio:16/9;background:#000}
 .vfilm video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
-.pillar-panel .pp-film{margin-left:24px}
-.mw .pillar-panel .pp-film::after{content:"▶";font-size:11px}
+
 #portfolio-film,#portfolio-principles{scroll-margin-top:24px}
-@media (max-width:760px){
-  .pillar-panel .pp-film{margin-left:0;display:flex}
-  .pillar-panel .arrow{margin-top:8px}
-}
 
 /* Our approach: darker bands with the live site's & watermark (Garry 13 Dec 11:14 UK) */
 .ampband{position:relative;overflow:hidden;isolation:isolate}
@@ -1702,72 +1659,6 @@ html.rv-on .pf-quote-sec.charcoal .pf-quote:not(.is-in)::before{transform:scaleX
 .ih-hero .chip:hover{border-color:var(--parch);box-shadow:0 0 0 1px var(--parch)}
 .ih-hero :focus-visible,.ih-hero .chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-/* =========================================================
-   Our approach first screen: C2 layout (Garry 13 Dec 13:04 UK, "this one"), from UX mock
-   ux-review-13dec/our-approach-balance/src/C2.html. Full-width H1 on two lines at 48px, three pillar cards in a row,
-   active pillar detail in a fixed-height linen band below. Selected card stays black with light text (13:04 UK).
-   ========================================================= */
-.c2br{display:none}
-.page-our-approach .hero.pillars-switch .c-row,.page-our-approach .hero.pillars-switch .c-detail{grid-column:1/-1}
-.page-our-approach .c-row .pillar-tabs{grid-template-columns:1fr;gap:12px}
-.page-our-approach .c-detail.pillars{padding:0;background:none}
-.page-our-approach .c-detail .pillar-panels{border-top:0;padding:20px 24px;background:var(--linen);border-radius:var(--r)}
-@media (min-width:1024px){
-  .c2br{display:inline}
-  .page-our-approach .hero.pillars-switch .c-1-7{grid-column:1/13}
-  .page-our-approach .hero.parch.pillars-switch{padding-top:32px;padding-bottom:48px}
-  .page-our-approach .hero h1.h-52{font-size:48px;line-height:56px}
-  .page-our-approach .hero .kicker{margin-bottom:16px}
-  .page-our-approach .hero .lead{margin-top:16px!important;max-width:none}
-  .page-our-approach .hero.pillars-switch .g{row-gap:24px}
-  .page-our-approach .c-row{padding:24px 32px}
-  .page-our-approach .c-row .eyebrow{margin-bottom:16px}
-  .page-our-approach .c-row .pillar-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-  .page-our-approach .c-row .pillars .card,.page-our-approach .c-row .card{padding:16px 24px}
-  .page-our-approach .c-detail .pillar-panels{display:grid;align-items:center;min-height:136px;padding:24px 32px}
-  .page-our-approach .c-detail .pillar-panel{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:48px;font-size:18px;line-height:28px}
-  .page-our-approach .c-detail .pillar-panel p{grid-column:1}
-  .page-our-approach .c-detail .pillar-panel .arrow{grid-column:2;grid-row:1/span 3;margin-top:0;min-height:44px;white-space:nowrap}
-  .page-our-approach .c-detail .pillar-panel .pp-film{grid-column:3;grid-row:1/span 3;margin-left:32px}
-}
-/* cross-fade between pillars: panels stacked in one grid cell, inactive kept in layout but invisible */
-.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panels{display:grid}
-.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,
-.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{grid-area:1/1;display:grid;animation:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear 0s}
-.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{opacity:0;visibility:hidden;transform:translateY(4px);pointer-events:none;transition:opacity .4s ease,transform .4s ease,visibility 0s linear .4s}
-@media (max-width:1023px){
-  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,
-  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{display:block}
-}
-/* selected card: black fades in/out via an overlay (opacity only); light text copy fades in above */
-.page-our-approach .pillar-tab{position:relative;overflow:hidden;transition:box-shadow .18s ease}
-.page-our-approach .pillar-tab.black{background:#fff;color:var(--ink)}
-.page-our-approach .pillar-tab.black .serif{color:var(--olive)}
-.page-our-approach .pillar-tab::before{content:"";position:absolute;inset:0;background:var(--black);opacity:0;transition:opacity .4s ease;pointer-events:none}
-.page-our-approach .pillar-tab.black::before{opacity:1}
-.page-our-approach .pillar-tab>.serif,.page-our-approach .pillar-tab>.sub{position:relative;z-index:1}
-.page-our-approach .pillar-tab .pt-on{position:absolute;inset:0;z-index:2;padding:inherit;opacity:0;transition:opacity .4s ease;pointer-events:none;color:var(--parch)}
-.page-our-approach .pillar-tab .pt-on .serif{display:block;color:#fff}
-.page-our-approach .pillar-tab .pt-on .sub{display:block;font-size:16px;line-height:24px;margin-top:4px}
-.page-our-approach .pillar-tab.black .pt-on{opacity:1}
-.page-our-approach .pillar-tab .pt-prog{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;background:rgba(236,233,214,.55);transform:scaleX(0);transform-origin:left center;opacity:0;pointer-events:none}
-.page-our-approach .pillar-tab.black .pt-prog{opacity:1}
-.page-our-approach .pillar-tab:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
-.page-our-approach .pillar-tab.black:focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px #fff}
-/* pause/play control */
-.page-our-approach .c-row.has-rot{position:relative}
-.pillar-rot{position:absolute;top:18px;right:24px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 8px;border:0;background:none;color:var(--ink);font:600 13px/18px var(--sans);cursor:pointer;border-radius:4px}
-.pillar-rot-ic{display:inline-block;width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
-.pillar-rot.is-paused .pillar-rot-ic{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
-.pillar-rot:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
-@media (max-width:1023px){.pillar-rot{top:14px;right:14px}}
-@media (prefers-reduced-motion:reduce){
-  .page-our-approach .pillar-tab::before,.page-our-approach .pillar-tab .pt-on,.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel,.page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{transition:none}
-  .page-our-approach .pillars-switch.is-tabs .c-detail .pillar-panel[hidden]{transform:none}
-  .page-our-approach .pillar-tab .pt-prog{display:none}
-}
-@media (max-width:1023px){.page-our-approach .c-row.has-rot{padding-bottom:52px}.pillar-rot{top:auto;bottom:8px;right:14px}}
-
 /* About you hero and Our purpose "Who we're for" panel: audience phrases semibold charcoal (Garry 13 Dec 13:36 UK). */
 .page-about-you .hero .lead strong,.page-our-purpose .pp-txt strong{font-weight:600;color:#1E1E1E}
 
@@ -1821,8 +1712,6 @@ body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background
 /* About you: bold audience phrases stay visible on charcoal */
 /* Contact steps and profile stats: rules visible on charcoal */
 /* Our fees table: keep the black &together column distinct from the charcoal hero */
-/* Our approach C2: the whole first-screen block (H1, intro, pillar cards, detail band) is the top, so all of it is charcoal.
-   The selected card stays black, with a light olive ring so it reads on charcoal; the other cards stay white. */
 /* About you hero: three buttons replace the lone "Our approach" link (Garry 13 Dec 13:42 UK) */
 .ay-btns{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:32px}
 .ay-btns .btn{height:52px;padding:0 24px;font-size:16px}
@@ -1833,10 +1722,8 @@ body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background
   .ay-btns{flex-direction:column;align-items:stretch;gap:12px}
   .ay-btns .btn{width:100%}
 }
-/* Light panels inside the charcoal top keep their own dark text (Our approach C2 card row and linen detail band, fees table, Contact booking card) */
-.page-our-approach main>section:first-child .c-row,
-.page-our-approach main>section:first-child .c-detail,
-.page-our-approach main>section:first-child .c-row .eyebrow{color:var(--ink)}
+/* Light panels inside the charcoal top keep their own dark text (fees table, Contact booking card) */
+
 .page-our-fees main>section:first-child .feecard,
 .page-our-fees main>section:first-child .feecard p,
 .page-our-fees main>section:first-child .ftable .ft,
@@ -1846,10 +1733,7 @@ body:is(.t-article,.t-hub,.t-topic) main>section:first-child .chip.on{background
 .page-contact main>section:first-child .bcard p,
 .page-contact main>section:first-child .bcard .eyebrow{color:var(--ink)}
 .page-contact main>section:first-child .bcard :focus-visible{outline-color:var(--olive)}
-.page-our-approach main>section:first-child .c-detail p,
-.page-our-approach main>section:first-child .c-detail .arrow,
-.page-our-approach main>section:first-child .c-row p{color:var(--ink)}
-.page-our-approach main>section:first-child .c-detail .pillar-panel .pp-name .serif{color:var(--olive)}
+
 .st-live{font-size:36px;line-height:44px}
 @media (max-width:760px){.st-live{font-size:30px;line-height:38px}}
 
@@ -1871,8 +1755,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .st-bring .card,.st-bring .card p{color:var(--ink)}
 .st-bring .card h3,.st-bring .card .num{color:var(--olive)}
 .st-bring :focus-visible{outline-color:#fff}
-
-
 
 /* =========================================================
    Home "From &insights" cards, option B "Editorial" (UX/UI Designer preview ux-review-13dec/insight-cards/B-*.png),
@@ -1954,7 +1836,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 @media (prefers-reduced-motion:reduce){.hf .hf-ic.icA,.hf .icA .icA-media img,.hf .icA .hf-arr{transition:none!important}.hf .hf-ic.icA:hover{transform:none}.hf .icA:hover .icA-media img{transform:none}}
 @media (max-width:760px){.hf .icA .icA-t{font-size:20px;line-height:28px}.hf .icA .icA-body{padding:16px 20px 20px}}
 
-
 /* =========================================================
    Article template on all 27 articles (Garry 13 Dec 14:39 UK "Yes to all 27"; preview 52563ad).
    Charcoal hero comes from the sub-page rule above. Bold published/updated dates, click-to-load player in the hero,
@@ -2004,7 +1885,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .page-about-you .ay-btns .btn:focus-visible{outline-color:var(--ink)}
 /* Our story hero: linen #F5F4EA -> parchment #ECE9D6, the computed background of the Our team hero "Financial freedom for founders and leaders." (Garry 13 Dec 14:58 UK). Text, video card and olive "What we bring" unchanged. */
 
-
 /* Our story "Where we learned it / Two decades at Vanguard." (Garry 13 Dec 15:04 UK: "make these more images"): the three right-hand items become tiles,
    each with a decorative olive and parchment line illustration. Words unchanged; left column unchanged. */
 .vt-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -2018,34 +1898,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
   .vt-grid{grid-template-columns:1fr;gap:16px}
   .vt{padding:20px 20px 24px}
   .vt-svg{max-width:220px;margin-bottom:16px}
-}
-
-/* Our approach pillars (Garry 13 Dec 15:34 UK: "see if you can create some images or icons to make this a bit more visual - also use buttons instead of links, and only one per article").
-   Each pillar card gets a decorative olive line icon on a parchment tile (fixed 72x48, so rotation causes no layout shift);
-   on the selected card the light copy (.pt-on, or .black without JS) shows it in parchment. Panel links become one olive button per pillar. */
-.page-our-approach .pillar-tab{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
-.page-our-approach .pillar-tab>.serif{grid-column:1;grid-row:1}
-.page-our-approach .pillar-tab>.sub{grid-column:1;grid-row:2}
-.page-our-approach .pillar-tab>.pt-ic{grid-column:2;grid-row:1/3;display:block;width:72px;height:48px;position:relative;z-index:1;color:var(--olive)}
-.page-our-approach .pillar-tab .pt-on{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center;align-content:center}
-.page-our-approach .pillar-tab .pt-on>.serif{grid-column:1;grid-row:1}
-.page-our-approach .pillar-tab .pt-on>.sub{grid-column:1;grid-row:2}
-.page-our-approach .pillar-tab .pt-on>.pt-ic{grid-column:2;grid-row:1/3}
-.page-our-approach .pillar-tab .pt-on .pt-ic{color:var(--parch)}
-.page-our-approach .pillar-tab .pt-on .pt-ic rect{fill:rgba(236,233,214,.12)}
-.page-our-approach .pillar-tab .pt-on .pt-ic [fill="#F5F4EA"]{fill:rgba(236,233,214,.18)}
-.page-our-approach .pillar-tab .pt-on .pt-ic [fill="#727337"]:not([fill-opacity]){fill:var(--parch)}
-.page-our-approach .pillar-tab .pt-on .pt-ic [fill="#727337"][fill-opacity]{fill:var(--parch)}
-.page-our-approach .pillar-panel .pil-btn{margin:0;justify-self:start}
-.page-our-approach .pillar-panel .pil-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (min-width:1024px){
-  .page-our-approach .c-detail .pillar-panel .pil-btn{grid-column:2;grid-row:1/span 3;justify-self:end}
-}
-@media (max-width:1023px){
-  .page-our-approach .pillar-panel .pil-btn{margin-top:16px}
-}
-@media (max-width:480px){
-  .page-our-approach .pillar-tab>.pt-ic,.page-our-approach .pillar-tab .pt-on>.pt-ic{width:60px;height:40px}
 }
 
 /* Our team hero founder names: olive #727337 (4.07:1 on parchment) -> darker olive #5C5D2C (5.62:1), as Garry approved for founder names (13 Dec 14:37 UK "Darkwr olive please."); QA R6. */
@@ -2066,9 +1918,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .os-hero-cta .arrow{color:var(--ink)}
 .os-hero-cta .btn:focus-visible,.os-hero-cta .arrow:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 @media (max-width:600px){.os-hero-cta{flex-direction:column;align-items:flex-start;gap:20px;margin-top:28px}}
-
-/* Our approach bottom panel text matches the pillar card descriptions (Garry 13 Dec 15:44 UK): Inter 16px / 400 / 24px at every width */
-@media (min-width:1024px){.page-our-approach .c-detail .pillar-panel{font-size:16px;line-height:24px}}
 
 /* =========================================================
    About you: "Your challenges / How we help" tabs (Garry 13 Dec 2026 15:46 UK "that is so much better", UX/UI Designer mockup).
@@ -2284,21 +2133,6 @@ html.rv-on .page-our-fees .hero .fee-rows.fx tbody tr,html.rv-on .page-our-fees 
   .s3-cue-arrow.is-bounce{animation:none}
 }
 
-/* Our approach pillar bottom panel: mini feature panel (Garry 13 Dec 16:03 UK "yep, much better"), from UX/UI Designer pillar-panel/src. Wording verbatim; rotation and card links unchanged. */
-.page-our-approach .c-detail .pillar-panels{position:relative}
-.page-our-approach .c-detail .pillar-panels::before{content:"";position:absolute;left:32px;top:28px;bottom:28px;width:3px;background:#727337;border-radius:2px}
-.page-our-approach .c-detail .pillar-panel{padding-left:28px}
-.page-our-approach .c-detail .pillar-panel .pp-kick{font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5C5D2C;margin:0 0 6px}
-.page-our-approach .c-detail .pillar-panel .pp-strap{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:30px;line-height:38px;letter-spacing:-0.015em;color:#1E1E1E;margin:0 0 6px}
-.page-our-approach .c-detail .pillar-panel .pp-desc{font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:24px;color:#1E1E1E;margin:0}
-@media (min-width:1024px){.page-our-approach .c-detail .pillar-panel .pil-btn{grid-row:1/-1;align-self:center}}
-@media (max-width:1023px){
-  .page-our-approach .c-detail .pillar-panels::before{left:24px;top:22px;bottom:22px}
-  .page-our-approach .c-detail .pillar-panel{padding-left:22px}
-  .page-our-approach .c-detail .pillar-panel .pp-strap{font-size:26px;line-height:34px}
-  .page-our-approach .c-detail .pillar-panel .pp-kick{font-size:12px;line-height:18px}
-}
-
 /* Floating "Back to top" on every page (Garry 13 Dec 16:03 UK "can we have a small floating 'back to top' with an arrow on every page";
    16:04 UK "it should only show once you ,move down on a page"): hidden at the top, shown after about 400px of scroll, hidden again near the top.
    Olive pill with white text and arrow; 44px circle with the arrow only on mobile. Opacity and transform only. */
@@ -2315,7 +2149,6 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 /* Clearance so the floating "Back to top" never covers footer text at the bottom of the page */
 .site-footer{padding-bottom:96px}
 @media (max-width:760px){.site-footer{padding-bottom:84px}}
-
 
 /* Three steps v2 (Garry 13 Dec 2026 16:26 UK "put the number in the center of each box and the image at the start
    of the text"): the numbered circle is centred across each card; each card's icon sits directly above its heading,
@@ -2647,7 +2480,6 @@ html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(4) > *{transiti
   .page-home #beat-5 .trail-wrap .stp .t2{grid-column:auto}
 }
 
-
 /* Home ribbon build (Garry 14 Dec 2026 13:26 UK): panels fade up one at a time, 550ms each, 250ms apart.
    Hidden start state only under html.trail-anim (set by site.js). */
 html.trail-anim .page-home #beat-5 .ribbon .part{opacity:0;transform:translateX(-48px);transition:opacity 650ms cubic-bezier(.22,.61,.36,1),transform 650ms cubic-bezier(.22,.61,.36,1)}
@@ -2796,4 +2628,54 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
   .page-our-approach .pl-rb li,.page-our-approach .pl-rb .cl,.page-our-approach .pl-rb a{min-width:0}
   .page-our-approach .pl-rb a{padding-left:24px;padding-right:44px}
   .page-our-approach .pl-rb li + li a{padding-left:52px}
+}
+
+/* =========================================================
+   OUR APPROACH top block: numbered index (UX/UI Designer Idea 3, Garry 14 Dec 2026 15:17 UK "please go live with this one").
+   Heading, intro and "See how it works" button on the left; "One framework, three pillars" and three numbered rows on the right.
+   Each row is a link to its pillar section. No rotation, no Pause, no detail panel. Hover and focus change colour only.
+   ========================================================= */
+.page-our-approach .hero.ot{padding:48px 0 64px}
+.ot .ot-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:40px;align-items:start}
+.ot .ot-l{grid-column:1/7}
+.ot .ot-r{grid-column:7/13;margin-left:40px}
+.ot .c2br{display:none}
+.ot h1.h-52{font-size:46px;line-height:54px;text-wrap:balance}
+.ot .kicker{margin-bottom:24px}
+.ot .lead{margin-top:20px;max-width:520px}
+.ot .ot-act{margin-top:32px}
+.ot .ot-act .btn{display:inline-flex}
+.ot .ot-act .btn:focus-visible{outline:3px solid #1E1E1E;outline-offset:3px}
+.ot .ot-r .eyebrow{margin:0 0 16px;color:#1E1E1E}
+.ot .ot-list{list-style:none;margin:0;padding:0;border-top:1px solid #727337}
+.ot .ot-list li{border-bottom:1px solid #727337}
+.ot .ot-item{display:grid;grid-template-columns:52px 72px 1fr auto;column-gap:20px;align-items:center;padding:24px 8px 24px 0;color:#1E1E1E;text-decoration:none}
+.ot .ot-item:focus-visible{outline:3px solid #1E1E1E;outline-offset:3px}
+.ot .ot-num{font-family:var(--serif);font-size:72px;line-height:72px;color:transparent;-webkit-text-stroke:1.5px #727337;text-align:left}
+.ot .ot-item:hover .ot-num,.ot .ot-item:focus-visible .ot-num{color:#727337}
+.ot .ot-ic{width:72px;height:48px}
+.ot .ot-tx{min-width:0;display:block}
+.ot .ot-name{display:block;font-size:28px;line-height:34px;color:#5C5D2C}
+.ot .ot-item:hover .ot-name{color:#1E1E1E}
+.ot .ot-sub{display:block;font-size:16px;line-height:24px;margin-top:4px;color:#1E1E1E}
+.ot .ot-ch{color:#5C5D2C}
+@media (min-width:1024px){
+  /* same sizes and spacing as the live first screen: 48px heading, 16px under the kicker and above the intro, intro full column width */
+  .page-our-approach .hero.ot h1.h-52{font-size:48px;line-height:56px}
+  .page-our-approach .hero.ot .kicker{margin-bottom:16px}
+  .page-our-approach .hero.ot .lead{margin-top:16px;max-width:none}
+}
+@media (max-width:1023px){
+  /* one column: no 12-column gutters (they are wider than a 360px phone) */
+  .ot .ot-g{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .ot .ot-l,.ot .ot-r{grid-column:auto;margin-left:0}
+}
+@media (max-width:767px){
+  .page-our-approach .hero.ot{padding:32px 0 48px}
+  .ot h1.h-52{font-size:36px;line-height:42px}
+  .ot .ot-item{grid-template-columns:34px 48px 1fr auto;column-gap:12px;padding:20px 0}
+  .ot .ot-ic{width:48px;height:32px}
+  .ot .ot-num{font-size:48px;line-height:48px}
+  .ot .ot-name{font-size:22px;line-height:28px}
+  .ot .ot-sub{font-size:15px;line-height:22px}
 }
