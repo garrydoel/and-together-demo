@@ -805,7 +805,7 @@ document.documentElement.classList.add('js');
   var wrap = document.querySelector('.page-home #beat-5 [data-trail]');
   if (!wrap) return;
   var root = document.documentElement;
-  var svg = wrap.querySelector('svg.trail'), path = svg.querySelector('path');
+  var svg = wrap.querySelector('svg.trail:not(.trail-fb)'), path = svg.querySelector('path');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var wob = [.7, -.9, .5, -.6, .8, -.5, .4, -.8];
   function pathFrom(p) {
