@@ -2658,3 +2658,15 @@ html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:500ms}
 @media (prefers-reduced-motion:reduce){
   html.trail-anim .page-home #beat-5 .ribbon .part{opacity:1;transform:none;transition:none}
 }
+
+/* =========================================================
+   Home "Have I got enough?" band on parchment (Garry 14 Dec 2026 14:27 UK: "can we please use this colour, here").
+   Background = var(--parch), the token used by #beat-5 "Your plan, in three parts". Text flipped to the site's dark colours:
+   headings olive (as h2 elsewhere on light bands), lead and tick line ink. Focus ring ink (the dark band's white ring would vanish).
+   Scoped to .page-home #beat-3 only. Wording unchanged.
+   ========================================================= */
+.page-home #beat-3.dark{background:var(--parch);color:var(--ink)}
+.page-home #beat-3.dark h2,.page-home #beat-3 .threeq .tq.muted{color:var(--olive)}
+.page-home #beat-3 .ink-lead{color:var(--ink)}
+.page-home #beat-3.dark .ticks{color:var(--ink)}
+.page-home #beat-3.dark :focus-visible{outline-color:var(--ink)}
