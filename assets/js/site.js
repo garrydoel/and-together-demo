@@ -635,11 +635,16 @@ document.documentElement.classList.add('js');
 })();
 /* Home "Your plan, in three parts" + "How it starts" scroll build
    (Garry 14 Dec 2026 13:10 UK; line removed 13:25 UK; ribbon then steps 13:26 UK;
-    14:22 UK: panels come in left to right, then the dark olive moves from the first to the second to the last).
+    14:22 UK: panels come in left to right, then the dark olive moves from the first to the second to the last;
+    15:04 UK: "the 1,2,3,4 etc should only show as you move further down, so align to the scrolling").
    1) panels slide in from the left with a fade, 650ms each, 220ms apart (done at 1090ms);
    2) dark olive travels: p1 dark from 1150ms, p2 from 1850ms (p1 returns), p3 from 2550ms (p2 returns); p3 stays dark;
-   3) How it starts steps 1 to 4 fade up in order from 2950ms, or later if they are not yet on screen.
-   Plays once. Starts when about 30% of the ribbon is visible. html.trail-anim is added only when JS runs,
+   3) How it starts steps 1 to 4 each fade up (550ms) when reached by scrolling, and only after the ribbon has finished:
+      - desktop (1024px and up): the steps sit side by side, only about 75-80px apart vertically, so step 1 shows when
+        its top reaches 70% of the viewport height and steps 2, 3 and 4 follow after 125px of further scroll each;
+      - below 1024px the steps stack, so each step shows when its own top reaches 70% of the viewport height.
+   If the user scrolls fast, queued steps still play in order, 150ms apart. Once shown, a step stays shown.
+   Plays once. The ribbon starts when about 30% of it is visible. html.trail-anim is added only when JS runs,
    IntersectionObserver exists and motion is allowed; otherwise the final state is visible straight away. */
 (function () {
   var ribbon = document.querySelector('.page-home #beat-5 .ribbon');
@@ -648,8 +653,41 @@ document.documentElement.classList.add('js');
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-  var ribbonDone = false, stepsSeen = false;
-  function maybeSteps() { if (ribbonDone && stepsSeen) wrap.classList.add('in'); }
+  var steps = Array.prototype.slice.call(wrap.querySelectorAll('.stp'));
+  var ribbonDone = false, shown = 0, wanted = 0, timer = null, ticking = false, all = false;
+  var LINE = 0.7, GAP = 125, STAGGER = 150;
+  function revealNext() {
+    timer = null;
+    if (shown >= steps.length) return;
+    if (!all && (!ribbonDone || shown >= wanted)) return;
+    steps[shown].classList.add('in');
+    shown++;
+    if (shown < steps.length && (all || shown < wanted)) timer = setTimeout(revealNext, STAGGER);
+  }
+  function schedule() { if (!timer) timer = setTimeout(revealNext, shown === 0 ? 0 : STAGGER); }
+  function docTop(el) { return el.getBoundingClientRect().top + (window.pageYOffset || root.scrollTop); }
+  function update() {
+    ticking = false;
+    if (all || shown >= steps.length) return;
+    var vh = window.innerHeight || root.clientHeight;
+    var y = window.pageYOffset || root.scrollTop;
+    /* Jumped straight past the ribbon (e.g. End key or restored scroll): finish the ribbon and release the steps. */
+    if (!ribbonDone && ribbon.getBoundingClientRect().bottom < 0) {
+      ribbon.classList.add('in'); ribbon.classList.remove('w1'); ribbon.classList.remove('w2'); ribbon.classList.add('w3');
+      ribbonDone = true;
+    }
+    var line = vh * LINE, n = 0, i;
+    if (window.innerWidth >= 1024) {
+      var first = docTop(steps[0]) - line;
+      for (i = 0; i < steps.length; i++) if (y >= first + i * GAP) n++;
+    } else {
+      for (i = 0; i < steps.length; i++) if (docTop(steps[i]) - y <= line) n++;
+    }
+    if (n > wanted) wanted = n;
+    if (wanted > shown) schedule();
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  function showAll() { all = true; if (timer) { clearTimeout(timer); timer = null; } while (shown < steps.length) { steps[shown].classList.add('in'); shown++; } }
   try {
     root.classList.add('trail-anim');
     var ioR = new IntersectionObserver(function (es) {
@@ -660,19 +698,15 @@ document.documentElement.classList.add('js');
         setTimeout(function () { ribbon.classList.add('w1'); }, 1150);
         setTimeout(function () { ribbon.classList.remove('w1'); ribbon.classList.add('w2'); }, 1850);
         setTimeout(function () { ribbon.classList.remove('w2'); ribbon.classList.add('w3'); }, 2550);
-        setTimeout(function () { ribbonDone = true; maybeSteps(); }, 2950);
+        setTimeout(function () { ribbonDone = true; update(); }, 2950);
       });
     }, { threshold: 0.3 });
     ioR.observe(ribbon);
-    var ioS = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        ioS.unobserve(e.target);
-        stepsSeen = true;
-        maybeSteps();
-      });
-    }, { threshold: 0.35 });
-    ioS.observe(wrap);
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request, { passive: true });
+    var sec = document.getElementById('beat-5');
+    if (sec) sec.addEventListener('focusin', showAll);
+    update();
   } catch (err) {
     root.classList.remove('trail-anim');
   }
@@ -722,4 +756,24 @@ document.documentElement.classList.add('js');
   window.addEventListener('resize', request, { passive: true });
   if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) stop(); else start(); });
   if (!(calm && calm.matches)) start();
+})();
+
+/* Home ribbon wipe (QA R25): tell the CSS where each text block sits inside its panel, so the text-colour edge
+   follows the dark overlay's wipe edge exactly. Only geometry; nothing changes without the wipe styles. */
+(function () {
+  var parts = Array.prototype.slice.call(document.querySelectorAll('.page-home #beat-5 .ribbon .part'));
+  if (!parts.length) return;
+  function measure() {
+    parts.forEach(function (part) {
+      var pr = part.getBoundingClientRect();
+      part.style.setProperty('--rib-w', pr.width + 'px');
+      Array.prototype.forEach.call(part.querySelectorAll('p'), function (p) {
+        p.style.setProperty('--rib-x', (p.getBoundingClientRect().left - pr.left) + 'px');
+      });
+    });
+  }
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();
