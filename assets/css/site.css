@@ -3099,3 +3099,10 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 .grq .grq-rating:hover > span:not(.sr-only){text-decoration:underline;text-underline-offset:4px}
 .grq .grq-rating:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
 @media (max-width:760px){.grq .grq-head{margin-bottom:20px;font-size:14px;line-height:20px}.grq .grq-rating{font-size:14px;line-height:20px}.grq .grq-rating .gr-stars svg{width:16px;height:16px}}
+/* Home quote band heading a bit bigger, about 1.4x stars and text (Garry 14 Dec 2026 19:58 UK: "please make it a bit bigger"). Hero rating line unchanged. */
+.grq .grq-head,.grq .grq-rating{font-size:21px;line-height:30px}
+.grq .grq-rating{gap:14px}
+.grq .grq-rating .gr-stars{gap:3px}
+.grq .grq-rating .gr-stars svg{width:24px;height:24px}
+@media (max-width:760px){.grq .grq-head,.grq .grq-rating{font-size:20px;line-height:28px}.grq .grq-rating .gr-stars svg{width:22px;height:22px}}
+@media (max-width:374px){.grq .grq-head,.grq .grq-rating{font-size:19px;line-height:27px}.grq .grq-rating .gr-stars svg{width:21px;height:21px}} /* 360: keeps the line on one row */
