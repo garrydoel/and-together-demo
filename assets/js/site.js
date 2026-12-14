@@ -418,6 +418,7 @@
       if (sec.id === 'beat-4') return; /* redesigned founders section uses its own [data-reveal] stagger */
       Array.prototype.forEach.call(wrap.children, function (el) {
         var group = el.classList.contains('g') && el.children.length > 1 && !el.classList.contains('pp');
+        if (group && el.classList.contains('ribbon')) group = false; /* Home "Your plan, in three parts" ribbon is static (Garry 14 Dec 2026 16:18 and 16:40 UK) */
         if (group) {
           Array.prototype.forEach.call(el.children, function (c, k) { targets.push([c, Math.min(k, 2) * 60]); });
         } else {
@@ -633,33 +634,28 @@ document.documentElement.classList.add('js');
     if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
   });
 })();
-/* Home "Your plan, in three parts" + "How it starts" scroll build
-   (Garry 14 Dec 2026 13:10 UK; line removed 13:25 UK; ribbon then steps 13:26 UK;
-    14:22 UK: panels come in left to right, then the dark olive moves from the first to the second to the last;
-    15:04 UK: "the 1,2,3,4 etc should only show as you move further down, so align to the scrolling").
-   1) panels slide in from the left with a fade, 650ms each, 220ms apart (done at 1090ms);
-   2) dark olive travels: p1 dark from 1150ms, p2 from 1850ms (p1 returns), p3 from 2550ms (p2 returns); p3 stays dark;
-   3) How it starts steps 1 to 4 each fade up (550ms) when reached by scrolling, and only after the ribbon has finished:
-      - desktop (1024px and up): the steps sit side by side, only about 75-80px apart vertically, so step 1 shows when
-        its top reaches 70% of the viewport height and steps 2, 3 and 4 follow after 125px of further scroll each;
+/* Home "How it starts" steps: scroll reveal (Garry 14 Dec 2026 15:04 UK: "the 1,2,3,4 etc should only show as you move further down,
+   so align to the scrolling"). The "Your plan, in three parts" ribbon above is static, with no motion (Garry 14 Dec 2026 16:18 and
+   16:40 UK: "remove the motion on these, just leave the colours"), so the steps no longer wait for a ribbon sequence.
+   Steps 1 to 4 each fade up (550ms) when reached by scrolling:
+      - desktop (1024px and up): step 1 shows when its top reaches 70% of the viewport height and steps 2, 3 and 4 follow
+        after 125px of further scroll each;
       - below 1024px the steps stack, so each step shows when its own top reaches 70% of the viewport height.
    If the user scrolls fast, queued steps still play in order, 150ms apart. Once shown, a step stays shown.
-   Plays once. The ribbon starts when about 30% of it is visible. html.trail-anim is added only when JS runs,
-   IntersectionObserver exists and motion is allowed; otherwise the final state is visible straight away. */
+   html.trail-anim is added only when JS runs, IntersectionObserver exists and motion is allowed; otherwise all steps are visible. */
 (function () {
-  var ribbon = document.querySelector('.page-home #beat-5 .ribbon');
   var wrap = document.querySelector('.page-home #beat-5 [data-trail]');
-  if (!ribbon || !wrap) return;
+  if (!wrap) return;
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
   var steps = Array.prototype.slice.call(wrap.querySelectorAll('.stp'));
-  var ribbonDone = false, shown = 0, wanted = 0, timer = null, ticking = false, all = false;
+  var shown = 0, wanted = 0, timer = null, ticking = false, all = false;
   var LINE = 0.7, GAP = 125, STAGGER = 150;
   function revealNext() {
     timer = null;
     if (shown >= steps.length) return;
-    if (!all && (!ribbonDone || shown >= wanted)) return;
+    if (!all && shown >= wanted) return;
     steps[shown].classList.add('in');
     shown++;
     if (shown < steps.length && (all || shown < wanted)) timer = setTimeout(revealNext, STAGGER);
@@ -671,11 +667,6 @@ document.documentElement.classList.add('js');
     if (all || shown >= steps.length) return;
     var vh = window.innerHeight || root.clientHeight;
     var y = window.pageYOffset || root.scrollTop;
-    /* Jumped straight past the ribbon (e.g. End key or restored scroll): finish the ribbon and release the steps. */
-    if (!ribbonDone && ribbon.getBoundingClientRect().bottom < 0) {
-      ribbon.classList.add('in'); ribbon.classList.remove('w1'); ribbon.classList.remove('w2'); ribbon.classList.add('w3');
-      ribbonDone = true;
-    }
     var line = vh * LINE, n = 0, i;
     if (window.innerWidth >= 1024) {
       var first = docTop(steps[0]) - line;
@@ -690,18 +681,6 @@ document.documentElement.classList.add('js');
   function showAll() { all = true; if (timer) { clearTimeout(timer); timer = null; } while (shown < steps.length) { steps[shown].classList.add('in'); shown++; } }
   try {
     root.classList.add('trail-anim');
-    var ioR = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        ioR.unobserve(e.target);
-        ribbon.classList.add('in');
-        setTimeout(function () { ribbon.classList.add('w1'); }, 1150);
-        setTimeout(function () { ribbon.classList.remove('w1'); ribbon.classList.add('w2'); }, 1850);
-        setTimeout(function () { ribbon.classList.remove('w2'); ribbon.classList.add('w3'); }, 2550);
-        setTimeout(function () { ribbonDone = true; update(); }, 2950);
-      });
-    }, { threshold: 0.3 });
-    ioR.observe(ribbon);
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request, { passive: true });
     var sec = document.getElementById('beat-5');
@@ -756,24 +735,4 @@ document.documentElement.classList.add('js');
   window.addEventListener('resize', request, { passive: true });
   if (calm && calm.addEventListener) calm.addEventListener('change', function () { if (calm.matches) stop(); else start(); });
   if (!(calm && calm.matches)) start();
-})();
-
-/* Home ribbon wipe (QA R25): tell the CSS where each text block sits inside its panel, so the text-colour edge
-   follows the dark overlay's wipe edge exactly. Only geometry; nothing changes without the wipe styles. */
-(function () {
-  var parts = Array.prototype.slice.call(document.querySelectorAll('.page-home #beat-5 .ribbon .part'));
-  if (!parts.length) return;
-  function measure() {
-    parts.forEach(function (part) {
-      var pr = part.getBoundingClientRect();
-      part.style.setProperty('--rib-w', pr.width + 'px');
-      Array.prototype.forEach.call(part.querySelectorAll('p'), function (p) {
-        p.style.setProperty('--rib-x', (p.getBoundingClientRect().left - pr.left) + 'px');
-      });
-    });
-  }
-  measure();
-  window.addEventListener('resize', measure, { passive: true });
-  window.addEventListener('load', measure);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();

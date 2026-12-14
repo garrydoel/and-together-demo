@@ -2481,16 +2481,8 @@ html.trail-anim .page-home #beat-5 .trail-wrap .stp.in > *{opacity:1;transform:n
   .page-home #beat-5 .trail-wrap .stp .t2{grid-column:auto}
 }
 
-/* Home ribbon build (Garry 14 Dec 2026 13:26 UK): panels fade up one at a time, 550ms each, 250ms apart.
-   Hidden start state only under html.trail-anim (set by site.js). */
-html.trail-anim .page-home #beat-5 .ribbon .part{opacity:0;transform:translateX(-48px);transition:opacity 650ms cubic-bezier(.22,.61,.36,1),transform 650ms cubic-bezier(.22,.61,.36,1)}
-html.trail-anim .page-home #beat-5 .ribbon.in .part{opacity:1;transform:none}
-html.trail-anim .page-home #beat-5 .ribbon.in .p1{transition-delay:0ms}
-html.trail-anim .page-home #beat-5 .ribbon.in .p2{transition-delay:220ms}
-html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:440ms}
-@media (prefers-reduced-motion:reduce){
-  html.trail-anim .page-home #beat-5 .ribbon .part{opacity:1;transform:none;transition:none}
-}
+/* Home "Your plan, in three parts" ribbon: static (Garry 14 Dec 2026 16:18 and 16:40 UK: "remove the motion on these, just leave the colours").
+   The slide-in, dark-olive travel/wipe and text-colour flip are removed; panels always show their final state. */
 
 /* =========================================================
    Home "Have I got enough?" band on parchment (Garry 14 Dec 2026 14:27 UK: "can we please use this colour, here").
@@ -2512,34 +2504,9 @@ html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:440ms}
 .steps5.s5-live .mk span:first-child{background:#fff;color:var(--ink);transition:background-color .2s ease,color .2s ease}
 .steps5.s5-live .mk.is-filled span:first-child{background:var(--black);color:#fff}
 
-/* Home ribbon: slide in from the left (Garry 14 Dec 2026 14:22 UK), then the dark olive travels p1 -> p2 -> p3.
-   Overlay ::before (same arrow clip as the panel) fades in/out; text colour fades with it. Final state unchanged. */
-.page-home #beat-5 .plans.ribbon{overflow:hidden}
-.page-home #beat-5 .ribbon .part{position:relative;isolation:isolate}
+/* Home ribbon overlay layer ::before (same arrow clip as the panel). Kept invisible; the dark-olive travel/wipe is removed
+   so the ribbon is static in its final colours (Garry 14 Dec 2026 16:18 and 16:40 UK). */
 .page-home #beat-5 .ribbon .part::before{content:"";position:absolute;inset:0;background:var(--olive-dk);opacity:0;z-index:-1;pointer-events:none}
-/* QA R25: the dark overlay wipes across left to right (mask), instead of fading, so no text sits on a half-blended background. */
-html.trail-anim .page-home #beat-5 .ribbon .part::before{opacity:1;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:left top;mask-position:left top;-webkit-mask-size:calc(var(--rib-wipe,0) * 100%) 100%;mask-size:calc(var(--rib-wipe,0) * 100%) 100%;transition:--rib-wipe 350ms ease}
-.page-home #beat-5 .ribbon .part p{transition:color 350ms ease}
-@property --rib-wipe{syntax:"<number>";inherits:true;initial-value:0}
-html.trail-anim .page-home #beat-5 .ribbon .part::before{transition:opacity 350ms ease}
-html.trail-anim .page-home #beat-5 .ribbon .p3{background:#fff;color:var(--ink)}
-html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{color:var(--olive)}
-html.trail-anim .page-home #beat-5 .ribbon.w1 .p1::before,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2::before,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3::before{opacity:1}
-html.trail-anim .page-home #beat-5 .ribbon.w1 .p1,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3{color:#fff}
-html.trail-anim .page-home #beat-5 .ribbon.w1 .p1 .serif,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2 .serif,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3 .serif{color:#fff}
-@media (prefers-reduced-motion:reduce){
-  html.trail-anim .page-home #beat-5 .ribbon .part::before{transition:none}
-  html.trail-anim .page-home #beat-5 .ribbon .p3{background:var(--olive-dk);color:#fff}
-  html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{color:#fff}
-}
-
-/* QA R25 (crossfade contrast): each panel's text is painted with a hard-edged gradient locked to the wipe edge:
-   white where the dark overlay has covered it, its normal colour (ink, or olive for the &together heading) elsewhere.
-   The gradient is positioned relative to the panel using --rib-w / --rib-x set by site.js. */
-html.trail-anim .page-home #beat-5 .ribbon .part{--rib-wipe:0;transition:--rib-wipe 350ms ease}
-html.trail-anim .page-home #beat-5 .ribbon.w1 .p1,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3{--rib-wipe:1}
-html.trail-anim .page-home #beat-5 .ribbon .part p{--rib-rest:var(--ink);color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(to right,#fff 0,#fff calc(var(--rib-wipe) * var(--rib-w,0px) - var(--rib-x,0px)),var(--rib-rest) calc(var(--rib-wipe) * var(--rib-w,0px) - var(--rib-x,0px)),var(--rib-rest) 100%);-webkit-background-clip:text;background-clip:text;transition:none}
-html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{--rib-rest:var(--olive)}
 
 /* Ribbon panels are links (Garry 14 Dec 2026 14:24 UK). Arrow shapes move to ::after / ::before layers so the
    keyboard focus outline is not clipped by clip-path. Room for the outline inside the wrapper: 10px padding, offset margins. */
@@ -2552,8 +2519,6 @@ html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{--rib-rest:var(--olive)}
 .page-home #beat-5 .ribbon .p1::before{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
 .page-home #beat-5 .ribbon .p2::before,.page-home #beat-5 .ribbon .p3::before{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
 .page-home #beat-5 .ribbon .p2{background:transparent}
-html.trail-anim .page-home #beat-5 .ribbon .p3{background:transparent}
-html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 .page-home #beat-5 .ribbon .p3{background:transparent}
 .page-home #beat-5 .ribbon .part:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:2}
 @media (max-width:760px){
@@ -2562,10 +2527,6 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
   .page-home #beat-5 .ribbon .p2::after,.page-home #beat-5 .ribbon .p3::after,.page-home #beat-5 .ribbon .p2::before,.page-home #beat-5 .ribbon .p3::before{clip-path:polygon(0 0,50% 26px,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
   .page-home #beat-5 .ribbon .p1::before{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
 }
-@media (prefers-reduced-motion:reduce){
-  html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:var(--olive-dk)}
-}
-
 .page-home #beat-5 .ribbon .part.card{background:transparent}
 /* =========================================================
    Our approach: Idea 3 ribbon echo at the top of each pillar (#plan, #portfolio, #together), replacing the small "Pillar one/two/three" eyebrow
