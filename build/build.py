@@ -34,7 +34,12 @@ SITE = [
     ("faqs", "faqs", "FAQs – &amp;together (Demo)", "what",
      "Everything you might want to know before working with us, grouped so you can find your question fast.", False),
     ("about-you", "about-you", "About you – &amp;together (Demo)", "aboutyou",
-     "We specialise in helping creative entrepreneurs turn business success into personal financial freedom.", False),
+     "Most people come to us at a turning point. You might be getting ready to sell the business you built, thinking about when you can stop working, or facing a change you didn&rsquo;t plan for.", False,
+     '<link rel="preload" href="../assets/fonts/LibreCaslonText-Bold.woff2" as="font" type="font/woff2" crossorigin>'),
+    # Copy of the About you page as it was before design 1b (Garry 14 Dec 16:06 UK 'Keep a copy of the old one in case we need to go back').
+    # Not linked from anywhere, not in a sitemap, noindex like every demo page. To restore: copy build/pages/about-you-previous.html over about-you.html and rebuild.
+    ("about-you-previous", "about-you-previous", "About you (previous version) – &amp;together (Demo)", "aboutyou",
+     "We specialise in helping creative entrepreneurs turn business success into personal financial freedom.", False, "", "page-about-you"),
     ("contact", "contact", "Book your 15-minute call – &amp;together (Demo)", "contact",
      "In 15 minutes, we'll get to know you and check we're the right fit. If it makes sense for you, we'll book a 90-minute deep dive into your finances.", False),
 ]

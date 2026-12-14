@@ -2784,3 +2784,82 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 noscript .ytp-nojs{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;border:0}
 noscript:has(.ytp-nojs){display:block;position:absolute;inset:0}
 .vyt .vthumb:has(noscript .ytp-nojs) .ytp{display:none}
+
+
+/* =========================================================
+   About you, design 1b (Garry 14 Dec 2026 16:06 UK: "please use the previous photo's for now, otherwise please implement this").
+   Real Libre Caslon Text Bold (weight 700, self-hosted, SIL OFL: assets/fonts/OFL.txt). Static page: no scroll motion, only hover colour.
+   Scoped to .ay1b. The previous page is kept at /about-you-previous/ (build/pages/about-you-previous.html).
+   ========================================================= */
+@font-face{font-family:"Libre Caslon Text";src:url("../fonts/LibreCaslonText-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+.ay1b section{padding:104px 0}
+.ay1b h1,.ay1b h2{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.01em}
+.ay1b h1{font-size:50px;line-height:58px}
+.ay1b h2{font-size:42px;line-height:50px}
+.ay1b h3{font-family:var(--sans);font-size:19px;line-height:27px;font-weight:600}
+.ay1b p{font-size:17px;line-height:28px}
+.ay1b .lead{font-size:21px;line-height:32px;font-weight:300}
+.ay1b .bg-linen{background:var(--linen)}
+.ay1b .bg-parch{background:var(--parch)}
+.ay1b .bg-dk{background:#5C5D2C;color:#fff}
+.ay1b .bg-dk h2,.ay1b .bg-dk h3,.ay1b .bg-dk p{color:#fff}
+.ay1b .two{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.ay1b .hero-two{align-items:start}
+.ay1b .eb{font-size:13px;line-height:20px;font-weight:600;letter-spacing:.04em;margin-bottom:20px;color:var(--ink)}
+.ay1b .hero1b{padding:56px 0 36px}
+.ay1b .hero1b h1{margin:0}
+.ay1b .cards1b{padding:0 0 48px}
+.ay1b ul.l{list-style:none;margin:0;padding:0}
+.ay1b ul.l li{position:relative;padding:0 0 12px 26px;font-size:16px;line-height:25px}
+.ay1b ul.l li:before{content:"";position:absolute;left:0;top:9px;width:12px;height:2px;background:var(--olive)}
+.ay1b .bg-dk ul.l li:before{background:#E6E7C8}
+.ay1b .sub{font-size:12px;line-height:18px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 10px;color:#555}
+.ay1b .bg-dk .sub{color:#E6E7C8}
+.ay1b .mind li{font-family:var(--serif);font-size:19px;line-height:28px;font-style:italic;padding-left:0}
+.ay1b .mind li:before{display:none}
+.ay1b .photo-c{border-radius:6px;overflow:hidden}
+.ay1b .photo-c img{width:100%;height:100%;object-fit:cover;display:block}
+.ay1b .ctas{margin-top:28px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+/* callout cards */
+.ay1b .choose{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ay1b .cc{background:#fff;border-radius:6px;padding:26px 28px;text-decoration:none;color:var(--ink);border-top:4px solid var(--olive);display:flex;flex-direction:column;gap:10px;transition:box-shadow .2s ease}
+.ay1b .cc:hover{box-shadow:0 8px 24px rgba(30,30,30,.12)}
+.ay1b .cc:hover .go{text-decoration:underline;text-underline-offset:4px}
+.ay1b .cc .n{font-family:var(--serif);font-size:44px;line-height:40px;color:transparent;-webkit-text-stroke:1.2px var(--olive)}
+.ay1b .cc .icph{font-family:var(--serif);font-weight:700;font-size:32px;line-height:38px;letter-spacing:-.01em;color:var(--ink);display:block}
+.ay1b .cc h3{font-size:22px;line-height:30px;font-family:var(--serif);font-weight:400;margin:0}
+.ay1b .cc .go{margin-top:auto;font-weight:600;color:var(--olive);font-size:15px;line-height:24px}
+/* the three sections */
+.ay1b .icp .two{align-items:start}
+.ay1b .icp .pic{height:100%;min-height:520px}
+.ay1b .icp.rev .two>:first-child{order:2}
+.ay1b .bign{font-family:var(--serif);font-size:96px;line-height:80px;color:transparent;-webkit-text-stroke:1.2px var(--olive);display:block;margin-bottom:12px}
+.ay1b .bg-dk .bign{-webkit-text-stroke:1.2px #E6E7C8}
+.ay1b h2.icph{font-weight:700;font-size:34px;line-height:40px;margin:0}
+.ay1b p.icpsub{font-family:var(--serif);font-weight:400;font-size:26px;line-height:34px;color:var(--ink);margin:0 0 4px}
+.ay1b .bg-dk p.icpsub{color:#fff}
+/* closing band */
+.ay1b .closing{background:#000 url(../img/hero-mountains-1920.jpg) center/cover;background:#000 image-set(url(../img/hero-mountains-1920.webp) type("image/webp"),url(../img/hero-mountains-1920.jpg) type("image/jpeg")) center/cover;position:relative;color:#fff}
+.ay1b .closing:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.35))}
+.ay1b .closing .wrap{position:relative}
+.ay1b .closing h2{color:#fff;font-size:48px;line-height:56px}
+.ay1b .closing p{color:var(--parch);font-size:21px;line-height:32px;font-weight:300;max-width:640px;margin-top:16px}
+.ay1b .ticks2{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;font-size:14px;line-height:20px;color:#fff}
+.ay1b .ticks2 i{font-style:normal;margin-right:4px}
+.ay1b .bg-dk :focus-visible,.ay1b .closing :focus-visible{outline-color:#fff}
+@media (max-width:760px){
+  .ay1b section{padding:64px 0}
+  .ay1b h1{font-size:38px;line-height:46px}
+  .ay1b h2{font-size:30px;line-height:38px}
+  .ay1b .two,.ay1b .choose{grid-template-columns:1fr;gap:24px}
+  .ay1b .hero1b{padding:40px 0 28px}
+  .ay1b .cards1b{padding:0 0 40px}
+  .ay1b .icp.rev .two>:first-child{order:0}
+  .ay1b .icp .pic{min-height:240px;height:240px}
+  .ay1b .btn{height:auto;min-height:56px;padding:12px 24px;text-align:center}
+  .ay1b .bign{font-size:64px;line-height:56px}
+  .ay1b h2.icph{font-size:30px;line-height:36px}
+  .ay1b p.icpsub{font-size:22px;line-height:30px}
+  .ay1b .closing h2{font-size:32px;line-height:40px}
+}
+@media (prefers-reduced-motion:reduce){.ay1b .cc{transition:none}}
