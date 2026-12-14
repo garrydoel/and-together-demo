@@ -3033,3 +3033,9 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @supports selector(:has(*)){
   .t-hub .acard:has(.ulink:focus-visible){outline:2px solid var(--olive);outline-offset:3px}
 }
+
+/* Article pages, "Related articles" cards (same QA R36 MED defect as the &insights hub cards): card links had outline:none and no lift, so keyboard focus was invisible.
+   Same existing card focus ring as the hub: 2px solid olive #727337, 3px offset (4.5:1 on the linen band). */
+@supports selector(:has(*)){
+  .t-article .acard:has(.ulink:focus-visible){outline:2px solid var(--olive);outline-offset:3px}
+}
