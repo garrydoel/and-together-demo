@@ -651,6 +651,11 @@ document.documentElement.classList.add('js');
   if (reduce || !('IntersectionObserver' in window)) return;
   var steps = Array.prototype.slice.call(wrap.querySelectorAll('.stp'));
   var shown = 0, wanted = 0, timer = null, ticking = false, all = false;
+  var jumped = /(^|#)beat-5$/.test(location.hash || '');
+  /* Recent scroll positions, so a jump or fast scroll is recognised even when it is animated
+     (html{scroll-behavior:smooth} turns scrollTo and anchor jumps into a smooth scroll). */
+  var hist = [[Date.now(), window.pageYOffset || root.scrollTop]];
+  var JUMP = Math.max(300, (window.innerHeight || root.clientHeight) * 0.5), WINDOW = 300;
   var LINE = 0.7, GAP = 125, STAGGER = 150;
   function revealNext() {
     timer = null;
@@ -667,6 +672,11 @@ document.documentElement.classList.add('js');
     if (all || shown >= steps.length) return;
     var vh = window.innerHeight || root.clientHeight;
     var y = window.pageYOffset || root.scrollTop;
+    /* A jump (anchor, End key, restored scroll, fast fling) moves far more than normal scrolling between checks. */
+    var now = Date.now();
+    hist.push([now, y]);
+    while (hist.length > 1 && now - hist[0][0] > WINDOW) hist.shift();
+    for (var k = 0; k < hist.length; k++) if (Math.abs(y - hist[k][1]) > JUMP) { jumped = true; break; }
     var line = vh * LINE, n = 0, i;
     if (window.innerWidth >= 1024) {
       var first = docTop(steps[0]) - line;
@@ -674,6 +684,9 @@ document.documentElement.classList.add('js');
     } else {
       for (i = 0; i < steps.length; i++) if (docTop(steps[i]) - y <= line) n++;
     }
+    /* QA R31: after a fresh load with #beat-5 or a jump, every step already in view shows straight away,
+       even if it has not reached the 70% line. Steps below the viewport still reveal on scroll as before. */
+    if (jumped) for (i = 0; i < steps.length; i++) if (i + 1 > n && docTop(steps[i]) - y < vh) n = i + 1;
     if (n > wanted) wanted = n;
     if (wanted > shown) schedule();
   }
@@ -683,6 +696,11 @@ document.documentElement.classList.add('js');
     root.classList.add('trail-anim');
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request, { passive: true });
+    window.addEventListener('hashchange', function () { if (/(^|#)beat-5$/.test(location.hash || '')) jumped = true; request(); setTimeout(request, 1200); });
+    window.addEventListener('scrollend', request, { passive: true });
+    window.addEventListener('load', function () { request(); setTimeout(request, 600); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(request);
+    setTimeout(request, 1500);
     var sec = document.getElementById('beat-5');
     if (sec) sec.addEventListener('focusin', showAll);
     update();
