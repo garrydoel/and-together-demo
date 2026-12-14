@@ -62,7 +62,7 @@ def picture(pid, alt="", lazy=True):
 
 # ---------- link and flag rules ----------
 MAP = {"": "", "contact": "contact/", "faqs": "faqs/", "our-fees": "our-fees/", "our-approach": "our-approach/",
-       "our-purpose": "our-purpose/", "about-us": "our-story/", "about-you": "about-you/", "insights": "insights/",
+       "our-purpose": "our-story/", "about-us": "our-story/", "about-you": "about-you/", "insights": "insights/",
        "about-us/our-team/matthew-abouzeid": "our-team/", "about-us/our-team/mohneet-dhir": "our-team/"}
 UNLINKED = []
 def link_map(h):
