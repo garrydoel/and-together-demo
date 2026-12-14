@@ -2963,3 +2963,18 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 /* Insights hub Latest videos: 4 smaller cards per row on desktop, 2 on tablet (761-1099px), 1 on phone; 4th card = 4th newest video, Investment Principles #2 (Garry 14 Dec 16:17 UK: "can you pelase show me what 4 per page would look like, so a bit smaller"; approved 16:27 UK: "that looks good"). */
 @media (min-width:1100px){.ih-latest .agrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:761px) and (max-width:1099px){.ih-latest .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Our story hero: chapter index replaces the film panel on the right (Garry 14 Dec 2026 16:26 UK "the right hand side should be this, not the video").
+   Option B's "Our story in four parts" index. Scoped to .os2-idx. */
+.os2 .os2-hero .g{align-items:center}
+.os2-idx-h{font-size:14px;line-height:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--olive-dk,#55562a);margin:0 0 16px}
+.os2-idx-l{list-style:none;margin:0;padding:0;border-top:1px solid #C9C6AE}
+.os2-idx-l li a{display:grid;grid-template-columns:56px 1fr 24px;align-items:center;gap:0;padding:22px 0;border-bottom:1px solid #C9C6AE;color:var(--ink);text-decoration:none}
+.os2-idx-n{font-family:var(--serif);font-size:30px;line-height:1;color:var(--olive-dk,#55562a)}
+.os2-idx-t{font-size:18px;line-height:26px;font-weight:600;color:var(--ink)}
+.os2-idx-s{display:block;font-size:14px;line-height:20px;font-weight:400;color:#4a4a44;margin-top:2px}
+.os2-idx-a{font-size:20px;line-height:1;color:var(--ink);text-align:right}
+.os2-idx-l li a:hover .os2-idx-t{text-decoration:underline;text-underline-offset:4px}
+.os2-idx-l li a:focus-visible{outline:3px solid var(--olive);outline-offset:3px;border-radius:4px}
+.os2-sec{scroll-margin-top:24px}
+@media (max-width:860px){.os2-idx{margin-top:40px}}
+@media (max-width:760px){.os2-idx-l li a{grid-template-columns:44px 1fr 20px;padding:18px 0}}
