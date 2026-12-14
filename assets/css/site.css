@@ -2696,3 +2696,11 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 @media (max-width:380px){
   .home-hero.hh2 .whw{padding-left:20px;padding-right:20px}
 }
+
+/* Home hero, option C "centred group" (Garry 14 Dec 2026 12:47 UK: "ok yes, please go for its recommendation").
+   The tight stack (headline, subheading, supporting line, buttons) is unchanged; the whole group moves down so it is
+   vertically centred between the bottom of the nav (y=92) and the WHO WE HELP divider rule (y=646): 130.5px each side.
+   padding-top 136px -> 222.5px. Desktop only (>=1024px); 1023px and under unchanged. */
+@media (min-width:1024px){
+  .home-hero.hh2 .hh2-top{padding-top:222.5px}
+}
