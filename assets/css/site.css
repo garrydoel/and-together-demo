@@ -2580,3 +2580,20 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .page-contact .to-top:focus-visible{outline-color:#fff}
 @media (max-width:1023px){.page-contact .ct-amp{font-size:520px;right:-60px}}
 @media (max-width:760px){.page-contact .ct-amp{font-size:400px;right:-40px;top:auto;bottom:-40px;transform:none}}
+
+/* Contact page, matched to Garry's preview (CDL, 14 Dec 2026 08:31 UK):
+   band: "We partner. We empathise. We empower." centred on one line, Caslon about 46px, compact band (about 32px padding, ~102px total at 1440).
+   &: large, top right of the hero, top just under the header, partly behind the right edge of the booking card; still opacity .06. */
+.page-contact .ct-close{padding:23px 0;text-align:center}
+.page-contact .ct-close h2{font-size:46px;line-height:54px;color:#fff}
+.page-contact .ct-amp{font-size:880px;top:-70px;right:-150px;transform:none}
+@media (max-width:1023px){
+  .page-contact .ct-close{padding:32px 0}
+  .page-contact .ct-close h2{font-size:38px;line-height:46px}
+  .page-contact .ct-amp{font-size:620px;top:-40px;right:-120px;bottom:auto;transform:none}
+}
+@media (max-width:760px){
+  .page-contact .ct-close{padding:28px 0}
+  .page-contact .ct-close h2{font-size:30px;line-height:38px}
+  .page-contact .ct-amp{font-size:460px;top:-20px;right:-110px;bottom:auto;transform:none}
+}
