@@ -118,6 +118,14 @@
   });
 
   /* ---------- FAQ accordion (only items with an answer in the design) ---------- */
+  /* FAQs: items that were closed '+' in the design start closed when JS runs (Garry 14 Dec 2026 19:58 UK: "only the top plus works, please make all of them work").
+     Without JS their answers stay visible, as in the markup. */
+  Array.prototype.forEach.call(doc.querySelectorAll('.q[data-faq-start="closed"]'), function (btn) {
+    var ans = doc.getElementById(btn.getAttribute('aria-controls')), ic = btn.querySelector('.ic');
+    btn.setAttribute('aria-expanded', 'false');
+    if (ans) ans.hidden = true;
+    if (ic) ic.textContent = '+';
+  });
   Array.prototype.forEach.call(doc.querySelectorAll('.q[aria-controls]'), function (btn) {
     var ans = doc.getElementById(btn.getAttribute('aria-controls'));
     var ic = btn.querySelector('.ic');
