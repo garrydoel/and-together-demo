@@ -2581,3 +2581,82 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
    linear-gradient(180deg,rgba(9,24,28,.55) 0%,rgba(9,24,28,.1) 22%,rgba(9,24,28,.25) 55%,rgba(9,24,28,.86) 100%)}
   .home-hero.hh2 .hh2-top{padding-bottom:56px}
 }
+
+/* Home "Your plan, in three parts": Idea 2 ribbon (Garry 14 Dec 2026 13:08 UK: "def use this").
+   Top part only; "How it starts" and everything below unchanged. Source: UX/UI Designer idea-2.
+   Three arrow panels, linen -> white -> dark olive. Horizontal above 760px, vertical chevrons at 760px and under.
+   Static (no motion). Scoped to .page-home #beat-5 .ribbon. */
+.page-home #beat-5 .ribbon{display:flex;column-gap:0;filter:drop-shadow(0 1px 2px rgba(30,30,30,.14))}
+.page-home #beat-5 .ribbon .part{flex:1 1 0;display:block;border-radius:0;margin:0}
+.page-home #beat-5 .ribbon .part{padding:44px 72px 44px 44px}
+.page-home #beat-5 .ribbon .part p{margin:0}
+.page-home #beat-5 .ribbon .part p+p{margin-top:8px}
+.page-home #beat-5 .ribbon .p1{background:var(--linen);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
+.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin-left:-32px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-home #beat-5 .ribbon .p2{background:#fff}
+.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding-left:84px}
+.page-home #beat-5 .ribbon .p3{background:var(--olive-dk);color:#fff}
+.page-home #beat-5 .ribbon .p3 .serif{color:#fff}
+.page-home #beat-5 .ribbon .p3{padding-right:80px}
+@media (max-width:1023px){
+  .page-home #beat-5 .ribbon{display:flex;row-gap:0}
+  .page-home #beat-5 .ribbon .part{padding:36px 56px 36px 28px}
+  .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding-left:60px}
+  .page-home #beat-5 .ribbon .part .serif{font-size:26px;line-height:34px}
+}
+@media (max-width:760px){
+  .page-home #beat-5 .ribbon{display:block;margin-top:28px!important}
+  .page-home #beat-5 .ribbon .part{display:block;margin:0}
+  .page-home #beat-5 .ribbon .p1{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+  .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin:-22px 0 0;clip-path:polygon(0 0,50% 26px,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+  .page-home #beat-5 .ribbon .part,.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding:30px 24px 52px}
+  .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding-top:56px}
+  .page-home #beat-5 .ribbon .p3{padding-bottom:56px}
+  .page-home #beat-5 .ribbon .part .serif{font-size:28px;line-height:36px}
+}
+/* Home "How it starts": Idea 1 trail, flipped (Garry 14 Dec 2026 13:10 UK: "have it build from top left to bottom right
+   and have the line as something that builds through motion"). Step 1 top left, steps descend to step 4 bottom right.
+   Source: UX/UI Designer idea-1. Scoped to .page-home #beat-5 .trail-wrap. The hidden start state applies only under
+   html.trail-anim (added by site.js when JS runs, IntersectionObserver exists and motion is allowed). */
+.page-home #beat-5 .trail-wrap{position:relative;margin-top:16px}
+.page-home #beat-5 .trail-wrap .stps{position:relative;z-index:1;margin-top:0!important}
+.page-home #beat-5 .trail-wrap .stp{position:relative;border-top:0;padding-top:112px}
+.page-home #beat-5 .trail-wrap .stp:nth-child(1){margin-top:0}
+.page-home #beat-5 .trail-wrap .stp:nth-child(2){margin-top:80px}
+.page-home #beat-5 .trail-wrap .stp:nth-child(3){margin-top:156px}
+.page-home #beat-5 .trail-wrap .stp:nth-child(4){margin-top:230px}
+.page-home #beat-5 .trail-wrap .ring{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;border:2px solid var(--olive);background:var(--parch);z-index:2}
+.page-home #beat-5 .trail-wrap .stp .num{position:absolute;left:24px;top:-12px;display:block;font-family:var(--serif);font-size:124px;line-height:1;color:rgba(114,115,55,.09);-webkit-text-stroke:1.5px var(--olive);user-select:none}
+.page-home #beat-5 .trail-wrap .stp .t1{position:relative;font-weight:600;margin-top:0;font-size:17px;line-height:26px}
+.page-home #beat-5 .trail-wrap .stp .t2{position:relative;margin-top:4px;font-size:16px;line-height:24px}
+.page-home #beat-5 .trail{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+.page-home #beat-5 .trail path{fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+/* no-JS fallback: a straight line from the first ring to the last */
+/* build animation: line draws via stroke-dashoffset; steps fade/slide in as the line reaches them */
+html.trail-anim .page-home #beat-5 .trail path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2300ms cubic-bezier(.45,0,.2,1)}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .trail path{stroke-dashoffset:0}
+html.trail-anim .page-home #beat-5 .trail-wrap .stp > *{opacity:0;transform:translateY(12px);transition:opacity 550ms ease,transform 550ms ease}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .stp > *{opacity:1;transform:none}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(1) > *{transition-delay:60ms}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(2) > *{transition-delay:640ms}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(3) > *{transition-delay:1220ms}
+html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(4) > *{transition-delay:1800ms}
+@media (prefers-reduced-motion:reduce){
+  html.trail-anim .page-home #beat-5 .trail path{stroke-dashoffset:0;transition:none}
+  html.trail-anim .page-home #beat-5 .trail-wrap .stp > *{opacity:1;transform:none;transition:none}
+}
+@media (max-width:1023px){
+  .page-home #beat-5 .trail-wrap .stps{display:block!important}
+  .page-home #beat-5 .trail-wrap .stp,.page-home #beat-5 .trail-wrap .stp:nth-child(n){display:block;margin-top:0;padding:0 0 36px 64px;min-height:96px}
+  .page-home #beat-5 .trail-wrap .stp:last-child{padding-bottom:8px}
+  .page-home #beat-5 .trail-wrap .ring{left:0;top:4px}
+  .page-home #beat-5 .trail-wrap .stp .num{left:auto;right:0;top:-22px;font-size:80px;line-height:1;color:rgba(114,115,55,.09)}
+  .page-home #beat-5 .trail-wrap .stp .t1,.page-home #beat-5 .trail-wrap .stp .t2{padding-right:60px}
+  .page-home #beat-5 .trail-wrap .stp .t2{grid-column:auto}
+}
+
+/* no-JS fallback line (static SVG in the markup); hidden once site.js has drawn the real path */
+.page-home #beat-5 .trail-fb{width:100%;height:100%;overflow:visible}
+.page-home #beat-5 .trail-fb .fb-m{display:none}
+html.trail-js .page-home #beat-5 .trail-fb{display:none}
+@media (max-width:1023px){.page-home #beat-5 .trail-fb .fb-d{display:none}.page-home #beat-5 .trail-fb .fb-m{display:inline}}

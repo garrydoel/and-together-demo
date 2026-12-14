@@ -797,3 +797,57 @@ document.documentElement.classList.add('js');
     if (history.replaceState && location.hash) history.replaceState(null, '', location.pathname + location.search);
   });
 })();
+/* Home "How it starts" trail (Garry 14 Dec 2026 13:10 UK): draws the olive path through the step rings and builds it
+   on scroll, once. The path is generated from the ring positions, so it follows the layout at any width.
+   html.trail-js: JS drew the path (hides the CSS fallback line). html.trail-anim: motion allowed, so the start state is hidden.
+   Without JS, with reduced motion, or without IntersectionObserver, the finished line and all steps are visible. */
+(function () {
+  var wrap = document.querySelector('.page-home #beat-5 [data-trail]');
+  if (!wrap) return;
+  var root = document.documentElement;
+  var svg = wrap.querySelector('svg.trail'), path = svg.querySelector('path');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wob = [.7, -.9, .5, -.6, .8, -.5, .4, -.8];
+  function pathFrom(p) {
+    var d = 'M' + p[0].x.toFixed(1) + ' ' + p[0].y.toFixed(1);
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6, c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function build() {
+    var dots = Array.prototype.slice.call(wrap.querySelectorAll('[data-dot]'));
+    if (dots.length < 2) return;
+    var wr = wrap.getBoundingClientRect(), W = wr.width, H = wr.height;
+    var c = dots.map(function (d) { var r = d.getBoundingClientRect(); return { x: r.left - wr.left + r.width / 2, y: r.top - wr.top + r.height / 2 }; });
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var horiz = Math.abs(c[c.length - 1].x - c[0].x) > Math.abs(c[c.length - 1].y - c[0].y), pts = [], n = c.length, k = 0;
+    if (horiz) pts.push({ x: -60, y: c[0].y - 44 }); else pts.push({ x: c[0].x, y: Math.max(0, c[0].y - 6) });
+    for (var i = 0; i < n; i++) {
+      pts.push(c[i]);
+      if (i < n - 1) {
+        var a = c[i], b = c[i + 1], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, w = wob[k++ % wob.length] * (horiz ? 10 : 9);
+        pts.push(horiz ? { x: m.x, y: m.y + w } : { x: m.x + w, y: m.y });
+      }
+    }
+    if (horiz) pts.push({ x: W + 60, y: c[n - 1].y + 50 }); else pts.push({ x: c[n - 1].x + 4, y: Math.min(H, c[n - 1].y + 70) });
+    path.setAttribute('d', pathFrom(pts)); path.setAttribute('pathLength', '1');
+    root.classList.add('trail-js');
+  }
+  try {
+    build();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 100); });
+    if (!reduce && 'IntersectionObserver' in window) {
+      root.classList.add('trail-anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { build(); wrap.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      io.observe(wrap);
+    }
+  } catch (err) {
+    root.classList.remove('trail-anim');
+  }
+})();
