@@ -2981,3 +2981,38 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 
 /* Our story chapter 2: "Vanguard" bold in white (Garry 14 Dec 2026 16:33 UK). */
 .os2-dk strong{font-weight:700;color:#fff}
+
+/* =========================================================
+   Home founders band suggestions B, on top of the headshot removal (Garry 14 Dec 2026 16:34 UK, looking at the B full-page preview: "much better, please apply").
+   1 FROM &insights row moved into its own linen band below the olive band; 2 founder cards replaced by one quiet names line
+   under the top row ("Read our story" stays the only link in the left column); 4 four smaller &insights cards per row at 1440,
+   2 on tablet, 1 on phone. Card styling repeats the .hf card rules under .hf-ins-band.
+   ========================================================= */
+.page-home .hf .hf-names{margin:40px 0 0;font-family:var(--serif);font-size:22px;line-height:30px;color:#fff}
+.page-home .hf .hf-names a{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(236,233,214,.55)}
+.page-home .hf .hf-names a:hover{text-decoration-color:var(--parch)}
+@media (max-width:760px){.page-home .hf .hf-names{margin-top:32px;font-size:20px;line-height:28px}}
+.hf-ins-band{background:var(--linen);padding:64px 0 72px}
+.hf-ins-band .hf-ins{margin:0;padding:0;border:0}
+.hf-ins-band .hf-ins .eyebrow{color:var(--ink);margin-bottom:20px}
+.hf-ins-band .hf-ins-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.hf-ins-band .hf-ic{display:flex;flex-direction:column;border:1px solid rgba(30,30,30,.12);border-radius:6px;background:var(--parch);color:var(--ink);text-decoration:none;transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,border-color .25s ease}
+.hf-ins-band .hf-ic.icA{padding:0;gap:0;overflow:hidden;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .6s cubic-bezier(.2,.7,.2,1)}
+.hf-ins-band .icA .icA-media{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink)}
+.hf-ins-band .icA .icA-media img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hf-ins-band .icA .icA-badge{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:var(--r);background:var(--ink);color:#fff;font-size:11px;line-height:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hf-ins-band .icA .icA-badge svg{display:block}
+.hf-ins-band .icA .icA-play{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hf-ins-band .icA .icA-play svg{margin-left:2px;width:18px;height:18px}
+.hf-ins-band .icA .icA-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px}
+.hf-ins-band .icA .icA-t{font-family:var(--serif);font-weight:400;font-size:18px;line-height:25px;color:var(--ink);letter-spacing:-0.01em}
+.hf-ins-band .hf-arr{display:inline-block;margin-left:6px;color:var(--ink);transition:transform .25s ease}
+.hf-ins-band .hf-ic.icA:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media (hover:hover){
+  .hf-ins-band .hf-ic.icA:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.18);border-color:rgba(30,30,30,.35)}
+  .hf-ins-band .icA:hover .icA-media img{transform:scale(1.04)}
+  .hf-ins-band .icA:hover .hf-arr{transform:translateX(4px)}
+}
+@media (prefers-reduced-motion:reduce){.hf-ins-band .hf-ic.icA,.hf-ins-band .icA .icA-media img,.hf-ins-band .hf-arr{transition:none!important}.hf-ins-band .hf-ic.icA:hover{transform:none}.hf-ins-band .icA:hover .icA-media img{transform:none}}
+@media (max-width:1279px){.hf-ins-band .hf-ins-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media (max-width:760px){.hf-ins-band{padding:48px 0 56px}.hf-ins-band .hf-ins-grid{grid-template-columns:1fr;gap:14px}.hf-ins-band .icA .icA-t{font-size:20px;line-height:28px}.hf-ins-band .icA .icA-body{padding:16px 20px 20px}}
