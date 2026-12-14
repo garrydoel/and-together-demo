@@ -3039,3 +3039,16 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @supports selector(:has(*)){
   .t-article .acard:has(.ulink:focus-visible){outline:2px solid var(--olive);outline-offset:3px}
 }
+
+/* Home founders portraits, phones (QA R36 LOW; replaces the 52px right padding of 2c48107, reverted).
+   1) At 380px and under, Matthew's caption "Matthew Abouzeid," (nowrap) ran under Mohneet's lower portrait. The stagger is
+      reduced from 24px to 8px there, so Mohneet's portrait ends above Matthew's caption, and the caption's nowrap spans may wrap
+      within their own column so Matthew's caption no longer runs into Mohneet's. Portrait size unchanged.
+   2) At 760px and under, the back-to-top button fades out while the portrait block is on screen (class to-top-away, set by
+      an IntersectionObserver in site.js). visibility:hidden also stops clicks and taps. No JS: button unchanged. */
+@media (max-width:380px){.page-home .hf .hf-portraits .th-p2{margin-top:8px}}
+@media (max-width:380px){.page-home .hf .hf-portraits .th-cap .th-nw{white-space:normal}}
+@media (max-width:760px){
+  html.js .to-top.to-top-away,html.js .to-top.to-top-away.is-on{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){html.js .to-top.to-top-away,html.js .to-top.to-top-away.is-on{transition:none!important}}

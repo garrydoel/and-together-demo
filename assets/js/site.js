@@ -803,3 +803,17 @@ document.documentElement.classList.add('js');
   }
   if (document.readyState === 'complete') settled(); else window.addEventListener('load', settled);
 })();
+
+/* Home founders portraits, phones (QA R36 LOW): hide the back-to-top button while the portrait block is on screen at 760px and
+   under, so it never covers Mohneet's portrait link or caption. Toggles .to-top-away on the button via IntersectionObserver.
+   Desktop unchanged. Without JS or IntersectionObserver the button behaves as before. */
+(function () {
+  var btn = document.querySelector('.to-top');
+  var block = document.querySelector('.page-home .hf-portraits');
+  if (!btn || !block || !('IntersectionObserver' in window)) return;
+  var mq = window.matchMedia ? window.matchMedia('(max-width:760px)') : { matches: false };
+  var visible = false;
+  function apply() { btn.classList.toggle('to-top-away', !!(mq.matches && visible)); }
+  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; apply(); }, { threshold: 0 }).observe(block);
+  if (mq.addEventListener) mq.addEventListener('change', apply); else if (mq.addListener) mq.addListener(apply);
+})();
