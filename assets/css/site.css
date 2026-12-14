@@ -2954,3 +2954,8 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
   .os2-fd img{width:120px;min-height:0}
   .os2-fb{padding:20px}
 }
+
+/* Home founders band: founder headshots removed from the two founder cards (Garry 14 Dec 2026 16:23 UK: "this sectrion is too busy - can we remove the founders images").
+   Cards keep names, lines and 'Meet ...' links and re-flow without the image column. Scoped to .page-home. */
+.page-home .hf .hf-fc{display:flex;flex-direction:column;align-items:flex-start;padding:28px 32px 30px}
+@media (max-width:760px){.page-home .hf .hf-fc{padding:22px 22px 24px}}
