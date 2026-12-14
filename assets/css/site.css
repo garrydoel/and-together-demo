@@ -2959,3 +2959,7 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
    Cards keep names, lines and 'Meet ...' links and re-flow without the image column. Scoped to .page-home. */
 .page-home .hf .hf-fc{display:flex;flex-direction:column;align-items:flex-start;padding:28px 32px 30px}
 @media (max-width:760px){.page-home .hf .hf-fc{padding:22px 22px 24px}}
+
+/* Insights hub Latest videos: 4 smaller cards per row on desktop, 2 on tablet (761-1099px), 1 on phone; 4th card = 4th newest video, Investment Principles #2 (Garry 14 Dec 16:17 UK: "can you pelase show me what 4 per page would look like, so a bit smaller"; approved 16:27 UK: "that looks good"). */
+@media (min-width:1100px){.ih-latest .agrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1099px){.ih-latest .agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
