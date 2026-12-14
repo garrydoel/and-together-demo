@@ -3014,3 +3014,13 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @media (min-width:761px){#beat-6 .presses{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){#beat-6 .presses{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1100px){#beat-6 .press{padding:24px}#beat-6 .press .t{font-size:20px;line-height:28px}}
+
+/* Home founders band: the '&together film · 1:27' still on the right is replaced by the Our team staggered two-portrait block
+   (same markup, images and classes th-portraits/th-p; Garry 14 Dec 2026 16:49 UK: "please replace the right hand side with").
+   Captions in white (parchment #ECE9D6 is 4.07:1 on the olive #727337, below 4.5:1; white is 4.97:1), names white too. Scoped to .page-home .hf. */
+.page-home .hf .hf-portraits{align-self:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.page-home .hf .hf-portraits .th-cap{color:rgba(255,255,255,.88)}
+.page-home .hf .hf-portraits .th-name{color:#fff}
+.page-home .hf .hf-portraits .th-p:focus-visible{outline-color:#fff}
+@media (max-width:1023px){.page-home .hf .hf-portraits{margin-top:40px}}
+@media (max-width:600px){.page-home .hf .hf-portraits{margin-top:32px}}
