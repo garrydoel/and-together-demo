@@ -185,7 +185,6 @@ for key, name, slug, ids in CATS:
 <div class="c-1-8"><p class="kicker"><span>Topic</span><span>{len(ids)} articles</span></p>
 <h1 class="h1-wrap">{e(name)}</h1>
 <div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{{{R}}}}insights/">All &amp;insights</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
-<div class="c-8-13"><div class="photo mphoto">{picture(latest(ids)[0], "", lazy=False)}</div></div>
 <div class="c-1-13">{chips(key)}</div>
 </div></section>
 
