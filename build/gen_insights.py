@@ -182,9 +182,8 @@ EXTRA.append(("insights", "insights", "&amp;insights – &amp;together (Demo)", 
 for key, name, slug, ids in CATS:
     topic = f'''<section class="hero hero-topic ampband"><span class="amp-mark" aria-hidden="true">&amp;</span><div class="wrap g" style="align-items:center">
 <div class="c-1-13"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{{{R}}}}">Home</a></li><li><a href="{{{{R}}}}insights/">&amp;insights</a></li><li aria-current="page">{e(name)}</li></ol></nav></div>
-<div class="c-1-8"><p class="kicker"><span>Topic</span><span>{len(ids)} articles</span></p>
-<h1 class="h1-wrap">{e(name)}</h1>
-<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a><a class="ulink" href="{{{{R}}}}insights/">All &amp;insights</a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
+<div class="c-1-8"><h1 class="h1-wrap">{e(name)}</h1>
+<div class="ctarow"><a class="btn" href="{{{{R}}}}contact/">Book your 15-minute call <i aria-hidden="true">›</i></a></div><div class="ticks"><span>No jargon, no sales pitch</span></div></div>
 <div class="c-1-13">{chips(key)}</div>
 </div></section>
 
