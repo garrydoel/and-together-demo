@@ -2782,3 +2782,14 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 
 /* Home band "We know investing..." paragraph: "&together" olive and bold, same treatment as "Vanguard" (Garry 14 Dec 2026 14:44 UK: "make this olive and bold please"). */
 .page-home .kb .intro .tg{font-weight:700;font-size:1.18em;line-height:1;color:var(--olive)}
+
+/* Our approach pillar ribbon: no sideways scroll on small tablets, 761-803px (fix for 02e6559).
+   Cause: the flex segments kept min-width:auto, so the 2nd and 3rd segments could not shrink below their text plus the 80px/64px arrow padding;
+   the ribbon grew to 803px and pushed li.next / span.cl past the right edge from 761px (where the full-label layout starts) to 803px.
+   Fix, only in that range: let the segments shrink equally (min-width:0) and trim the arrow padding so every label and name stays on one line inside its arrow.
+   Look from 804px up and at 760px and under unchanged. Links and focus ring unchanged. */
+@media (min-width:761px) and (max-width:803px){
+  .page-our-approach .pl-rb li,.page-our-approach .pl-rb .cl,.page-our-approach .pl-rb a{min-width:0}
+  .page-our-approach .pl-rb a{padding-left:24px;padding-right:44px}
+  .page-our-approach .pl-rb li + li a{padding-left:52px}
+}
