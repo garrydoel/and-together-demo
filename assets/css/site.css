@@ -3106,3 +3106,7 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 .grq .grq-rating .gr-stars svg{width:24px;height:24px}
 @media (max-width:760px){.grq .grq-head,.grq .grq-rating{font-size:20px;line-height:28px}.grq .grq-rating .gr-stars svg{width:22px;height:22px}}
 @media (max-width:374px){.grq .grq-head,.grq .grq-rating{font-size:19px;line-height:27px}.grq .grq-rating .gr-stars svg{width:21px;height:21px}} /* 360: keeps the line on one row */
+/* Home quote band heading: a bit less gap from the press cards above (Garry 14 Dec 2026 19:58 UK: "the gap from the above a bit less"). 1440: 184px -> 80px; 390: 112px -> 49px. */
+.page-home #beat-6{padding-bottom:48px}
+.grq{padding-top:32px}
+@media (max-width:760px){.page-home #beat-6{padding-bottom:28px}.grq{padding-top:21px}}
