@@ -18,15 +18,9 @@ SITE = [
      "Financial planning with clarity, not complexity. Know when work becomes optional, exit when you're ready and live life on your terms.", True),
     ("our-story", "our-story", "Our story – &amp;together (Demo)", "about",
      "Built around you. We started with one question: if we were the clients, what would we want? The answer shaped our independence, our fees and how we invest.", False),
-    # Our story now carries Our purpose too (Garry 14 Dec 16:13 UK, Option B). Pre-merge copies live at /our-story-previous/ and /our-purpose-previous/ (noindex, unlinked, tag story-purpose-pre-merge).
+    # Our story now carries Our purpose too (Garry 14 Dec 16:13 UK, Option B). Pre-merge copy of Our story lives at /our-story-previous/ (noindex, unlinked, tag story-purpose-pre-merge).
     ("our-story-previous", "our-story-previous", "Our story (previous version) – &amp;together (Demo)", "about",
      "Built around you. We started with one question: if we were the clients, what would we want? The answer shaped our independence, our fees and how we invest.", False, "", "page-our-story"),
-    ("our-purpose-previous", "our-purpose-previous", "Our purpose (previous version) – &amp;together (Demo)", "about",
-     "Great financial planning should give you the freedom to enjoy today, without compromising tomorrow. That is the job we do for founders and leaders.", False, "", "page-our-purpose"),
-    # /our-purpose/ is a redirect to /our-story/ (meta refresh + visible link; Pages has no server redirects)
-    ("our-purpose-redirect", "our-purpose", "Our purpose is now part of Our story – &amp;together (Demo)", "about",
-     "Our purpose has moved into Our story.", False,
-     '<link rel="canonical" href="https://garrydoel.github.io/and-together-demo/our-story/"><meta http-equiv="refresh" content="0; url=../our-story/">'),
     ("our-team", "our-team", "Our team – &amp;together (Demo)", "about",
      "Matthew Abouzeid built and ran Vanguard’s largest European book of business. Mohneet Dhir led the design of Vanguard’s LifeStrategy funds.", False),
     # Founder profiles at the live URL structure (team-profiles-mock, Garry 13 Dec 2026); meta = live sentence from each profile
@@ -54,7 +48,7 @@ SITE = [
 ABOUT = [("our-story", "Our story"), ("our-team", "Our team")]
 WHAT = [("our-approach", "Our approach"), ("our-fees", "Our fees"), ("faqs", "FAQs")]
 # Inner pages rebuilt to the T-060 Malewicz mocks (Garry 13 Dec 10:50 UK); styles scoped under body.mw
-MW = {"our-story", "our-story-previous", "our-purpose-previous", "our-team", "our-approach", "our-fees", "faqs", "matthew-abouzeid", "mohneet-dhir"}
+MW = {"our-story", "our-story-previous", "our-team", "our-approach", "our-fees", "faqs", "matthew-abouzeid", "mohneet-dhir"}
 MW_CLASS = " mw"
 INERT = 'href="#" aria-disabled="true"'
 
