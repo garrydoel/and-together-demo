@@ -770,11 +770,20 @@ document.documentElement.classList.add('js');
    and the page has loaded, re-apply the same scroll (scroll-margin-top 24px) once, instantly. Skipped if the visitor
    has already scrolled, clicked, touched or typed, or if the hash changed. No effect without JS. */
 (function () {
-  if (!document.body.classList.contains('page-our-story') || !location.hash) return;
+  if (!location.hash) return;
+  var story = document.body.classList.contains('page-our-story');
+  /* Our approach pillar anchors #plan / #portfolio / #together (Garry 14 Dec 2026 15:09 UK): on phones, about 390px, a fresh
+     hash load landed with the ribbon top at about -2px instead of 20px. The browser's smooth jump starts before the web fonts
+     arrive, and the font swap makes the "How we get started" card above about 22px shorter. Same cause and same fix as the
+     Our story chapters above, so this block now covers both. Clicks are unchanged. */
+  var pillar = document.body.classList.contains('page-our-approach');
+  if (!story && !pillar) return;
   var id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
   var el = document.getElementById(id);
-  if (!el || !el.classList.contains('os2-sec')) return;
+  if (!el) return;
+  if (story && !el.classList.contains('os2-sec')) return;
+  if (pillar && !(el.classList.contains('pillar-sec') && (id === 'plan' || id === 'portfolio' || id === 'together'))) return;
   var moved = false;
   function mark() { moved = true; }
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, mark, { passive: true }); });
