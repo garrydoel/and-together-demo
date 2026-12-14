@@ -724,12 +724,23 @@ document.documentElement.classList.add('js');
    1 when the card bottom reaches 35% of the viewport height (or, for a tall card, when the card top reaches 8%,
    so the card is still in view when step 5 is reached, e.g. on phones). Progress is split into 5 equal bands; the
    band decides which single step is filled (1, 2, 3, 4, 5). No dot travels between steps. Scrolling back reverses it.
-   Not started under prefers-reduced-motion; without JS the card stays as designed (step 1 filled). */
+   Not started under prefers-reduced-motion; without JS the card stays as designed (step 1 filled).
+   Later start (Garry 14 Dec 2026 16:41 UK: "please make this start moving when I have scrolled much further down"):
+   step 1 stays filled until the whole card is in view and roughly centred, i.e. the card bottom reaches 75% of the
+   viewport height (as an IntersectionObserver with threshold 1 and rootMargin '0px 0px -25% 0px' would fire). If the card
+   is taller than that 75% zone (short screens), it starts when the card is fully in view and centred, or, if taller than
+   the viewport, when the card middle reaches the viewport middle. At that point step 2 fills; from there the fill keeps
+   the same pace (scroll distance per step) as before. Position-based, so it is right on load and after a hash jump too. */
 (function () {
   var ol = document.querySelector('ol.steps5');
   if (!ol) return;
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   var mks = [], ticking = false, active = false, current = -1;
+  /* Card top position (px from viewport top) at which the fill may start moving. See comment above. */
+  function lateStart(vh, h) {
+    if (h <= vh * 0.75) return vh * 0.75 - h;
+    return (vh - h) / 2;
+  }
   function update() {
     ticking = false;
     if (!active) return;
@@ -737,6 +748,8 @@ document.documentElement.classList.add('js');
     var r = ol.getBoundingClientRect();
     var start = vh * 0.8, end = Math.max(vh * 0.35 - r.height, vh * 0.08);
     var p = (start - r.top) / (start - end);
+    var late = lateStart(vh, r.height);
+    if (late < start - 0.2 * (start - end)) p = r.top > late ? 0 : 0.2 + (late - r.top) / (start - end);
     p = Math.max(0, Math.min(1, p));
     var n = Math.min(mks.length - 1, Math.floor(p * mks.length));
     if (n === current) return;
