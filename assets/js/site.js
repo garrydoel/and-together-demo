@@ -798,12 +798,13 @@ document.documentElement.classList.add('js');
   });
 })();
 /* Home "Your plan, in three parts" + "How it starts" scroll build
-   (Garry 14 Dec 2026 13:10 UK; line removed 13:25 UK "please get rid of the line";
-    13:26 UK "please have the your plan in three parts also build - first, then the how it works").
-   Ribbon panels build in one at a time (left to right, or top to bottom where stacked), then steps 1 to 4 in order.
-   Steps never start before the ribbon has finished; if they are not yet on screen, they start when they come into view.
-   Plays once. html.trail-anim is added only when JS runs, IntersectionObserver exists and motion is allowed;
-   otherwise everything is visible. */
+   (Garry 14 Dec 2026 13:10 UK; line removed 13:25 UK; ribbon then steps 13:26 UK;
+    14:22 UK: panels come in left to right, then the dark olive moves from the first to the second to the last).
+   1) panels slide in from the left with a fade, 650ms each, 220ms apart (done at 1090ms);
+   2) dark olive travels: p1 dark from 1150ms, p2 from 1850ms (p1 returns), p3 from 2550ms (p2 returns); p3 stays dark;
+   3) How it starts steps 1 to 4 fade up in order from 2950ms, or later if they are not yet on screen.
+   Plays once. Starts when about 30% of the ribbon is visible. html.trail-anim is added only when JS runs,
+   IntersectionObserver exists and motion is allowed; otherwise the final state is visible straight away. */
 (function () {
   var ribbon = document.querySelector('.page-home #beat-5 .ribbon');
   var wrap = document.querySelector('.page-home #beat-5 [data-trail]');
@@ -811,7 +812,6 @@ document.documentElement.classList.add('js');
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
-  var RIBBON_DONE = 1050; /* last panel starts at 500ms + 550ms */
   var ribbonDone = false, stepsSeen = false;
   function maybeSteps() { if (ribbonDone && stepsSeen) wrap.classList.add('in'); }
   try {
@@ -821,7 +821,10 @@ document.documentElement.classList.add('js');
         if (!e.isIntersecting) return;
         ioR.unobserve(e.target);
         ribbon.classList.add('in');
-        setTimeout(function () { ribbonDone = true; maybeSteps(); }, RIBBON_DONE);
+        setTimeout(function () { ribbon.classList.add('w1'); }, 1150);
+        setTimeout(function () { ribbon.classList.remove('w1'); ribbon.classList.add('w2'); }, 1850);
+        setTimeout(function () { ribbon.classList.remove('w2'); ribbon.classList.add('w3'); }, 2550);
+        setTimeout(function () { ribbonDone = true; maybeSteps(); }, 2950);
       });
     }, { threshold: 0.3 });
     ioR.observe(ribbon);
@@ -834,8 +837,6 @@ document.documentElement.classList.add('js');
       });
     }, { threshold: 0.35 });
     ioS.observe(wrap);
-    /* If the steps are reached before the ribbon was ever seen (e.g. jump via anchor), do not hold them forever:
-       start the ribbon build as soon as the steps are seen. */
   } catch (err) {
     root.classList.remove('trail-anim');
   }

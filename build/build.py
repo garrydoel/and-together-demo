@@ -163,6 +163,12 @@ def page(slug, outdir, title, section, desc, dark, extra_head="", bodycls=""):
 '''
     out = ROOT / outdir / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
+    # Cache-busting version query on site.css / site.js (content hash), so returning visitors get new files
+    # despite GitHub Pages' 10-minute cache (14 Dec 2026).
+    import hashlib
+    _v = hashlib.md5((ROOT / "assets/css/site.css").read_bytes() + (ROOT / "assets/js/site.js").read_bytes()).hexdigest()[:8]
+    html = re.sub(r'(assets/css/site\.css)(\?v=[0-9a-f]+)?"', lambda m: m.group(1) + "?v=" + _v + '"', html)
+    html = re.sub(r'(assets/js/site\.js)(\?v=[0-9a-f]+)?"', lambda m: m.group(1) + "?v=" + _v + '"', html)
     out.write_text(html, encoding="utf-8")
     print("wrote", out.relative_to(ROOT))
 

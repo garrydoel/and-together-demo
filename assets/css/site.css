@@ -2591,8 +2591,8 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 .page-home #beat-5 .ribbon .part{padding:44px 72px 44px 44px}
 .page-home #beat-5 .ribbon .part p{margin:0}
 .page-home #beat-5 .ribbon .part p+p{margin-top:8px}
-.page-home #beat-5 .ribbon .p1{background:var(--linen);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
-.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin-left:-32px;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-home #beat-5 .ribbon .p1{background:transparent}
+.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin-left:-32px}
 .page-home #beat-5 .ribbon .p2{background:#fff}
 .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding-left:84px}
 .page-home #beat-5 .ribbon .p3{background:var(--olive-dk);color:#fff}
@@ -2607,8 +2607,8 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
 @media (max-width:760px){
   .page-home #beat-5 .ribbon{display:block;margin-top:28px!important}
   .page-home #beat-5 .ribbon .part{display:block;margin:0}
-  .page-home #beat-5 .ribbon .p1{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
-  .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin:-22px 0 0;clip-path:polygon(0 0,50% 26px,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+
+  .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{margin:-22px 0 0}
   .page-home #beat-5 .ribbon .part,.page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding:30px 24px 52px}
   .page-home #beat-5 .ribbon .p2,.page-home #beat-5 .ribbon .p3{padding-top:56px}
   .page-home #beat-5 .ribbon .p3{padding-bottom:56px}
@@ -2650,11 +2650,11 @@ html.trail-anim .page-home #beat-5 .trail-wrap.in .stp:nth-child(4) > *{transiti
 
 /* Home ribbon build (Garry 14 Dec 2026 13:26 UK): panels fade up one at a time, 550ms each, 250ms apart.
    Hidden start state only under html.trail-anim (set by site.js). */
-html.trail-anim .page-home #beat-5 .ribbon .part{opacity:0;transform:translateY(12px);transition:opacity 550ms ease,transform 550ms ease}
+html.trail-anim .page-home #beat-5 .ribbon .part{opacity:0;transform:translateX(-48px);transition:opacity 650ms cubic-bezier(.22,.61,.36,1),transform 650ms cubic-bezier(.22,.61,.36,1)}
 html.trail-anim .page-home #beat-5 .ribbon.in .part{opacity:1;transform:none}
 html.trail-anim .page-home #beat-5 .ribbon.in .p1{transition-delay:0ms}
-html.trail-anim .page-home #beat-5 .ribbon.in .p2{transition-delay:250ms}
-html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:500ms}
+html.trail-anim .page-home #beat-5 .ribbon.in .p2{transition-delay:220ms}
+html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:440ms}
 @media (prefers-reduced-motion:reduce){
   html.trail-anim .page-home #beat-5 .ribbon .part{opacity:1;transform:none;transition:none}
 }
@@ -2681,3 +2681,48 @@ html.trail-anim .page-home #beat-5 .ribbon.in .p3{transition-delay:500ms}
 .steps5.s5-live .mk span:first-child{position:relative;z-index:1;background:transparent;transition:color .2s ease}
 .steps5.s5-live .mk.is-filled span:first-child{color:#fff}
 .steps5 .s5-dot{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--black);z-index:0;pointer-events:none;will-change:transform}
+
+/* Home ribbon: slide in from the left (Garry 14 Dec 2026 14:22 UK), then the dark olive travels p1 -> p2 -> p3.
+   Overlay ::before (same arrow clip as the panel) fades in/out; text colour fades with it. Final state unchanged. */
+.page-home #beat-5 .plans.ribbon{overflow:hidden}
+.page-home #beat-5 .ribbon .part{position:relative;isolation:isolate}
+.page-home #beat-5 .ribbon .part::before{content:"";position:absolute;inset:0;background:var(--olive-dk);opacity:0;z-index:-1;pointer-events:none}
+.page-home #beat-5 .ribbon .part p{transition:color 350ms ease}
+html.trail-anim .page-home #beat-5 .ribbon .part::before{transition:opacity 350ms ease}
+html.trail-anim .page-home #beat-5 .ribbon .p3{background:#fff;color:var(--ink)}
+html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{color:var(--olive)}
+html.trail-anim .page-home #beat-5 .ribbon.w1 .p1::before,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2::before,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3::before{opacity:1}
+html.trail-anim .page-home #beat-5 .ribbon.w1 .p1,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3{color:#fff}
+html.trail-anim .page-home #beat-5 .ribbon.w1 .p1 .serif,html.trail-anim .page-home #beat-5 .ribbon.w2 .p2 .serif,html.trail-anim .page-home #beat-5 .ribbon.w3 .p3 .serif{color:#fff}
+@media (prefers-reduced-motion:reduce){
+  html.trail-anim .page-home #beat-5 .ribbon .part::before{transition:none}
+  html.trail-anim .page-home #beat-5 .ribbon .p3{background:var(--olive-dk);color:#fff}
+  html.trail-anim .page-home #beat-5 .ribbon .p3 .serif{color:#fff}
+}
+
+/* Ribbon panels are links (Garry 14 Dec 2026 14:24 UK). Arrow shapes move to ::after / ::before layers so the
+   keyboard focus outline is not clipped by clip-path. Room for the outline inside the wrapper: 10px padding, offset margins. */
+.page-home #beat-5 .plans.ribbon{padding:10px;margin-left:-10px;margin-right:-10px;margin-bottom:-10px}
+.page-home #beat-5 .ribbon .part{display:block;color:var(--ink);text-decoration:none;cursor:pointer}
+.page-home #beat-5 .ribbon .part::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+.page-home #beat-5 .ribbon .p1::after{background:var(--linen);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
+.page-home #beat-5 .ribbon .p2::after{background:#fff;clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-home #beat-5 .ribbon .p3::after{background:var(--olive-dk);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-home #beat-5 .ribbon .p1::before{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%)}
+.page-home #beat-5 .ribbon .p2::before,.page-home #beat-5 .ribbon .p3::before{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 50%,calc(100% - 36px) 100%,0 100%,36px 50%)}
+.page-home #beat-5 .ribbon .p2{background:transparent}
+html.trail-anim .page-home #beat-5 .ribbon .p3{background:transparent}
+html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
+.page-home #beat-5 .ribbon .p3{background:transparent}
+.page-home #beat-5 .ribbon .part:focus-visible{outline:3px solid var(--ink);outline-offset:3px;z-index:2}
+@media (max-width:760px){
+  .page-home #beat-5 .plans.ribbon{margin-top:18px!important}
+  .page-home #beat-5 .ribbon .p1::after{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+  .page-home #beat-5 .ribbon .p2::after,.page-home #beat-5 .ribbon .p3::after,.page-home #beat-5 .ribbon .p2::before,.page-home #beat-5 .ribbon .p3::before{clip-path:polygon(0 0,50% 26px,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+  .page-home #beat-5 .ribbon .p1::before{clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),50% 100%,0 calc(100% - 26px))}
+}
+@media (prefers-reduced-motion:reduce){
+  html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:var(--olive-dk)}
+}
+
+.page-home #beat-5 .ribbon .part.card{background:transparent}
