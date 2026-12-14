@@ -3055,3 +3055,38 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 
 /* Back-to-top on phones (QA R37 MED): while the button has focus it stays visible and usable even if .to-top-away is set. */
 @media (max-width:760px){html.js .to-top.to-top-away:focus,html.js .to-top.to-top-away.is-on:focus{opacity:1;visibility:visible;pointer-events:auto}}
+
+/* Home (Garry 14 Dec 2026 18:41 UK: "I would also look at the star rating and see if we can implement that in the above the fold on the homepage."):
+   Google rating line (olive stars, "5.0 on Google"). No motion. */
+.home-hero.hh2 .gr-rating{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-family:var(--sans);font-size:15px;line-height:22px;font-weight:500;color:#fff;text-decoration:none}
+.home-hero.hh2 .gr-rating:hover > span:not(.sr-only){text-decoration:underline;text-underline-offset:4px}
+.home-hero.hh2 .gr-stars{display:inline-flex;gap:2px;color:var(--olive)}
+.home-hero.hh2 .gr-stars svg{width:17px;height:17px;fill:currentColor;display:block}
+.home-hero.hh2 .gr-rating:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:2px}
+@media (max-width:760px){.home-hero.hh2 .gr-rating{font-size:14px;line-height:20px;margin-top:18px}.home-hero.hh2 .gr-stars svg{width:16px;height:16px}}
+
+/* Home (Garry 14 Dec 2026 18:48 UK picked four Google review quotes): Home quote band before the closing call to action. No motion. */
+.grq{background:var(--linen);padding:72px 0}
+.grq-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.grq-list>li{display:flex}
+.grq-card{flex:1;display:flex;flex-direction:column;margin:0;background:var(--parch);border-top:3px solid var(--olive);padding:28px 24px 24px}
+.grq-card blockquote p{font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:30px;color:var(--ink);margin:0;text-wrap:pretty}
+.grq-card figcaption{margin-top:auto;padding-top:20px;font-family:var(--sans);font-size:14px;line-height:20px;display:flex;flex-direction:column;gap:2px}
+.grq-name{font-weight:600;color:var(--ink)}
+@media (max-width:1023px){.grq-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grq{padding:48px 0}.grq-list{grid-template-columns:1fr;gap:16px}.grq-card{padding:24px 20px 20px}.grq-card blockquote p{font-size:20px;line-height:29px}}
+
+/* Home hero Google rating above the headline, hero quote under the buttons, and quote swaps (Garry 14 Dec 2026 18:49-18:50 UK; applied 19:46 UK). No motion. */
+.home-hero.hh2 .gr-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin:0 0 18px}
+.home-hero.hh2 .gr-top .gr-rating{margin-top:0}
+.home-hero.hh2 .gr-hq,.gr-swap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:0;font-family:var(--sans);font-size:15px;line-height:22px}
+.home-hero.hh2 .gr-hq{color:#fff;margin-top:18px}
+.home-hero.hh2 .gr-hq blockquote p{font-family:var(--serif);font-style:italic;font-size:17px;line-height:24px;color:#fff;margin:0}
+.home-hero.hh2 .gr-hq figcaption{font-size:13px;line-height:20px;color:#fff}
+.gr-swap{flex-direction:column;align-items:flex-start;gap:4px;max-width:640px;margin-top:16px}
+.gr-swap blockquote p{font-family:var(--serif);font-style:italic;font-size:18px;line-height:26px;margin:0}
+.gr-swap figcaption{font-family:var(--sans);font-size:13px;line-height:20px}
+.dark .gr-swap,.dark .gr-swap blockquote p,.dark .gr-swap figcaption{color:var(--parch)}
+#beat-5 .gr-swap blockquote p{color:var(--ink)}
+#beat-5 .gr-swap figcaption{color:var(--olive-dk)}
+@media (max-width:760px){.home-hero.hh2 .gr-top{gap:6px 16px;margin-bottom:14px}.home-hero.hh2 .gr-hq{font-size:14px;line-height:20px;margin-top:16px}.home-hero.hh2 .gr-hq blockquote p{font-size:16px;line-height:22px}.gr-swap blockquote p{font-size:17px;line-height:25px}}
