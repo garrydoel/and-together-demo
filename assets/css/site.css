@@ -2780,11 +2780,11 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
   .vrow .vgo{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px;justify-content:flex-start;white-space:normal}
 }
 
-/* Videos > Latest: no-JS fallback (QA R30). The <noscript> iframes only render when JavaScript is off; the play buttons are hidden then. */
-noscript .ytp-nojs{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:100%;border:0}
-noscript:has(.ytp-nojs){display:block;position:absolute;inset:0}
-.vyt .vthumb:has(noscript .ytp-nojs) .ytp{display:none}
-
+/* Videos > Latest: no-JS note (QA R30, option B). The <noscript> note only renders when JavaScript is off, over the thumbnail; the play button is hidden then. */
+noscript .vnojs{display:flex;align-items:center;justify-content:center;position:absolute;inset:0;margin:0;padding:12px;background:rgba(30,30,30,.82);color:#fff;font:600 16px/1.4 var(--sans);text-align:center}
+noscript:has(.vnojs){display:block;position:absolute;inset:0}
+.vyt .vthumb:has(noscript .vnojs) .ytp{display:none}
+@media (max-width:420px){noscript .vnojs{font-size:15px;padding:8px}}
 
 /* =========================================================
    About you, design 1b (Garry 14 Dec 2026 16:06 UK: "please use the previous photo's for now, otherwise please implement this").
