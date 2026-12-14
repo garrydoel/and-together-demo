@@ -2778,3 +2778,10 @@ html.trail-anim .page-home #beat-5 .ribbon .p3::after{background:#fff}
 @media (min-width:1024px){.page-our-approach #plan h2{white-space:nowrap}}
 @media (min-width:1104px){.page-our-approach #together h2{white-space:nowrap}}
 @media (min-width:1184px){.page-our-approach #portfolio .pf-intro h2{white-space:nowrap}}
+
+/* Home hero "Who we help" descriptions lighter and smaller (Garry 14 Dec 2026 14:41 UK: "that is much better, please apply this").
+   Inter variable font covers wght 100-900, so 300 is a real weight. Headings unchanged. */
+.home-hero.hh2 .whw-item .d{font-size:13.5px;line-height:1.55;font-weight:300;color:rgba(255,255,255,.78)}
+
+/* Home band "We know investing..." paragraph: "&together" olive and bold, same treatment as "Vanguard" (Garry 14 Dec 2026 14:44 UK: "make this olive and bold please"). */
+.page-home .kb .intro .tg{font-weight:700;font-size:1.18em;line-height:1;color:var(--olive)}
