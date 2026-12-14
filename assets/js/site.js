@@ -738,7 +738,12 @@ document.documentElement.classList.add('js');
    viewport height (as an IntersectionObserver with threshold 1 and rootMargin '0px 0px -25% 0px' would fire). If the card
    is taller than that 75% zone (short screens), it starts when the card is fully in view and centred, or, if taller than
    the viewport, when the card middle reaches the viewport middle. At that point step 2 fills; from there the fill keeps
-   the same pace (scroll distance per step) as before. Position-based, so it is right on load and after a hash jump too. */
+   the same pace (scroll distance per step) as before. Position-based, so it is right on load and after a hash jump too.
+   Even spacing (Garry 14 Dec 2026 19:57 UK: "please make the movement start when it does now, but move evenly spaced as you move down
+   the page - it seems to ump now between 2 and 5"): the start point is unchanged. From there steps 2, 3, 4, 5 each last the same scroll
+   distance: 90% of the scroll left between the start point and the point where the card bottom leaves the top of the screen, split into
+   3 equal parts. So step 5 is reached while the bottom of the card is still on screen, and each step lasts longer than before (about
+   150-200px instead of about 95-130px), so a normal scroll no longer skips from 2 to 5. */
 (function () {
   var ol = document.querySelector('ol.steps5');
   if (!ol) return;
@@ -760,6 +765,13 @@ document.documentElement.classList.add('js');
     if (late < start - 0.2 * (start - end)) p = r.top > late ? 0 : 0.2 + (late - r.top) / (start - end);
     p = Math.max(0, Math.min(1, p));
     var n = Math.min(mks.length - 1, Math.floor(p * mks.length));
+    if (late < start - 0.2 * (start - end)) {
+      if (r.top > late) n = 0;
+      else {
+        var perStep = Math.max(40, (r.height + late) * 0.9 / 3);
+        n = Math.min(mks.length - 1, 1 + Math.floor((late - r.top) / perStep));
+      }
+    }
     if (n === current) return;
     current = n;
     mks.forEach(function (m, i) { m.classList.toggle('is-filled', i === n); });
