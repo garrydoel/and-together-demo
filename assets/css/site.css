@@ -439,7 +439,6 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
   .home-hero .who-m{display:block;margin-top:22px;text-align:center}
   .home-hero .bg{height:220px;margin-top:36px;border-radius:0}
   .home-hero .bg img{object-position:30% 50%}
-  .b2-close{font-size:18px!important}
   .founders-m{grid-template-columns:1fr 1fr!important;gap:16px!important;margin-top:24px!important}
   .founders-m h3{color:var(--ink)}
   .founders-m .rule{padding-top:14px!important}
@@ -627,16 +626,6 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 
 /* home: links from story beats to articles */
-.beatlinks{margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
-.beatlinks .eyebrow{margin-bottom:10px}
-.beatlinks ul{display:grid;gap:12px}
-.beatlinks li{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline}
-.beatlinks .bl-type{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5f5f5f}
-.beatlinks .arrow{font-size:16px;line-height:24px;align-items:baseline}
-.beatlinks .arrow::after{flex:none}
-.beatlinks.on-dark{border-top-color:rgba(255,255,255,.3)}
-.beatlinks.on-dark .bl-type{color:var(--parch)}
-.beatlinks.on-dark .eyebrow{color:var(--parch)}
 
 /* article */
 .answer{background:var(--linen);border-left:4px solid var(--olive);border-radius:0 var(--r) var(--r) 0;padding:28px 32px;margin-bottom:48px}
@@ -703,7 +692,6 @@ ol.stps,ol.steps5,ol.rules5{list-style:none}
   .prose blockquote p{font-size:19px;line-height:28px}
   .important,.authorbox{padding:22px}
   .arow .t{font-size:24px;line-height:32px}
-  .beatlinks li{grid-template-columns:1fr;gap:2px}
   .feat{row-gap:24px!important}
   .railin .btn{width:100%}
 }
@@ -754,15 +742,6 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
 .arow h2.t{font-family:var(--serif)}
 /* M4: hero child spans the grid on hub and topic pages (markup uses c-1-13), so chips fit one row */
 /* M5 beat links */
-.beatlinks .arrow{display:block}
-.beatlinks .arrow::after{display:inline;margin-left:10px;line-height:1;vertical-align:-1px}
-.dark .beatlinks{max-width:720px}
-@media (max-width:760px){
-  .beatlinks ul{gap:0}
-  .beatlinks li{padding:12px 0;border-top:1px solid var(--rule);min-height:44px}
-  .beatlinks li:first-child{border-top:0}
-  .beatlinks.on-dark li{border-top-color:rgba(255,255,255,.2)}
-}
 /* S1 article rhythm */
 .prose p{margin:0 0 22px}
 .prose h2{margin:10px 0 24px}
@@ -876,59 +855,6 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
   .ay-band{padding:64px 0}
   .ay-quote{font-size:22px;line-height:30px}
   .hero .kicker span+span::before{display:none}
-}
-/* Home beat 2 right column redesign (preview) */
-/* Scoped to .hp (home #beat-2 right column). New hp- classes only; existing rules untouched. */
-.hp{padding-top:4px}
-.hp .hp-p{max-width:34em}
-.hp .hp-p+.hp-p{margin-top:0}
-/* Graphic: one big block (the business) beside a thin, exposed slice (everything else). Not data. */
-.hp-fig{margin:40px 0}
-.hp-graph{display:flex;align-items:flex-end;gap:8px;height:232px}
-.hp-biz{flex:1;align-self:stretch;margin-top:32px;background:var(--olive-dk);border-radius:var(--r);display:flex;align-items:flex-end;padding:24px}
-.hp-biz-l{font-family:var(--serif);font-size:24px;line-height:32px;color:#fff;letter-spacing:-0.01em}
-.hp-else{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;width:20px;position:relative}
-.hp-else-l{position:absolute;top:0;right:10px;white-space:nowrap;font-size:13px;line-height:16px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding-right:16px}
-.hp-else-l::after{content:"";position:absolute;right:0;top:8px;width:9px;height:24px;border-top:1px solid var(--ink);border-right:1px solid var(--ink)}
-.hp-slice{flex:1;width:20px;margin-top:32px;background:var(--parch);border:1.5px dashed var(--olive-dk);border-radius:var(--r)}
-/* The relief statement */
-.hp-say{margin-top:64px;padding-top:24px;position:relative;font-family:var(--serif);font-size:40px;line-height:48px;letter-spacing:-0.02em;color:var(--olive-dk);max-width:14em;text-wrap:balance}
-.hp-say::before{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--olive)}
-/* From &insights cards */
-.hp-reads{margin-top:56px}
-.hp-reads .eyebrow{margin-bottom:16px}
-.hp-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.hp-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--rule);border-radius:var(--r);transition:border-color .2s ease,box-shadow .2s ease}
-.hp-thumb{display:block;border-bottom:1px solid var(--rule);border-radius:var(--r) var(--r) 0 0;overflow:hidden}
-.hp-thumb img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.hp-cbody{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px 24px}
-.hp-tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--r);background:var(--parch);font-size:12px;line-height:1;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.hp .hp-ct{flex:1;margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:20px;line-height:28px;letter-spacing:-0.015em;color:var(--olive-dk)}
-.hp-ct a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r)}
-.hp-ct a:focus-visible{outline:none}
-.hp-ct a:focus-visible::after{outline:2px solid var(--olive);outline-offset:3px}
-.hp-go{margin-top:16px;font-size:20px;line-height:24px;color:var(--olive-dk);transition:transform .2s ease}
-.hp-card:hover{border-color:var(--olive);box-shadow:0 8px 24px rgba(30,30,30,.08)}
-.hp-card:hover .hp-ct a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.hp-card:hover .hp-go{transform:translateX(4px)}
-@media (prefers-reduced-motion:reduce){.hp-card,.hp-go{transition:none}.hp-card:hover .hp-go{transform:none}}
-@media (max-width:1023px){
-  .hp{padding-top:0}
-}
-@media (max-width:760px){
-  .hp-fig{margin:32px 0}
-  .hp-graph{height:184px}
-  .hp-biz{padding:16px}
-  .hp-biz-l{font-size:20px;line-height:28px}
-  .hp-else-l{font-size:12px}
-  .hp-say{margin-top:48px;padding-top:20px;font-size:30px;line-height:38px}
-  .hp-reads{margin-top:48px}
-  .hp-cards{grid-template-columns:minmax(0,1fr);gap:16px}
-  .hp-card{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px;min-height:48px}
-  .hp-thumb{border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-  .hp-cbody{padding:0}
-  .hp .hp-ct{font-size:18px;line-height:26px;margin-top:8px}
-  .hp-go{margin-top:8px}
 }
 
 /* =========================================================
@@ -1053,34 +979,6 @@ a.arrow[aria-disabled="true"]::after{opacity:.35}
   .amp-right .amp-mark{font-size:320px;right:-40px;left:auto}
 }
 .charcoal .card,.charcoal .card p{color:var(--ink)}
-/* Home beat 2 compact (Garry 13 Dec 11:16 UK: fit on one page scroll). Scoped to #beat-2 and hp- classes only. */
-#beat-2{padding:64px 0}
-.hp-left .hp-say{margin-top:48px;padding-top:20px;font-size:36px;line-height:44px}
-#beat-2 .hp-fig{margin:24px 0}
-#beat-2 .hp-graph{height:116px}
-#beat-2 .hp-biz{margin-top:24px;padding:16px 20px}
-#beat-2 .hp-slice{margin-top:24px}
-#beat-2 .hp-else-l::after{height:16px}
-#beat-2 .hp-biz-l{font-size:22px;line-height:28px}
-#beat-2 .hp-reads{margin-top:32px}
-#beat-2 .hp-reads .eyebrow{margin-bottom:12px}
-#beat-2 .hp-cards{grid-template-columns:minmax(0,1fr);gap:12px}
-#beat-2 .hp-card{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:20px;align-items:center;padding:12px}
-#beat-2 .hp-thumb{border:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
-#beat-2 .hp-cbody{padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:16px;align-items:center}
-#beat-2 .hp-tag{grid-column:1;grid-row:1;justify-self:start}
-#beat-2 .hp .hp-ct{grid-column:1;grid-row:2;margin-top:6px;font-size:19px;line-height:26px}
-#beat-2 .hp-go{grid-column:2;grid-row:1/3;margin-top:0}
-@media (max-width:760px){
-  #beat-2{padding:48px 0}
-  .hp-left .hp-say{margin-top:8px;padding-top:16px;font-size:28px;line-height:36px}
-  #beat-2 .hp-graph{height:104px}
-  #beat-2 .hp-biz{padding:12px 16px}
-  #beat-2 .hp-biz-l{font-size:20px;line-height:28px}
-  #beat-2 .hp-reads{margin-top:32px}
-  #beat-2 .hp-card{grid-template-columns:96px minmax(0,1fr);column-gap:16px;padding:12px}
-  #beat-2 .hp .hp-ct{font-size:17px;line-height:24px}
-}
 
 /* Our approach motion (Garry 13 Dec 11:20 UK): transform + opacity only; classes are added by JS, so without JS everything is visible */
 @media (prefers-reduced-motion:no-preference){
@@ -2106,29 +2004,6 @@ body.page-our-story main>section.hero :focus-visible{outline-color:var(--olive)}
 .page-about-you .ay-btns .btn:focus-visible{outline-color:var(--ink)}
 /* Our story hero: linen #F5F4EA -> parchment #ECE9D6, the computed background of the Our team hero "Financial freedom for founders and leaders." (Garry 13 Dec 14:58 UK). Text, video card and olive "What we bring" unchanged. */
 
-/* Home #beat-2 "You've built something great..." (Garry 13 Dec 15:02 UK: "make it narrower - to the line, get rid of the two articles below, and make the top right hand side a visual").
-   The two article cards and their "From &insights" label are removed; tighter vertical padding; the right-hand graphic becomes a large olive block
-   "The business" beside a thin dashed strip labelled "Everything else". Labels use only the existing words. */
-#beat-2{padding:48px 0}
-#beat-2 .hw{margin:28px 0 24px}
-.hw-chart{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:10px;height:264px}
-.hw-biz{background:var(--olive);border-radius:var(--r);display:flex;align-items:flex-end;padding:28px 32px}
-.hw-biz-l{font-family:var(--serif);font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.015em;color:#fff}
-/* Label sits above the strip (full width of the right column) with a short vertical leader down to the strip, so it is never clipped. */
-.hw-else{display:grid;grid-template-rows:auto minmax(0,1fr);row-gap:10px;justify-items:start}
-.hw-strip{grid-row:2;display:block;width:18px;height:100%;margin-right:0;border:1.5px dashed var(--olive-dk);border-radius:var(--r);background:var(--parch)}
-.hw-else-l{grid-row:1;position:relative;padding-bottom:12px;font-size:12px;line-height:16px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;text-align:left;white-space:nowrap;color:var(--ink)}
-.hw-else-l::before{content:"";position:absolute;left:8px;bottom:0;width:1px;height:8px;background:var(--ink)}
-@media (max-width:1023px){
-  #beat-2{padding:40px 0}
-  .hw-chart{grid-template-columns:minmax(0,1fr) 124px;height:220px}
-  .hw-biz{padding:20px 22px}
-  .hw-biz-l{font-size:30px;line-height:36px}
-}
-@media (max-width:400px){
-  .hw-chart{grid-template-columns:minmax(0,1fr) 120px;height:196px}
-  .hw-biz-l{font-size:26px;line-height:32px}
-}
 
 /* Our story "Where we learned it / Two decades at Vanguard." (Garry 13 Dec 15:04 UK: "make these more images"): the three right-hand items become tiles,
    each with a decorative olive and parchment line illustration. Words unchanged; left column unchanged. */
@@ -2437,13 +2312,6 @@ html.js .to-top.is-on{opacity:1;visibility:visible;transform:none;transition:opa
 @media (prefers-reduced-motion:reduce){html.js .to-top,html.js .to-top.is-on{transition:none!important;transform:none}}
 @media print{.to-top{display:none!important}}
 
-/* Home wealth illustration: "Everything else" label in a small box with a short olive leader to the thin bar
-   (Garry 13 Dec 16:07 UK: "bold or underline this or put it in a box - otherewise it is easy to miss"). Wording and caption unchanged. */
-.hw-else-l{padding:5px 8px 4px;margin-bottom:10px;background:#ECE9D6;border:1px solid #5C5D2C;border-radius:4px;font-family:Inter,system-ui,sans-serif;font-weight:700;color:#5C5D2C}
-.hw-else-l::before{left:8px;bottom:-11px;height:10px;background:#727337}
-/* narrow screens: the box may extend left over the gap only, never past the screen edge */
-@media (max-width:1023px){.hw-else{justify-items:end}.hw-else-l{font-size:11px;letter-spacing:.05em;padding:5px 6px 4px}.hw-else-l::before{left:auto;right:8px}}
-@media (min-width:1024px){.hw-chart{grid-template-columns:minmax(0,1fr) 146px}}
 /* Clearance so the floating "Back to top" never covers footer text at the bottom of the page */
 .site-footer{padding-bottom:96px}
 @media (max-width:760px){.site-footer{padding-bottom:84px}}
@@ -2703,4 +2571,13 @@ ul.steps3 .threeq, .steps3 ul.threeq{list-style:none;margin-bottom:0;padding-lef
    padding-top 136px -> 222.5px. Desktop only (>=1024px); 1023px and under unchanged. */
 @media (min-width:1024px){
   .home-hero.hh2 .hh2-top{padding-top:222.5px}
+}
+
+/* Home hero 861-1023px only (QA R18, 14 Dec): stronger scrim so the subheading clears 4.5:1, and a gap between the
+   buttons and the WHO WE HELP rule. Overlay and spacing only; no text or colour changes. 1024px+ and phones unchanged. */
+@media (min-width:861px) and (max-width:1023px){
+  .home-hero.hh2 .bg::after{background:
+   linear-gradient(90deg,rgba(9,24,28,.96) 0%,rgba(9,24,28,.93) 45%,rgba(9,24,28,.7) 66%,rgba(9,24,28,.3) 86%,rgba(9,24,28,.12) 100%),
+   linear-gradient(180deg,rgba(9,24,28,.55) 0%,rgba(9,24,28,.1) 22%,rgba(9,24,28,.25) 55%,rgba(9,24,28,.86) 100%)}
+  .home-hero.hh2 .hh2-top{padding-bottom:56px}
 }
