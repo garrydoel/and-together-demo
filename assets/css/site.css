@@ -2863,3 +2863,21 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
   .ay1b .closing h2{font-size:32px;line-height:40px}
 }
 @media (prefers-reduced-motion:reduce){.ay1b .cc{transition:none}}
+
+/* =========================================================
+   &insights hub hero: latest-guide card removed; the five section buttons move into the hero's right-hand column
+   (Garry 14 Dec 2026 16:17 UK: "on this page, could we loose the video and make use of the right hand side for the buttons to the secions?").
+   Right column: stacked parchment rows, ink labels, a small olive arrow at the right of each row. Phones (<=760px): below the intro, same stacked rows.
+   Scoped to .ih-hero .ih-secs. Labels and links unchanged.
+   ========================================================= */
+.ih-hero .ih-secs{align-self:center}
+.ih-hero .ih-secs .chips{display:flex;flex-direction:column;flex-wrap:nowrap;gap:10px;margin:0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.ih-hero .ih-secs .chip{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;width:100%;height:auto;min-height:60px;padding:14px 22px;white-space:normal;background:var(--parch);color:var(--ink);border:1px solid var(--parch);border-radius:var(--r);font-size:17px;line-height:24px;font-weight:600;text-decoration:none}
+.ih-hero .ih-secs .chip::after{content:"\203A";flex:none;font-family:var(--sans);font-weight:400;font-size:24px;line-height:1;color:var(--olive)}
+.ih-hero .ih-secs .chip:hover{background:#fff;border-color:#fff;box-shadow:none;transform:none}
+.ih-hero .ih-secs .chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:760px){
+  .ih-hero .ih-secs{margin-top:32px}
+  .ih-hero .ih-secs .chips{margin:0;padding:0;gap:8px}
+  .ih-hero .ih-secs .chip{min-height:52px;padding:12px 18px;font-size:16px;white-space:normal}
+}
