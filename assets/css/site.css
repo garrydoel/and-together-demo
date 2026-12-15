@@ -2945,6 +2945,29 @@ noscript:has(.vnojs){display:block;position:absolute;inset:0}
 @media (max-width:860px){.os2-idx{margin-top:40px}}
 @media (max-width:760px){.os2-idx-l li a{grid-template-columns:44px 1fr 20px;padding:18px 0}}
 
+/* Our story intro: understated sizing (Garry 15 Dec 2026). About 10-15% smaller type and a touch less padding; layout, grid and order unchanged.
+   Everything is scoped under .os2 .os2-hero so the shared .h-48/.lead/.kicker/.btn/.arrow classes are untouched elsewhere.
+   Specificity (0,2,0)+ beats .os2 p (0,1,1), which was what set .kicker and .os2-idx-h to 17px. */
+.os2 .os2-hero{padding:84px 0 92px}
+.os2 .os2-hero h1.h-48{font-size:42px;line-height:50px;max-width:520px}
+.os2 .os2-hero p.kicker{font-size:15px}
+.os2 .os2-hero p.lead{font-size:18px;line-height:28px}
+.os2 .os2-hero .os-hero-cta{margin-top:28px}
+.os2 .os2-hero .os-hero-cta .btn{font-size:15px;height:50px;padding-left:26px;padding-right:26px}
+.os2 .os2-hero .os-hero-cta .arrow{font-size:15px}
+.os2 .os2-hero p.os2-idx-h{font-size:15px}
+.os2 .os2-hero .os2-idx-l li a{padding:19px 0}
+.os2 .os2-hero .os2-idx-n{font-size:26px}
+.os2 .os2-hero .os2-idx-t{font-size:16px;line-height:23px}
+.os2 .os2-hero .os2-idx-s{font-size:13px;line-height:18px}
+.os2 .os2-hero .os2-idx-a{font-size:18px}
+@media (max-width:760px){
+  .os2 .os2-hero{padding:48px 0 56px}
+  .os2 .os2-hero h1.h-48{font-size:27px;line-height:34px}
+  .os2 .os2-hero .os-hero-cta .btn{height:50px;padding-left:20px;padding-right:20px}
+  .os2 .os2-hero .os2-idx-l li a{grid-template-columns:44px 1fr 20px;padding:16px 0}
+}
+
 /* Our story chapter 2: "Vanguard" bold in white (Garry 14 Dec 2026 16:33 UK). */
 .os2-dk strong{font-weight:700;color:#fff}
 
