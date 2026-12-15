@@ -743,7 +743,9 @@ document.documentElement.classList.add('js');
    the page - it seems to ump now between 2 and 5"): the start point is unchanged. From there steps 2, 3, 4, 5 each last the same scroll
    distance: 90% of the scroll left between the start point and the point where the card bottom leaves the top of the screen, split into
    3 equal parts. So step 5 is reached while the bottom of the card is still on screen, and each step lasts longer than before (about
-   150-200px instead of about 95-130px), so a normal scroll no longer skips from 2 to 5. */
+   150-200px instead of about 95-130px), so a normal scroll no longer skips from 2 to 5.
+   Marker-based end: the split now ends when the step-5 marker (not the card bottom) reaches max(80px, 10% of the viewport
+   height) from the top, so every step, including step 5, fills while its marker is on screen at every width. */
 (function () {
   var ol = document.querySelector('ol.steps5');
   if (!ol) return;
@@ -768,7 +770,9 @@ document.documentElement.classList.add('js');
     if (late < start - 0.2 * (start - end)) {
       if (r.top > late) n = 0;
       else {
-        var perStep = Math.max(40, (r.height + late) * 0.9 / 3);
+        var last = mks[mks.length - 1], dot = last.firstElementChild || last;
+        var endTop = Math.max(80, vh * 0.1) - (dot.getBoundingClientRect().top - r.top);
+        var perStep = Math.max(40, (late - endTop) / 3);
         n = Math.min(mks.length - 1, 1 + Math.floor((late - r.top) / perStep));
       }
     }

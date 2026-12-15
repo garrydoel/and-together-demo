@@ -3145,6 +3145,7 @@ section.bf-sec-team .ux-fig{font-family:var(--serif);font-size:56px;line-height:
 }
 @media (max-width:1023px){
  section.bf-sec-team .bf-cards > .bf-card{display:flex;flex-direction:column}
+ section.bf-sec-team .ux-fig{align-self:stretch}
 }
 @media (max-width:760px){
  section.bf-sec-team .bf-cards{margin-top:36px!important}
