@@ -2695,7 +2695,6 @@ html.trail-anim .page-home #beat-5 .trail-wrap .stp.now > *{transition:none}
 /* Videos hub: four collections (Garry 14 Dec 2026 15:49 UK "this looks good, please build it").
    Latest from YouTube (click-to-play), Investment Principles series, Why we're different, Podcasts and interviews.
    Cards link to the existing video pages; Latest cards play in place via the nocookie click-to-play. Hover lift off under reduced motion. */
-.page-insights-videos .chipnum{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--olive);color:#fff;font-size:12px;line-height:1}
 .vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:40px}
 .vhead .lead{max-width:520px;margin:12px 0 0;font-size:18px;line-height:1.55}
 .vhead .btn{flex:none}
